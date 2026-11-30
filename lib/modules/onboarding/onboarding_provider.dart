@@ -4,6 +4,7 @@ import 'package:easy_four_diy/core/app_navigator.dart';
 import 'package:easy_four_diy/core/services/app_service.dart';
 import 'package:easy_four_diy/core/services/calculation_engine.dart';
 import 'package:easy_four_diy/core/services/hive_service.dart';
+import 'package:easy_four_diy/core/services/material_bill.dart';
 import 'package:easy_four_diy/core/services/material_catalog_repository.dart';
 import 'package:easy_four_diy/core/services/onboarding_data_service.dart';
 import 'package:easy_four_diy/core/utils.dart';
@@ -113,6 +114,22 @@ class OnboardingProvider extends ChangeNotifier {
   bool get deurStandaardMaat => _deurStandaardMaat;
   double _deurHoogte = 2.015; // standard NL door height in metres
   double get deurHoogte => _deurHoogte;
+  String _laminateQuality = 'Standaard';
+  String get laminateQuality => _laminateQuality;
+  String _floorUnderlay = 'Standaard';
+  String get floorUnderlay => _floorUnderlay;
+  bool _isApartment = false;
+  bool get isApartment => _isApartment;
+  bool _includeTransitionProfile = false;
+  bool get includeTransitionProfile => _includeTransitionProfile;
+  bool _plinthHighTack = false;
+  bool get plinthHighTack => _plinthHighTack;
+  String _wallType = 'Voorzetwand';
+  String get wallType => _wallType;
+  bool _wallIsWetRoom = false;
+  bool get wallIsWetRoom => _wallIsWetRoom;
+  bool _wallIncludeInsulation = false;
+  bool get wallIncludeInsulation => _wallIncludeInsulation;
   double _deurBreedte = 0.830; // standard NL door width in metres
   double get deurBreedte => _deurBreedte;
   double _deurDikte = 0.040; // standard door thickness in metres
@@ -130,6 +147,54 @@ class OnboardingProvider extends ChangeNotifier {
 
   void setDeurHoogte(double v) {
     _deurHoogte = v;
+    notifyListeners();
+  }
+
+  void setLaminateQuality(String value) {
+    _laminateQuality = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setFloorUnderlay(String value) {
+    _floorUnderlay = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setIsApartment(bool value) {
+    _isApartment = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setIncludeTransitionProfile(bool value) {
+    _includeTransitionProfile = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setPlinthHighTack(bool value) {
+    _plinthHighTack = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setWallType(String value) {
+    _wallType = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setWallIsWetRoom(bool value) {
+    _wallIsWetRoom = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setWallIncludeInsulation(bool value) {
+    _wallIncludeInsulation = value;
+    _calculate();
     notifyListeners();
   }
 
@@ -834,12 +899,15 @@ class OnboardingProvider extends ChangeNotifier {
         isTrapBekleden) {
       final int aantalTreden = _trapAantalTreden > 0 ? _trapAantalTreden : 14;
       packs = aantalTreden;
-
-      // Document 5 – Klus 4: standaard rekenmateriaal per trede €41,60 C / €28,50 P
-      materialCost = double.parse((aantalTreden * 41.60).toStringAsFixed(2));
-      customProMaterialCost = double.parse(
-        (aantalTreden * 28.50).toStringAsFixed(2),
-      );
+      final double area =
+          ((_trapTredeDiepte * _trapBreedte) +
+              (_trapStootbordHoogte * _trapBreedte)) *
+          aantalTreden;
+      final int laminatePacks = ((area * 1.10) / 2).ceil();
+      packs = laminatePacks;
+      final int glueTubes = (aantalTreden / 5).ceil();
+      materialCost = aantalTreden * 35.0 + glueTubes * 8.0 + 6.0 + 4.0;
+      customProMaterialCost = aantalTreden * 25.0 + glueTubes * 5.0 + 4.0 + 2.5;
 
       laborHours = trapEstimatedHours;
       // Document 5 – Klus 4: Pro-tijd 0,75 u/trede, Klusser-tijd 2,0 u/trede
@@ -849,9 +917,15 @@ class OnboardingProvider extends ChangeNotifier {
         job.contains('Door installation') ||
         job.contains('Install Door')) {
       packs = _customCount;
-      // Document 5 – Klus 2: binnendeur stomp, €193 C / €130,50 P per deur
-      materialCost = _customCount * 193.0;
-      customProMaterialCost = _customCount * 130.50;
+      final bool solidCore =
+          deurUitvoering.toLowerCase().contains('volspaan') ||
+          deurUitvoering.toLowerCase().contains('solid');
+      final double doorC = solidCore ? 180.0 : 130.0;
+      final double doorP = solidCore ? 130.0 : 90.0;
+      // Scharniersets contain 3 or 4 hinges; each set is priced once per door.
+      materialCost = _customCount * (doorC + 24.0 + 15.0 + 12.0 + 7.0 + 4.0);
+      customProMaterialCost =
+          _customCount * (doorP + 15.0 + 10.0 + 8.0 + 4.5 + 2.5);
       laborHours = _customCount * 2;
       proHours = _customCount * 2.5;
       klusserHours = _customCount * 7.0;
@@ -889,11 +963,14 @@ class OnboardingProvider extends ChangeNotifier {
         job.contains('plint') ||
         job.contains('Skirting board')) {
       final meters = _customLength > 0 ? _customLength : 2.0;
-      final metersCount = meters.ceil();
-      packs = metersCount;
-      materialCost = double.parse((meters * 15.00).toStringAsFixed(2));
-      customProMaterialCost = double.parse((meters * 9.50).toStringAsFixed(2));
-      laborHours = (metersCount / 5).ceil();
+      packs = ((meters * 1.10) / 2.40).ceil();
+      materialCost = double.parse(
+        (packs * 10.0 + 7.0 + 4.0).toStringAsFixed(2),
+      );
+      customProMaterialCost = double.parse(
+        (packs * 7.0 + 5.0 + 2.5).toStringAsFixed(2),
+      );
+      laborHours = (meters / 10).ceil().clamp(1, 24);
       // Document 5 – Klus 3: Pro-tijd 0,10 u/m, Klusser-tijd 0,30 u/m
       proHours = meters * 0.10;
       klusserHours = meters * 0.30;
@@ -1196,6 +1273,7 @@ class OnboardingProvider extends ChangeNotifier {
       savings: savings,
       savingsPercent: savingsPercent,
     );
+    _applyDocumentBill();
     notifyListeners();
   }
 
@@ -1770,12 +1848,32 @@ class OnboardingProvider extends ChangeNotifier {
     final result = _calcResult;
     if (result == null) return null;
     final cost = result.materialCost;
-    final job = (_selectedSpecificJobs.isNotEmpty
-            ? _selectedSpecificJobs.first
-            : '')
-        .toLowerCase();
+    final job =
+        (_selectedSpecificJobs.isNotEmpty ? _selectedSpecificJobs.first : '')
+            .toLowerCase();
     final trade = _selectedJobId;
-    if (trade == 'plumber' || trade == null) return null;
+    if (trade == null) return null;
+
+    final documented = documentBill(
+      trade: trade,
+      job: job,
+      area: result.area,
+      length: _length,
+      width: _width,
+      height: _height,
+      meters: _customLength,
+      count: _customCount,
+      steps: _trapAantalTreden,
+      includeExtra: _includeExtra,
+      seniorToilet: _toiletModel.toLowerCase().contains('senior'),
+      hotMeters: _hotWaterMetres,
+      elbows: _pipeElbows,
+      tees: _pipeTees,
+    );
+    if (documented != null) {
+      return documented.map((line) => line.toMap()).toList();
+    }
+    if (trade == 'plumber') return null;
 
     bool has(List<String> terms) => terms.any(job.contains);
 
@@ -1790,14 +1888,19 @@ class OnboardingProvider extends ChangeNotifier {
       final unitLabel = (units - units.round()).abs() < 0.001
           ? units.round().toString()
           : units.toStringAsFixed(2);
-      final weightSum = parts.fold<double>(0, (sum, part) => sum + part.$3);
-      if (weightSum == 0) return [];
+      if (parts.isEmpty) return [];
       final area = units <= 0 ? 1.0 : units;
       final whole = max(1, area.ceil());
       final pieceJob =
           qty.contains('st') || qty.contains('pcs') || qty.contains('treden');
 
-      (String, String) pack(int count, String one, String many, String oneEn, String manyEn) {
+      (String, String) pack(
+        int count,
+        String one,
+        String many,
+        String oneEn,
+        String manyEn,
+      ) {
         final nl = count == 1 ? one : many;
         final en = count == 1 ? oneEn : manyEn;
         return ('$count $nl', '$count $en');
@@ -1815,8 +1918,9 @@ class OnboardingProvider extends ChangeNotifier {
         }
         if (n.contains('tegellijm')) {
           if (pieceJob) return pack(whole, 'kg', 'kg', 'kg', 'kg');
-          final perM2 =
-              job.contains('wandtegel') || job.contains('wall tile') ? 3.0 : 4.0;
+          final perM2 = job.contains('wandtegel') || job.contains('wall tile')
+              ? 3.0
+              : 4.0;
           return pack(
             max(1, (area * perM2 / 25).ceil()),
             'zak (25 kg)',
@@ -1830,8 +1934,9 @@ class OnboardingProvider extends ChangeNotifier {
             final kg = (area * 0.3).toStringAsFixed(1);
             return ('$kg kg', '$kg kg');
           }
-          final perM2 =
-              job.contains('wandtegel') || job.contains('wall tile') ? 0.4 : 0.5;
+          final perM2 = job.contains('wandtegel') || job.contains('wall tile')
+              ? 0.4
+              : 0.5;
           return pack(
             max(1, (area * perM2 / 5).ceil()),
             'zak (5 kg)',
@@ -1854,7 +1959,13 @@ class OnboardingProvider extends ChangeNotifier {
           return pack(posts, 'zak', 'zakken', 'bag', 'bags');
         }
         if (n.contains('sanitairkit') && qty.contains('m')) {
-          return pack(max(1, (area / 10).ceil()), 'tube', 'tubes', 'tube', 'tubes');
+          return pack(
+            max(1, (area / 10).ceil()),
+            'tube',
+            'tubes',
+            'tube',
+            'tubes',
+          );
         }
         if (n.contains('scharnier')) {
           return ('$unitLabel set', '$unitLabel set');
@@ -1866,7 +1977,8 @@ class OnboardingProvider extends ChangeNotifier {
           return ('$liters L', '$liters L');
         }
         if (n.contains('voorstrijk') || n.contains('grondverf')) {
-          final paintJob = job.contains('saus') ||
+          final paintJob =
+              job.contains('saus') ||
               job.contains('paint') ||
               job.contains('plafond') ||
               job.contains('ceiling') ||
@@ -1939,21 +2051,21 @@ class OnboardingProvider extends ChangeNotifier {
         return measured;
       }
 
-      var running = 0.0;
       final rows = <Map<String, dynamic>>[];
-      for (var i = 0; i < parts.length; i++) {
-        final part = parts[i];
-        final price = i == parts.length - 1
-            ? double.parse((cost - running).toStringAsFixed(2))
-            : double.parse((part.$3 / weightSum * cost).toStringAsFixed(2));
-        running += price;
+      for (final part in parts) {
         final display = shown(part.$1);
+        final price = lineConsumerTotal(
+          name: part.$1,
+          qtyLabel: display.$1,
+          unitPrice: part.$3,
+          measure: area,
+        );
         rows.add({
           'name': part.$1,
           'nameEn': part.$2,
           'qty': display.$1,
           'qtyEn': display.$2,
-          'price': '€ ${price.toStringAsFixed(2)}',
+          'price': formatEuro(price),
           'icon': Icons.inventory_2_outlined,
         });
       }
@@ -1968,7 +2080,14 @@ class OnboardingProvider extends ChangeNotifier {
           ('Puinzakken', 'Rubble bags', 4),
         ]);
       }
-      if (has(['laminaat', 'laminate', 'floor installation', 'vloer leggen', 'floor laying', 'flooring'])) {
+      if (has([
+        'laminaat',
+        'laminate',
+        'floor installation',
+        'vloer leggen',
+        'floor laying',
+        'flooring',
+      ])) {
         return lines(31, '{n} m²', '{n} m²', [
           ('Laminaat', 'Laminate', 22),
           ('Ondervloer', 'Underlay', 4),
@@ -1992,17 +2111,13 @@ class OnboardingProvider extends ChangeNotifier {
         ]);
       }
       if (has(['gips', 'partition', 'wand plaatsen', 'stud', 'plasterboard'])) {
-        return lines(30, '{n} m²', '{n} m²', [
-          ('Gipsplaat', 'Plasterboard', 12),
-          ('C-profiel', 'C-profile', 4),
-          ('U-profiel', 'U-profile', 4),
-          ('Slagpluggen', 'Hammer-in plugs', 0.30),
-          ('Gipsplaatschroeven', 'Plasterboard screws', 8),
-          ('Gaasband', 'Mesh tape', 6),
-          ('Voegen-/stucmateriaal', 'Joint compound', 15),
-          ('Schuurpapier', 'Sandpaper', 5),
-          ('Puinzakken', 'Rubble bags', 4),
-        ]);
+        final area = result.area > 0 ? result.area : (cost / 30);
+        return drywallBill(
+          area: area,
+          length: _length > 0 ? _length : 0,
+          height: _height > 0 ? _height : 0,
+          includeExtra: _includeExtra,
+        ).map((line) => line.toMap()).toList();
       }
     }
 
@@ -2150,7 +2265,11 @@ class OnboardingProvider extends ChangeNotifier {
       if (has(['stopcontact', 'outlet', 'socket'])) {
         return lines(28, '{n} st', '{n} pcs', [
           ('Inbouwdoos', 'Flush-mounted box', 12),
-          ('Inbouw stopcontact (binnenwerk)', 'Flush-mounted socket mechanism', 8),
+          (
+            'Inbouw stopcontact (binnenwerk)',
+            'Flush-mounted socket mechanism',
+            8,
+          ),
           ('Afdekplaat', 'Cover plate', 6),
           ('Lasklemmen', 'Connector terminals', 0.50),
           ('Pluggen', 'Wall plugs', 0.50),
@@ -2395,6 +2514,14 @@ class OnboardingProvider extends ChangeNotifier {
             (j) => j.contains('Plint') || j.contains('plint'),
           ) &&
           isPlakplinten,
+      laminateQuality: _laminateQuality,
+      isApartment: _isApartment,
+      underlayType: _floorUnderlay,
+      includeTransitionProfile: _includeTransitionProfile,
+      plinthHighTack: _plinthHighTack,
+      wallType: _wallType,
+      isWetRoom: _wallIsWetRoom,
+      includeWallInsulation: _wallIncludeInsulation,
       isTiler: _selectedJobId == 'tiler',
       isTilerWall:
           _selectedJobId == 'tiler' &&
@@ -2412,6 +2539,58 @@ class OnboardingProvider extends ChangeNotifier {
           ),
       isPlumber: _selectedJobId == 'plumber',
       includeExtra: _includeExtra,
+    );
+    _applyDocumentBill();
+  }
+
+  /// The savings screen uses the same bill as the materials list.
+  void _applyDocumentBill() {
+    final result = _calcResult;
+    final trade = _selectedJobId;
+    if (result == null || trade == null || _selectedSpecificJobs.isEmpty) {
+      return;
+    }
+    final lines = documentBill(
+      trade: trade,
+      job: _selectedSpecificJobs.first.toLowerCase(),
+      area: result.area,
+      length: _length,
+      width: _width,
+      height: _height,
+      meters: _customLength,
+      count: _customCount,
+      steps: _trapAantalTreden,
+      includeExtra: _includeExtra,
+      seniorToilet: _toiletModel.toLowerCase().contains('senior'),
+      hotMeters: _hotWaterMetres,
+      elbows: _pipeElbows,
+      tees: _pipeTees,
+    );
+    if (lines == null || lines.isEmpty) return;
+    final materialCost = lines.fold<double>(0, (sum, line) => sum + line.total);
+    final proMaterial = lines.fold<double>(0, (sum, line) => sum + line.totalP);
+    final hourly = switch (trade) {
+      'gardener' => 40.0,
+      'plumber' || 'electrician' => 55.0,
+      _ => 45.0,
+    };
+    final outsourcing = proMaterial + (result.proHours * hourly);
+    final savings = outsourcing - materialCost;
+    _calcResult = CalculationResultModel(
+      area: result.area,
+      reserveArea: result.reserveArea,
+      packs: result.packs,
+      paintLiters: result.paintLiters,
+      laborHours: result.laborHours,
+      materialCost: double.parse(materialCost.toStringAsFixed(2)),
+      laborCost: result.laborCost,
+      outsourcingCost: double.parse(outsourcing.toStringAsFixed(2)),
+      savings: double.parse(savings.toStringAsFixed(2)),
+      savingsPercent: outsourcing == 0
+          ? 0
+          : ((savings / outsourcing) * 100).round(),
+      proHours: result.proHours,
+      klusserHours: result.klusserHours,
     );
   }
 
@@ -2469,9 +2648,8 @@ class OnboardingProvider extends ChangeNotifier {
               final int verfLiters = radiatorVerfLiters;
               final visibleItems = items.where((raw) {
                 final item = raw as Map<String, dynamic>;
-                final name =
-                    '${item['name'] ?? ''} ${item['nameEn'] ?? ''}'
-                        .toLowerCase();
+                final name = '${item['name'] ?? ''} ${item['nameEn'] ?? ''}'
+                    .toLowerCase();
                 if (name.contains('optioneel') || name.contains('optional')) {
                   return false;
                 }
@@ -2666,7 +2844,15 @@ class OnboardingProvider extends ChangeNotifier {
         ),
       ];
     }
-    if (has(['ontstoppen', 'afvoer', 'unclog', 'drain', 'blockage', 'sifon', 'siphon'])) {
+    if (has([
+      'ontstoppen',
+      'afvoer',
+      'unclog',
+      'drain',
+      'blockage',
+      'sifon',
+      'siphon',
+    ])) {
       return [
         row('Plopper/ontstopper', 'Plunger', '1 stuk', '1 piece', 10),
         row(
@@ -2688,7 +2874,13 @@ class OnboardingProvider extends ChangeNotifier {
           piecesEn,
           count * (senior ? 350 : 300),
         ),
-        row('Afvoermanchet', 'Flexible waste connector', pieces, piecesEn, count * 8),
+        row(
+          'Afvoermanchet',
+          'Flexible waste connector',
+          pieces,
+          piecesEn,
+          count * 8,
+        ),
         row(
           'Afvoer-/aansluitset',
           'Waste connection set',
@@ -2704,7 +2896,13 @@ class OnboardingProvider extends ChangeNotifier {
           '$count sets',
           count * 10,
         ),
-        row('Puinzakken', 'Rubble bags', '$count rol', '$count rolls', count * 4),
+        row(
+          'Puinzakken',
+          'Rubble bags',
+          '$count rol',
+          '$count rolls',
+          count * 4,
+        ),
         row(
           'Emmer en oude doeken',
           'Bucket and old cloths',
@@ -3200,6 +3398,9 @@ class OnboardingProvider extends ChangeNotifier {
         length: _length > 0 ? _length : 4.0,
         height: _height > 0 ? _height : 2.5,
         includeExtra: _includeExtra,
+        wallType: _wallType,
+        isWetRoom: _wallIsWetRoom,
+        includeInsulation: _wallIncludeInsulation,
       ).map((e) => e.toMap()).toList();
     }
 
@@ -3684,43 +3885,67 @@ class OnboardingProvider extends ChangeNotifier {
 
           if (matches) {
             if (catId == 'laminaat') {
-              final double totalArea =
-                  _calcResult?.reserveArea ?? (packs * 2.4);
-              final int underlayRolls = max(1, (totalArea / 10.0).ceil());
+              final double area = totalArea;
+              final int laminatePacks = ((area * 1.10) / 2).ceil();
+              final int underlayRolls = ((area * 1.10) / 15).ceil();
+              final bool soundUnderlay =
+                  _isApartment || _floorUnderlay.contains('Geluid');
+              final double laminateC = switch (_laminateQuality) {
+                'Budget' => 20.0,
+                'Premium' => 36.0,
+                _ => 28.0,
+              };
+              final double underlayC = soundUnderlay ? 90.0 : 45.0;
 
-              final List<Map<String, dynamic>> res = [];
-              final baseItems = cat['base_items'] as List? ?? [];
-              for (final raw in baseItems) {
-                final item = raw as Map<String, dynamic>;
-                final qtyType = item['qty_type'] as String?;
-                final costFactor =
-                    (item['cost_factor'] as num?)?.toDouble() ?? 0.0;
-                String qty = '';
-                String qtyEn = '';
-                if (qtyType == 'packs_pak') {
-                  qty = '$packs pak';
-                  qtyEn = '$packs packs';
-                } else if (qtyType == 'underlay_rolls') {
-                  qty =
-                      '$underlayRolls ${underlayRolls == 1 ? 'rol' : 'rollen'}';
-                  qtyEn =
-                      '$underlayRolls ${underlayRolls == 1 ? 'roll' : 'rolls'}';
-                }
-                final unitC = (item['doc2_unit_c'] as num?)?.toDouble();
-                res.add({
-                  'name': item['name'],
-                  if (item.containsKey('nameEn')) 'nameEn': item['nameEn'],
-                  'qty': qty,
-                  'qtyEn': qtyEn,
-                  'price': unitC != null
-                      ? '€ ${(totalArea * unitC).toStringAsFixed(2)}'
-                      : '€ ${(cost * costFactor).toStringAsFixed(2)}',
-                  'icon': Utils.resolveCarpenterIcon(item['icon'] as String?),
-                });
-              }
-
-              // Klus 1 includes pencil and rubble bags. Skirting, degreaser,
-              // and the transition profile belong to other jobs or are optional.
+              final List<Map<String, dynamic>> res = [
+                {
+                  'name': 'Laminaat ($_laminateQuality)',
+                  'nameEn': 'Laminate ($_laminateQuality)',
+                  'qty': '$laminatePacks pak (2 m²)',
+                  'qtyEn': '$laminatePacks packs (2 m²)',
+                  'price':
+                      '€ ${(laminatePacks * laminateC).toStringAsFixed(2)}',
+                  'icon': Icons.layers,
+                },
+                {
+                  'name': soundUnderlay
+                      ? 'Ondervloer (Geluiddempend)'
+                      : 'Ondervloer (Standaard)',
+                  'nameEn': soundUnderlay
+                      ? 'Underlay (Soundproof)'
+                      : 'Underlay (Standard)',
+                  'qty': '$underlayRolls rol (15 m²)',
+                  'qtyEn': '$underlayRolls roll (15 m²)',
+                  'price':
+                      '€ ${(underlayRolls * underlayC).toStringAsFixed(2)}',
+                  'icon': Icons.table_rows,
+                },
+                {
+                  'name': 'Alu-tape',
+                  'nameEn': 'Aluminium tape',
+                  'qty': '1 rol',
+                  'qtyEn': '1 roll',
+                  'price': '€ 8.00',
+                  'icon': Icons.straighten,
+                },
+                {
+                  'name': 'Starterspakket',
+                  'nameEn': 'Starter kit',
+                  'qty': '1 set',
+                  'qtyEn': '1 set',
+                  'price': '€ 10.00',
+                  'icon': Icons.handyman,
+                },
+                if (_includeTransitionProfile)
+                  {
+                    'name': 'Overgangsprofiel',
+                    'nameEn': 'Transition profile',
+                    'qty': '1 stuk (2,7 m)',
+                    'qtyEn': '1 piece (2.7 m)',
+                    'price': '€ 12.00',
+                    'icon': Icons.architecture,
+                  },
+              ];
               res.addAll([
                 {
                   'name': 'Potlood',

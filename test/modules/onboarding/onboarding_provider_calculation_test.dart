@@ -68,9 +68,9 @@ void main() {
       provider.calculateFromCustomInputs();
 
       final result = provider.calcResult!;
-      expect(result.materialCost, closeTo(3.50, 0.001));
-      expect(result.outsourcingCost, closeTo(8.00, 0.001));
-      expect(result.savings, closeTo(4.50, 0.001));
+      expect(result.materialCost, closeTo(7.90, 0.001));
+      expect(result.outsourcingCost, closeTo(10.45, 0.001));
+      expect(result.savings, closeTo(2.55, 0.001));
       expect(result.laborCost, 0);
     });
 
@@ -95,9 +95,9 @@ void main() {
       provider.calculateFromCustomInputs();
 
       final result = provider.calcResult!;
-      expect(result.materialCost, closeTo(18.50, 0.001));
-      expect(result.outsourcingCost, closeTo(80.00, 0.001));
-      expect(result.savings, closeTo(61.50, 0.001));
+      expect(result.materialCost, closeTo(56.00, 0.001));
+      expect(result.outsourcingCost, closeTo(104.60, 0.001));
+      expect(result.savings, closeTo(48.60, 0.001));
     });
 
     test('tile repair uses per-tile C/P prices', () {
@@ -123,9 +123,9 @@ void main() {
       provider.calculateFromCustomInputs();
 
       final result = provider.calcResult!;
-      expect(result.materialCost, closeTo(4.70, 0.001));
-      expect(result.outsourcingCost, closeTo(5.20, 0.001));
-      expect(result.savings, closeTo(0.50, 0.001));
+      expect(result.materialCost, closeTo(21.00, 0.001));
+      expect(result.outsourcingCost, closeTo(16.55, 0.001));
+      expect(result.savings, closeTo(-4.45, 0.001));
       expect(result.proHours, closeTo(0.05, 0.001));
       expect(result.klusserHours, closeTo(0.125, 0.001));
     });
@@ -152,9 +152,9 @@ void main() {
       provider.calculateFromCustomInputs();
 
       final result = provider.calcResult!;
-      expect(result.materialCost, closeTo(8.50, 0.001));
-      expect(result.outsourcingCost, closeTo(13.75, 0.001));
-      expect(result.savings, closeTo(5.25, 0.001));
+      expect(result.materialCost, closeTo(22.30, 0.001));
+      expect(result.outsourcingCost, closeTo(22.25, 0.001));
+      expect(result.savings, closeTo(-0.05, 0.001));
       expect(result.proHours, closeTo(0.15, 0.001));
       expect(result.klusserHours, closeTo(0.30, 0.001));
     });
@@ -198,7 +198,7 @@ void main() {
         trade: 'carpenter',
         job: 'Skirting board installation',
         materialC: 15,
-        materialP: 9.5,
+        materialP: 10,
         proHours: 0.1,
         diyHours: 0.3,
         hourlyRate: 45,
@@ -209,7 +209,7 @@ void main() {
         trade: 'carpenter',
         job: 'Staircase renovation',
         materialC: 41.6,
-        materialP: 28.5,
+        materialP: 29,
         proHours: 0.75,
         diyHours: 2,
         hourlyRate: 45,
@@ -219,8 +219,8 @@ void main() {
         name: 'painted frame',
         trade: 'painter',
         job: 'Window frame/door painting',
-        materialC: 18.5,
-        materialP: 12.5,
+        materialC: 56,
+        materialP: 37.10,
         proHours: 1.5,
         diyHours: 3.5,
         hourlyRate: 45,
@@ -229,8 +229,8 @@ void main() {
         name: 'painted radiator',
         trade: 'painter',
         job: 'Radiator painting',
-        materialC: 12.5,
-        materialP: 8.5,
+        materialC: 64,
+        materialP: 42.10,
         proHours: 0.75,
         diyHours: 2,
         hourlyRate: 45,
@@ -279,8 +279,8 @@ void main() {
         name: 'straight copper pipe',
         trade: 'plumber',
         job: 'Water pipe installation (copper)',
-        materialC: 8.5,
-        materialP: 5.5,
+        materialC: 22.30,
+        materialP: 14,
         proHours: 0.15,
         diyHours: 0.30,
         hourlyRate: 55,
@@ -290,8 +290,8 @@ void main() {
         name: 'electrical outlet',
         trade: 'electrician',
         job: 'Outlet installation',
-        materialC: 28,
-        materialP: 17.5,
+        materialC: 32,
+        materialP: 20.40,
         proHours: 0.75,
         diyHours: 1.9,
         hourlyRate: 55,
@@ -300,8 +300,8 @@ void main() {
         name: 'two electrical outlets',
         trade: 'electrician',
         job: 'Outlet installation',
-        materialC: 56,
-        materialP: 35,
+        materialC: 59,
+        materialP: 37.80,
         proHours: 1.5,
         diyHours: 3.8,
         hourlyRate: 55,
@@ -321,8 +321,8 @@ void main() {
         name: 'cable laying',
         trade: 'electrician',
         job: 'Cable laying',
-        materialC: 3.5,
-        materialP: 2.5,
+        materialC: 7.90,
+        materialP: 4.95,
         proHours: 0.1,
         diyHours: 0.25,
         hourlyRate: 55,
@@ -332,8 +332,8 @@ void main() {
         name: 'cable trunking',
         trade: 'electrician',
         job: 'Cable trunking installation',
-        materialC: 4,
-        materialP: 2.75,
+        materialC: 9.10,
+        materialP: 5.75,
         proHours: 0.07,
         diyHours: 0.17,
         hourlyRate: 55,
@@ -343,8 +343,8 @@ void main() {
         name: 'smoke detector',
         trade: 'electrician',
         job: 'Smoke detector installation',
-        materialC: 25.5,
-        materialP: 18.35,
+        materialC: 30.50,
+        materialP: 21.35,
         proHours: 0.25,
         diyHours: 0.60,
         hourlyRate: 55,
@@ -353,8 +353,8 @@ void main() {
         name: 'fence',
         trade: 'gardener',
         job: 'Fence installation',
-        materialC: 52,
-        materialP: 37,
+        materialC: 131,
+        materialP: 93,
         proHours: 0.5,
         diyHours: 1,
         hourlyRate: 40,
@@ -384,8 +384,8 @@ void main() {
         name: 'sealant',
         trade: 'tiler',
         job: 'Applying sealant',
-        materialC: 4.7,
-        materialP: 2.95,
+        materialC: 21,
+        materialP: 14.30,
         proHours: 0.05,
         diyHours: 0.125,
         hourlyRate: 45,
@@ -434,8 +434,8 @@ void main() {
         name: 'drywall partition',
         trade: 'carpenter',
         job: 'Partition wall installation',
-        materialC: 30,
-        materialP: 19.5,
+        materialC: 96.30,
+        materialP: 61.40,
         proHours: 0.33,
         diyHours: 1,
         hourlyRate: 45,
@@ -444,8 +444,8 @@ void main() {
         name: 'wall painting',
         trade: 'painter',
         job: 'Paint walls',
-        materialC: 4.5,
-        materialP: 3,
+        materialC: 57,
+        materialP: 38.10,
         proHours: 0.1,
         diyHours: 0.25,
         hourlyRate: 45,
@@ -454,8 +454,8 @@ void main() {
         name: 'ceiling painting',
         trade: 'painter',
         job: 'Paint ceilings',
-        materialC: 4.5,
-        materialP: 3,
+        materialC: 50,
+        materialP: 33.50,
         proHours: 0.1,
         diyHours: 0.25,
         hourlyRate: 45,
@@ -464,8 +464,8 @@ void main() {
         name: 'wallpaper',
         trade: 'painter',
         job: 'Wallpapering',
-        materialC: 7,
-        materialP: 5,
+        materialC: 58.50,
+        materialP: 39.50,
         proHours: 0.25,
         diyHours: 0.60,
         hourlyRate: 45,
@@ -474,8 +474,8 @@ void main() {
         name: 'paving',
         trade: 'gardener',
         job: 'Paving installation',
-        materialC: 48,
-        materialP: 33,
+        materialC: 66.80,
+        materialP: 45.52,
         proHours: 0.30,
         diyHours: 0.75,
         hourlyRate: 40,
@@ -484,8 +484,8 @@ void main() {
         name: 'wooden canopy',
         trade: 'gardener',
         job: 'Canopy construction',
-        materialC: 123,
-        materialP: 116,
+        materialC: 332,
+        materialP: 241.25,
         proHours: 0.80,
         diyHours: 2,
         hourlyRate: 40,
@@ -494,8 +494,8 @@ void main() {
         name: 'artificial grass',
         trade: 'gardener',
         job: 'Lawn laying',
-        materialC: 41.6,
-        materialP: 28.5,
+        materialC: 43.10,
+        materialP: 29.60,
         proHours: 0.10,
         diyHours: 0.25,
         hourlyRate: 40,
@@ -504,8 +504,8 @@ void main() {
         name: 'floor tiles',
         trade: 'tiler',
         job: 'Laying floor tiles',
-        materialC: 39.9,
-        materialP: 26.8,
+        materialC: 87,
+        materialP: 58.20,
         proHours: 0.50,
         diyHours: 1.20,
         hourlyRate: 45,
@@ -514,8 +514,8 @@ void main() {
         name: 'wall tiles',
         trade: 'tiler',
         job: 'Installing wall tiles',
-        materialC: 57.5,
-        materialP: 39,
+        materialC: 82,
+        materialP: 55.20,
         proHours: 0.40,
         diyHours: 1,
         hourlyRate: 45,
@@ -524,8 +524,8 @@ void main() {
         name: 'grouting',
         trade: 'tiler',
         job: 'Grouting',
-        materialC: 5.2,
-        materialP: 3.3,
+        materialC: 16,
+        materialP: 10.50,
         proHours: 0.10,
         diyHours: 0.25,
         hourlyRate: 45,
@@ -555,5 +555,39 @@ void main() {
         expect(result.savings, closeTo(proTotal - testCase.materialC, 0.001));
       });
     }
+
+    test('drywall 16 m² prices each material by quantity times C-price', () {
+      final provider = OnboardingProvider()
+        ..selectJob('Carpenter', 'carpenter')
+        ..selectSpecificJob('Partition wall installation')
+        ..updateMeasurements(
+          length: 4,
+          height: 4,
+          includeExtra: false,
+        );
+
+      final rows = provider.materials;
+      Map<String, dynamic> row(String name) =>
+          rows.firstWhere((item) => item['name'] == name);
+
+      expect(row('Gipsplaat')['qty'], '6 stuks');
+      expect(row('Gipsplaat')['price'], '€ 72.00');
+      expect(row('Gipsplaatschroeven')['qty'], '2 dozen (320 schroeven)');
+      expect(row('Gipsplaatschroeven')['price'], '€ 16.00');
+      expect(row('Schuurpapier')['qty'], '1 stuk');
+      expect(row('Schuurpapier')['price'], '€ 5.00');
+      expect(row('Puinzakken')['qty'], '1 rol');
+      expect(row('Puinzakken')['price'], '€ 4.00');
+      expect(row('C-profiel')['qty'], '8 stuks (32.0 m)');
+      expect(row('C-profiel')['price'], '€ 128.00');
+      expect(row('U-profiel')['qty'], '3 stuks (9.0 m)');
+      expect(row('U-profiel')['price'], '€ 36.00');
+
+      for (final item in rows) {
+        expect(item['qty'], isNot(contains('m²')));
+        expect(item['price'], isNot('€ 41.17'));
+        expect(item['price'], isNot('€ 32.93'));
+      }
+    });
   });
 }

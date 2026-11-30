@@ -168,7 +168,8 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                       : field['label'] as String;
 
                   if (type == 'decimal') {
-                    final ctrl = _controllers[key] ??
+                    final ctrl =
+                        _controllers[key] ??
                         TextEditingController(text: '0.00');
                     return _buildDecimalField(
                       label: label,
@@ -177,8 +178,8 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                       ss: ss,
                     );
                   } else if (type == 'integer') {
-                    final ctrl = _controllers[key] ??
-                        TextEditingController(text: '1');
+                    final ctrl =
+                        _controllers[key] ?? TextEditingController(text: '1');
                     return _buildIntegerField(
                       label: label,
                       key: key,
@@ -190,9 +191,9 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                     final optionsEn = field['optionsEn'] != null
                         ? (field['optionsEn'] as List).cast<String>()
                         : options;
-                    final displayOptions =
-                        _isEn ? optionsEn : options;
-                    final currentValue = field['value'] as String? ?? options.first;
+                    final displayOptions = _isEn ? optionsEn : options;
+                    final currentValue =
+                        field['value'] as String? ?? options.first;
                     return _buildDropdownField(
                       label: label,
                       key: key,
@@ -209,8 +210,27 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
 
             if (_isPlint) ...[
               const SizedBox(height: 16),
+              Row(
+                children: [
+                  Checkbox(
+                    value: p.plinthHighTack,
+                    onChanged: (value) => ss(() {
+                      p.setPlinthHighTack(value ?? false);
+                    }),
+                  ),
+                  Expanded(
+                    child: Text(
+                      _isEn
+                          ? 'Uneven surface or large gaps? Add High Tack kit'
+                          : 'Oneffenheden of grote kieren? High Tack kit toevoegen',
+                    ),
+                  ),
+                ],
+              ),
               Text(
-                _isEn ? 'Quick-pick total length:' : 'Snel kiezen totale lengte:',
+                _isEn
+                    ? 'Quick-pick total length:'
+                    : 'Snel kiezen totale lengte:',
                 style: Utils.getTextStyle(
                   baseSize: 12,
                   isBold: true,
@@ -221,8 +241,9 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
               Wrap(
                 spacing: 8,
                 runSpacing: 8,
-                children: [8.0, 10.0, 12.0, 15.0, 18.0, 20.0, 25.0, 30.0]
-                    .map((m) {
+                children: [8.0, 10.0, 12.0, 15.0, 18.0, 20.0, 25.0, 30.0].map((
+                  m,
+                ) {
                   final isSel = (p.customLength - m).abs() < 0.01;
                   return GestureDetector(
                     onTap: () {
@@ -241,8 +262,7 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                             ? Utils.kOrange.withValues(alpha: 0.12)
                             : Colors.grey.shade100,
                         border: Border.all(
-                          color:
-                              isSel ? Utils.kOrange : Colors.grey.shade300,
+                          color: isSel ? Utils.kOrange : Colors.grey.shade300,
                           width: isSel ? 1.8 : 1.0,
                         ),
                         borderRadius: BorderRadius.circular(10),
@@ -283,8 +303,7 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
               decoration: BoxDecoration(
                 color: Colors.green.withValues(alpha: 0.07),
                 borderRadius: BorderRadius.circular(12),
-                border:
-                    Border.all(color: Colors.green.withValues(alpha: 0.25)),
+                border: Border.all(color: Colors.green.withValues(alpha: 0.25)),
               ),
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
@@ -337,15 +356,15 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
           const SizedBox(height: 8),
           Container(
             decoration: BoxDecoration(
-              border:
-                  Border.all(color: Utils.kDarkBlue.withValues(alpha: 0.3)),
+              border: Border.all(color: Utils.kDarkBlue.withValues(alpha: 0.3)),
               borderRadius: BorderRadius.circular(12),
               color: Utils.kDarkBlue.withValues(alpha: 0.03),
             ),
             child: TextField(
               controller: controller,
-              keyboardType:
-                  const TextInputType.numberWithOptions(decimal: true),
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
               inputFormatters: [
                 FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
               ],
@@ -432,9 +451,7 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                   child: TextField(
                     controller: controller,
                     keyboardType: TextInputType.number,
-                    inputFormatters: [
-                      FilteringTextInputFormatter.digitsOnly,
-                    ],
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                     textAlign: TextAlign.center,
                     style: Utils.getTextStyle(
                       baseSize: 18,
@@ -507,8 +524,9 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
             runSpacing: 8,
             children: List.generate(options.length, (i) {
               final isSel = options[i] == currentValue;
-              final display =
-                  i < displayOptions.length ? displayOptions[i] : options[i];
+              final display = i < displayOptions.length
+                  ? displayOptions[i]
+                  : options[i];
               return GestureDetector(
                 onTap: () {
                   p.setCustomMaterial(options[i]);
@@ -560,7 +578,6 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
       ),
     );
   }
-
 }
 
 // ── Private helpers ─────────────────────────────────────────────────────────
@@ -569,7 +586,11 @@ class _StepBtn extends StatelessWidget {
   final IconData icon;
   final VoidCallback onTap;
   final bool filled;
-  const _StepBtn({required this.icon, required this.onTap, this.filled = false});
+  const _StepBtn({
+    required this.icon,
+    required this.onTap,
+    this.filled = false,
+  });
 
   @override
   Widget build(BuildContext context) {

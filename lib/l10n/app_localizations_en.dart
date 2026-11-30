@@ -3227,27 +3227,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqVloerleggenA1 =>
-      'Follow the manufacturer\'s instructions; often 48 hours.';
+      'Yes, leave the packs in the room where they will be installed for at least 48 hours so the material adapts to the temperature and humidity.';
 
   @override
   String get faqVloerleggenQ2 => 'What if the subfloor is not level?';
 
   @override
-  String get faqVloerleggenA2 => 'Level it or use a suitable underlay.';
+  String get faqVloerleggenA2 =>
+      'Yes, many apartments require sound-reducing underlay with a TNO/NSG mark to prevent nuisance for neighbours.';
 
   @override
   String get faqVloerleggenQ3 => 'Do I need underlay?';
 
   @override
   String get faqVloerleggenA3 =>
-      'Usually yes, for sound insulation and stability.';
+      'Yes, provided the laminate is suitable (check the instructions) and the underlay allows heat to pass through.';
 
   @override
   String get faqVloerleggenQ4 => 'How much space should I leave at the walls?';
 
   @override
   String get faqVloerleggenA4 =>
-      'Maintain the edge clearance specified by the manufacturer.';
+      'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the starter kit.';
 
   @override
   String get faqVloerleggenQ5 =>
@@ -3255,34 +3256,35 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqVloerleggenA5 =>
-      'Follow the click-lock system\'s instructions; many systems can be walked on immediately.';
+      'Ensure the subfloor is completely level and clean. On a wooden subfloor, levelling compound may be used.';
 
   @override
   String get faqVloerleggenQ6 => 'How do I prevent creaking?';
 
   @override
   String get faqVloerleggenA6 =>
-      'Ensure a level subfloor and correct installation.';
+      'If a vapour barrier is used as underlay, seal the joints with aluminium tape to prevent moisture from entering underneath.';
 
   @override
   String get faqVloerleggenQ7 => 'What should I do if a plank is damaged?';
 
   @override
   String get faqVloerleggenA7 =>
-      'Replace it according to the manufacturer\'s instructions.';
+      'Most click systems can be walked on immediately. Always follow the manufacturer\'s instructions.';
 
   @override
   String get faqVloerleggenQ8 => 'How do I maintain the floor?';
 
   @override
   String get faqVloerleggenA8 =>
-      'Use a suitable cleaning product and do not make the floor too wet.';
+      'Replace the plank. Always keep a few offcuts from the same pack for future repairs.';
 
   @override
   String get faqVloerleggenQ9 => 'What safety precautions are required?';
 
   @override
-  String get faqVloerleggenA9 => 'Wear eye and hearing protection when sawing.';
+  String get faqVloerleggenA9 =>
+      'Wear eye and hearing protection when sawing planks. Use knee protectors while laying.';
 
   @override
   String get faqVloerleggenQ10 => 'Best tip?';
@@ -3302,59 +3304,65 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqDeurPlaatsenQ1 => 'Which type of interior door?';
 
   @override
-  String get faqDeurPlaatsenA1 => 'Flush door or rebated door.';
+  String get faqDeurPlaatsenA1 =>
+      'A flush door fits into the frame. A surface-mounted door overlaps the frame. Measure carefully.';
 
   @override
-  String get faqDeurPlaatsenQ2 => 'How do I measure the door and frame?';
+  String get faqDeurPlaatsenQ2 => 'Why use 4 hinges instead of 3?';
 
   @override
   String get faqDeurPlaatsenA2 =>
-      'Measure the structural opening and clearance according to the manufacturer\'s instructions.';
+      'Use four hinges for doors higher than 220 cm or heavy solid-core doors to prevent warping.';
 
   @override
-  String get faqDeurPlaatsenQ3 => 'Where should the hinges go?';
+  String get faqDeurPlaatsenQ3 => 'How do I measure the door and frame?';
 
   @override
-  String get faqDeurPlaatsenA3 => 'Follow the manufacturer\'s instructions.';
+  String get faqDeurPlaatsenA3 =>
+      'Measure the clear opening and allow 2 to 3 mm clearance around the door.';
 
   @override
-  String get faqDeurPlaatsenQ4 => 'How do I prevent the door from sticking?';
+  String get faqDeurPlaatsenQ4 => 'Do I need to trim the door?';
 
   @override
-  String get faqDeurPlaatsenA4 => 'Ensure the correct clearance and alignment.';
+  String get faqDeurPlaatsenA4 =>
+      'Existing frames are rarely perfectly straight. Trim the door if needed with an electric planer or hand saw.';
 
   @override
   String get faqDeurPlaatsenQ5 => 'What if the door does not hang properly?';
 
   @override
-  String get faqDeurPlaatsenA5 => 'Check the frame, hinges, and clearance.';
+  String get faqDeurPlaatsenA5 =>
+      'Check that the frame is level and the hinges are aligned correctly.';
 
   @override
-  String get faqDeurPlaatsenQ6 => 'Do I need to wait before painting?';
-
-  @override
-  String get faqDeurPlaatsenA6 =>
-      'Follow the paint manufacturer\'s instructions.';
-
-  @override
-  String get faqDeurPlaatsenQ7 => 'How do I prevent warping?';
-
-  @override
-  String get faqDeurPlaatsenA7 => 'Apply proper primer and finishing.';
-
-  @override
-  String get faqDeurPlaatsenQ8 =>
+  String get faqDeurPlaatsenQ6 =>
       'How do I maintain the hinges and locking hardware?';
 
   @override
-  String get faqDeurPlaatsenA8 => 'Follow the manufacturer\'s instructions.';
+  String get faqDeurPlaatsenA6 =>
+      'Occasionally lubricate the hinges with a drop of oil and check the lock screws.';
 
   @override
-  String get faqDeurPlaatsenQ9 => 'What are the most common mistakes?';
+  String get faqDeurPlaatsenQ7 => 'What are the most common mistakes?';
+
+  @override
+  String get faqDeurPlaatsenA7 =>
+      'Incorrect sizing (door too large or too small), or failing to level the frame.';
+
+  @override
+  String get faqDeurPlaatsenQ8 => 'Do I need to pre-drill?';
+
+  @override
+  String get faqDeurPlaatsenA8 =>
+      'Pre-drill with a 2 or 3 mm wood drill bit to prevent the wood from splitting.';
+
+  @override
+  String get faqDeurPlaatsenQ9 => 'What safety precautions are required?';
 
   @override
   String get faqDeurPlaatsenA9 =>
-      'Incorrect measurements, clearance, or hardware.';
+      'Use a door lifter when lifting (to prevent back strain) and wear safety glasses when drilling or sawing.';
 
   @override
   String get faqDeurPlaatsenQ10 => 'Best tip?';
@@ -3441,35 +3449,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqPlakplintQ1 => 'Should I clean the wall and floor?';
 
   @override
-  String get faqPlakplintA1 => 'Yes, they must be clean, dry, and dust-free.';
+  String get faqPlakplintA1 =>
+      'Yes, dust and grease prevent the adhesive from bonding. Degrease the floor and let it dry.';
 
   @override
   String get faqPlakplintQ2 => 'How do I cut a mitre?';
 
   @override
   String get faqPlakplintA2 =>
-      'Use a mitre box or mitre saw and measure the angle.';
+      'Use a mitre saw if possible. A skirting board cutter is a fast alternative. Always measure the angle again.';
 
   @override
   String get faqPlakplintQ3 => 'How many metres of skirting do I need?';
 
   @override
-  String get faqPlakplintA3 => 'Perimeter plus 10% for cutting waste.';
+  String get faqPlakplintA3 =>
+      'Measure the room perimeter and add 10% for cutting waste. A stick-on skirting board is usually 2.40 metres long.';
 
   @override
   String get faqPlakplintQ4 =>
-      'How do I prevent the skirting from coming loose?';
+      'Do I need to acclimatise adhesive skirting boards?';
 
   @override
   String get faqPlakplintA4 =>
-      'Ensure the floor is clean and dry, and press firmly.';
+      'Yes, leave them in the room for 24 hours beforehand to prevent shrinkage or loosening.';
 
   @override
-  String get faqPlakplintQ5 => 'How do I hide uneven areas?';
+  String get faqPlakplintQ5 => 'How do I deal with uneven surfaces?';
 
   @override
   String get faqPlakplintA5 =>
-      'Do not use sealant for this; ensure the floor is level.';
+      'Use High Tack sealant where the skirting does not bond because of gaps. Ensure the floor itself is level.';
 
   @override
   String get faqPlakplintQ6 =>
@@ -3477,25 +3487,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqPlakplintA6 =>
-      'It is ready immediately; follow the adhesive or sealant instructions.';
+      'Yes, wait 24 hours before placing heavy furniture against the skirting so the adhesive or sealant can cure.';
 
   @override
   String get faqPlakplintQ7 => 'What if the skirting does not fit tightly?';
 
   @override
-  String get faqPlakplintA7 => 'Check the floor; use filler for large gaps.';
+  String get faqPlakplintA7 =>
+      'Check the floor for humps. For small gaps, use acrylic sealant.';
 
   @override
-  String get faqPlakplintQ8 => 'How do I maintain skirting boards?';
+  String get faqPlakplintQ8 => 'What if the skirting does not fit tightly?';
 
   @override
-  String get faqPlakplintA8 => 'Wipe with a damp cloth.';
+  String get faqPlakplintA8 =>
+      'Check the floor for humps. Use acrylic sealant for small gaps.';
 
   @override
   String get faqPlakplintQ9 => 'What safety precautions are required?';
 
   @override
-  String get faqPlakplintA9 => 'Wear eye and hearing protection when sawing.';
+  String get faqPlakplintA9 =>
+      'Wear eye and hearing protection when sawing. Keep your fingers away from the skirting cutter.';
 
   @override
   String get faqPlakplintQ10 => 'Best tip?';
@@ -3583,58 +3596,64 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqTrapRenoverenQ1 => 'Do I need to level the staircase?';
 
   @override
-  String get faqTrapRenoverenA1 => 'Only if needed.';
+  String get faqTrapRenoverenA1 =>
+      'Only if the treads are badly damaged or uneven. Otherwise, use a suitable underlayment or adhesive.';
 
   @override
   String get faqTrapRenoverenQ2 => 'How much material do I need?';
 
   @override
   String get faqTrapRenoverenA2 =>
-      'Count the steps and measure the width, depth, and height. Allow for cutting waste.';
+      'Count the number of treads and measure width, depth and height (riser). Allow 10% for cutting waste.';
 
   @override
   String get faqTrapRenoverenQ3 => 'Which adhesive should I use?';
 
   @override
-  String get faqTrapRenoverenA3 => 'An adhesive suitable for laminate.';
+  String get faqTrapRenoverenA3 =>
+      'Use special stair adhesive. Nails or screws can also be used, but watch for splitting.';
 
   @override
   String get faqTrapRenoverenQ4 => 'Do I need to wait before using the stairs?';
 
   @override
-  String get faqTrapRenoverenA4 => 'Follow the adhesive manufacturer.';
+  String get faqTrapRenoverenA4 =>
+      'Follow the adhesive curing time (often 24 hours) before using the stairs again.';
 
   @override
   String get faqTrapRenoverenQ5 => 'How do I finish the edges?';
 
   @override
-  String get faqTrapRenoverenA5 => 'With stair nosings and profiles.';
+  String get faqTrapRenoverenA5 =>
+      'Use stair nosings (profiles) for the front edge and sealant or corner profiles for the sides.';
 
   @override
   String get faqTrapRenoverenQ6 => 'What if a step is damaged?';
 
   @override
-  String get faqTrapRenoverenA6 => 'Repair or replace the step.';
+  String get faqTrapRenoverenA6 =>
+      'Repair the tread first with wood filler or replace it before applying the laminate.';
 
   @override
   String get faqTrapRenoverenQ7 => 'How do I maintain the staircase?';
 
   @override
-  String get faqTrapRenoverenA7 => 'Follow the maintenance advice.';
+  String get faqTrapRenoverenA7 =>
+      'Clean the stairs with a damp cloth and do not use aggressive cleaning agents.';
 
   @override
   String get faqTrapRenoverenQ8 => 'What safety precautions are required?';
 
   @override
   String get faqTrapRenoverenA8 =>
-      'Stable access, ventilation, and personal protection.';
+      'Ensure a stable staircase (use a ladder aid) and good ventilation when gluing.';
 
   @override
   String get faqTrapRenoverenQ9 => 'What are the most common mistakes?';
 
   @override
   String get faqTrapRenoverenA9 =>
-      'Measuring, preparation, adhesive, and finishing.';
+      'Incorrect measurements, insufficient adhesive or poor finishing of the stair nosing.';
 
   @override
   String get faqTrapRenoverenQ10 => 'Best tip?';
@@ -3650,82 +3669,82 @@ class AppLocalizationsEn extends AppLocalizations {
       'Use stair nosings and profiles suitable for the chosen system. Follow the manufacturer\'s instructions for a neat finish.';
 
   @override
-  String get faqWandPlaatsenQ1 => 'What is the correct stud spacing?';
+  String get faqWandPlaatsenQ1 =>
+      'What is the correct centre-to-centre spacing?';
 
   @override
   String get faqWandPlaatsenA1 =>
-      'Follow the selected wall system and the manufacturer\'s instructions. A spacing of 600 mm is common in many Metal Stud systems, but it is not universally correct for every board, wall, or load.';
+      'Normally 600 mm (60 cm). This is strong enough for normal use.';
 
   @override
-  String get faqWandPlaatsenQ2 => 'Do I need insulation?';
+  String get faqWandPlaatsenQ2 => 'How do I build the frame level?';
 
   @override
   String get faqWandPlaatsenA2 =>
-      'Insulation depends on the purpose of the wall, such as thermal insulation or sound insulation. Choose a material and thickness suitable for the selected wall system.';
+      'Use a chalk line for the lines on the floor/ceiling and a long spirit level for the studs.';
 
   @override
-  String get faqWandPlaatsenQ3 => 'How do I build the frame level?';
+  String get faqWandPlaatsenQ3 => 'Do I need to use moisture-resistant board?';
 
   @override
   String get faqWandPlaatsenA3 =>
-      'Mark out the wall, install the U-profiles according to the system, and check the floor, ceiling, and studs for alignment. Metal Stud U- and C-profiles are normally made from galvanized steel.';
+      'Yes, always use green moisture-resistant boards in bathrooms and kitchens.';
 
   @override
-  String get faqWandPlaatsenQ4 =>
-      'How long should I wait before sealing/jointing?';
+  String get faqWandPlaatsenQ4 => 'How do I finish joints and screw holes?';
 
   @override
   String get faqWandPlaatsenA4 =>
-      'There is no general mandatory 24-hour waiting period for the construction. Follow the processing times of the jointing compound, sealant, and other products used.';
+      'Apply joint compound, press joint tape into the wet compound and smooth it. Fill screw holes with a broad putty knife.';
 
   @override
-  String get faqWandPlaatsenQ5 => 'How do I finish the joints and screw holes?';
+  String get faqWandPlaatsenQ5 => 'What if the wall or floor is not flat?';
 
   @override
   String get faqWandPlaatsenA5 =>
-      'For plasterboard, use a suitable jointing/finishing system, such as joint compound and joint tape where required by the system. Follow the manufacturer\'s instructions.';
+      'Use setting wedges under the profiles. Never use expanding foam as structural filling.';
 
   @override
-  String get faqWandPlaatsenQ6 => 'What if the wall or floor is not level?';
+  String get faqWandPlaatsenQ6 => 'How do I hang a heavy object?';
 
   @override
   String get faqWandPlaatsenA6 =>
-      'Correctly align the frame using suitable, stable fixing and leveling materials. Do not use expanding foam as a general structural filler.';
+      'Use special plasterboard screws or fit a timber block behind the plasterboard in advance.';
 
   @override
-  String get faqWandPlaatsenQ7 => 'How do I maintain the wall?';
+  String get faqWandPlaatsenQ7 => 'Why should I use acoustic tape?';
 
   @override
   String get faqWandPlaatsenA7 =>
-      'After proper finishing, maintain the wall according to the selected paint or finishing system. Follow the instructions from the paint and board manufacturer.';
+      'Tape between the profiles and the floor/wall prevents sound from travelling through the structure (impact sound).';
 
   @override
-  String get faqWandPlaatsenQ8 => 'What safety measures are required?';
+  String get faqWandPlaatsenQ8 => 'Do I need to insulate the wall?';
 
   @override
   String get faqWandPlaatsenA8 =>
-      'Use eye, hand, and respiratory protection where necessary. Be careful with sharp profile edges and work from a stable ladder or platform that is suitable for the situation.';
+      'It is not mandatory, but strongly recommended for sound or thermal insulation. Use glass wool or stone wool.';
 
   @override
-  String get faqWandPlaatsenQ9 => 'What are the most common mistakes?';
+  String get faqWandPlaatsenQ9 => 'Which screws should I use?';
 
   @override
   String get faqWandPlaatsenA9 =>
-      'Common mistakes include: incorrect system selection, incorrect centre-to-centre (h.o.h.) spacing, insufficient fixing, missing reinforcement, and incorrect joint finishing.';
+      'Use fine-thread drywall screws and a depth stop on the drill to prevent screwing through the board.';
 
   @override
-  String get faqWandPlaatsenQ10 => 'What is the best tip for a strong wall?';
+  String get faqWandPlaatsenQ10 => 'What safety precautions are required?';
 
   @override
   String get faqWandPlaatsenA10 =>
-      'Plan heavy attachment points in advance and install suitable backing/support or system reinforcement according to the wall manufacturer\'s instructions.';
+      'Wear a dust mask, safety glasses and hearing protection. Use a stable base such as a ladder or scaffold.';
 
   @override
   String get faqWandPlaatsenQ11 => 'How do I hang a heavy object on this wall?';
 
   @override
   String get faqWandPlaatsenA11 =>
-      'Use special plasterboard screws or plugs for light objects. For heavy objects, a reinforced wooden block must be placed behind the plasterboard during construction of the wall.';
+      'Use special plasterboard screws or fit a timber block behind the plasterboard in advance.';
 
   @override
   String get faqVloertegelsBadkamerQ1 =>

@@ -3237,58 +3237,64 @@ class AppLocalizationsNl extends AppLocalizations {
   String get faqVloerleggenQ1 => 'Moet ik laminaat laten acclimatiseren?';
 
   @override
-  String get faqVloerleggenA1 => 'Volg de fabrikant; vaak 48 uur.';
+  String get faqVloerleggenA1 =>
+      'Ja, leg de pakken minimaal 48 uur in de ruimte waar ze geplaatst worden, zodat het materiaal kan wennen aan de temperatuur en luchtvochtigheid.';
 
   @override
   String get faqVloerleggenQ2 => 'Wat als de ondervloer niet vlak is?';
 
   @override
   String get faqVloerleggenA2 =>
-      'Egaliseren of een geschikte onderlaag gebruiken.';
+      'Ja, in veel appartementen is een geluiddempende ondervloer met TNO/NSG-keurmerk verplicht om overlast voor de buren te voorkomen.';
 
   @override
   String get faqVloerleggenQ3 => 'Heb ik een ondervloer nodig?';
 
   @override
   String get faqVloerleggenA3 =>
-      'Meestal wel, voor geluidsdemping en stabiliteit.';
+      'Ja, mits het laminaat hiervoor geschikt is (let op de gebruiksaanwijzing) en de ondervloer de warmte goed doorlaat.';
 
   @override
   String get faqVloerleggenQ4 => 'Hoeveel ruimte bij de muren?';
 
   @override
-  String get faqVloerleggenA4 => 'Randspeling volgens fabrikant aanhouden.';
+  String get faqVloerleggenA4 =>
+      'Houd een randspeling van 8 tot 10 mm aan. Gebruik hiervoor de afstandswiggen uit het starterspakket.';
 
   @override
   String get faqVloerleggenQ5 => 'Moet ik wachten voordat ik de vloer beloop?';
 
   @override
   String get faqVloerleggenA5 =>
-      'Volg het kliksysteem; veel systemen zijn direct beloopbaar.';
+      'Zorg voor een volledig vlakke en schone ondergrond. Strooi bij een houten ondervloer eventueel een egalisatiemiddel.';
 
   @override
   String get faqVloerleggenQ6 => 'Hoe voorkom ik kraken?';
 
   @override
-  String get faqVloerleggenA6 => 'Vlakke ondergrond en juiste montage.';
+  String get faqVloerleggenA6 =>
+      'Als je een dampdichte folie als ondervloer gebruikt, plak je de naden af met Alu-tape om te voorkomen dat er vocht onder de vloer komt.';
 
   @override
   String get faqVloerleggenQ7 => 'Wat bij een beschadigde plank?';
 
   @override
-  String get faqVloerleggenA7 => 'Vervang volgens fabrikant.';
+  String get faqVloerleggenA7 =>
+      'De meeste kliksystemen zijn direct beloopbaar. Volg hiervoor altijd de instructies van de fabrikant.';
 
   @override
   String get faqVloerleggenQ8 => 'Hoe onderhoud ik de vloer?';
 
   @override
-  String get faqVloerleggenA8 => 'Geschikt middel, niet te nat.';
+  String get faqVloerleggenA8 =>
+      'Vervang de plank. Bewaar altijd een paar reststukken van hetzelfde pak voor eventuele latere reparaties.';
 
   @override
   String get faqVloerleggenQ9 => 'Welke veiligheidsmaatregelen?';
 
   @override
-  String get faqVloerleggenA9 => 'Oog- en oorbescherming bij zagen.';
+  String get faqVloerleggenA9 =>
+      'Draag oog- en oorbescherming bij het zagen van de planken. Gebruik kniebeschermers bij het leggen.';
 
   @override
   String get faqVloerleggenQ10 => 'Beste tip?';
@@ -3304,58 +3310,67 @@ class AppLocalizationsNl extends AppLocalizations {
   String get faqVloerleggenA11 => 'Geschikt middel, niet te nat.';
 
   @override
-  String get faqDeurPlaatsenQ1 => 'Welk type binnendeur?';
+  String get faqDeurPlaatsenQ1 => 'Welk type binnendeur heb ik?';
 
   @override
-  String get faqDeurPlaatsenA1 => 'Stomp of opdek.';
+  String get faqDeurPlaatsenA1 =>
+      'Een stompe deur valt in het kozijn. Een opdekdeur valt over het kozijn heen. Meet dit goed op.';
 
   @override
-  String get faqDeurPlaatsenQ2 => 'Hoe meet ik deur en kozijn op?';
+  String get faqDeurPlaatsenQ2 => 'Waarom 4 scharnieren in plaats van 3?';
 
   @override
-  String get faqDeurPlaatsenA2 => 'Dagmaat en speling volgens fabrikant.';
+  String get faqDeurPlaatsenA2 =>
+      'Bij deuren hoger dan 220 cm of zware deuren (volspaan) is een 4e scharnier aan te raden om kromtrekken van de deur te voorkomen.';
 
   @override
-  String get faqDeurPlaatsenQ3 => 'Waar komen de scharnieren?';
+  String get faqDeurPlaatsenQ3 => 'Hoe meet ik deur en kozijn op?';
 
   @override
-  String get faqDeurPlaatsenA3 => 'Volg de fabrikant.';
+  String get faqDeurPlaatsenA3 =>
+      'Meet de dagmaat (binnenkant kozijn) en houd rekening met 2 tot 3 mm speling rondom.';
 
   @override
-  String get faqDeurPlaatsenQ4 => 'Hoe voorkom ik klemmen?';
+  String get faqDeurPlaatsenQ4 => 'Moet ik de deur bijschaven?';
 
   @override
-  String get faqDeurPlaatsenA4 => 'Correcte speling en uitlijning.';
+  String get faqDeurPlaatsenA4 =>
+      'Een bestaand kozijn is zelden perfect recht. Schaal de deur indien nodig bij met een elektrische schaaf of handzaag.';
 
   @override
   String get faqDeurPlaatsenQ5 => 'Wat als de deur niet goed hangt?';
 
   @override
-  String get faqDeurPlaatsenA5 => 'Controleer kozijn, scharnieren en speling.';
+  String get faqDeurPlaatsenA5 =>
+      'Controleer of het kozijn waterpas staat en of de scharnieren goed zijn uitgelijnd.';
 
   @override
-  String get faqDeurPlaatsenQ6 => 'Moet ik wachten met schilderen?';
+  String get faqDeurPlaatsenQ6 => 'Hoe onderhoud ik het hang- en sluitwerk?';
 
   @override
-  String get faqDeurPlaatsenA6 => 'Volg de verf-fabrikant.';
+  String get faqDeurPlaatsenA6 =>
+      'Smeer de scharnieren af en toe met een druppel olie en controleer de schroeven van het slot.';
 
   @override
-  String get faqDeurPlaatsenQ7 => 'Hoe voorkom ik kromtrekken?';
+  String get faqDeurPlaatsenQ7 => 'Meest voorkomende fouten?';
 
   @override
-  String get faqDeurPlaatsenA7 => 'Goede gronding en afwerking.';
+  String get faqDeurPlaatsenA7 =>
+      'Verkeerde maatvoering (deur te groot/klein) of het niet waterpas stellen van het kozijn.';
 
   @override
   String get faqDeurPlaatsenQ8 => 'Hoe onderhoud ik hang- en sluitwerk?';
 
   @override
-  String get faqDeurPlaatsenA8 => 'Volg de fabrikant.';
+  String get faqDeurPlaatsenA8 =>
+      'Ja, voorboren met een houtboortje (2 of 3 mm) voorkomt dat het hout splijt bij het indraaien van schroeven.';
 
   @override
-  String get faqDeurPlaatsenQ9 => 'Meest voorkomende fouten?';
+  String get faqDeurPlaatsenQ9 => 'Welke veiligheidsmaatregelen?';
 
   @override
-  String get faqDeurPlaatsenA9 => 'Verkeerde maatvoering, speling of beslag.';
+  String get faqDeurPlaatsenA9 =>
+      'Gebruik een deurheffer voor het tillen (voorkom rugklachten) en draag een veiligheidsbril bij het boren/zagen.';
 
   @override
   String get faqDeurPlaatsenQ10 => 'Beste tip?';
@@ -3439,57 +3454,64 @@ class AppLocalizationsNl extends AppLocalizations {
   String get faqPlakplintQ1 => 'Moet ik muur en vloer schoonmaken?';
 
   @override
-  String get faqPlakplintA1 => 'Ja, schoon, droog en stofvrij.';
+  String get faqPlakplintA1 =>
+      'Ja, stof en vet zorgen ervoor dat de lijm niet hecht. Neem de vloer af met een ontvetter en laat het drogen.';
 
   @override
   String get faqPlakplintQ2 => 'Hoe zaag ik een verstek?';
 
   @override
-  String get faqPlakplintA2 => 'Verstekbak of verstekzaag, meet de hoek.';
+  String get faqPlakplintA2 =>
+      'Gebruik bij voorkeur een afkortzaag. Een plintenschaar is een snel alternatief. Meet de hoek altijd na.';
 
   @override
   String get faqPlakplintQ3 => 'Hoeveel meter plint?';
 
   @override
-  String get faqPlakplintA3 => 'Omtrek + 10% snijverlies.';
+  String get faqPlakplintA3 =>
+      'Meet de omtrek van de kamer en tel daar 10% bij op voor snijverlies. Een plakplint is vaak 2,40 meter lang.';
 
   @override
-  String get faqPlakplintQ4 => 'Hoe voorkom ik loslaten?';
+  String get faqPlakplintQ4 => 'Moet ik plakplinten laten acclimatiseren?';
 
   @override
-  String get faqPlakplintA4 => 'Schone, droge vloer; stevig aandrukken.';
+  String get faqPlakplintA4 =>
+      'Ja, leg ze 24 uur van tevoren in de kamer om krimp of loslaten te voorkomen.';
 
   @override
   String get faqPlakplintQ5 => 'Hoe werk ik oneffenheden weg?';
 
   @override
-  String get faqPlakplintA5 => 'Niet met kit; zorg voor een vlakke vloer.';
+  String get faqPlakplintA5 =>
+      'Gebruik High Tack kit voor kieren waar de plint niet goed pakt. Zorg dat de vloer zelf vlak is.';
 
   @override
   String get faqPlakplintQ6 => 'Moet ik wachten voordat de plint wordt belast?';
 
   @override
   String get faqPlakplintA6 =>
-      'Direct klaar; volg het lijm- of kitvoorschrift.';
+      'Ja, wacht 24 uur voordat je zware meubels tegen de plint plaatst, zodat de lijm of kit kan uitharden.';
 
   @override
   String get faqPlakplintQ7 => 'Wat als de plint niet strak aansluit?';
 
   @override
   String get faqPlakplintA7 =>
-      'Controleer de vloer; vulmiddel bij grote kieren.';
+      'Controleer de vloer op hobbels. Gebruik eventueel acrylaatkit voor kleine kiertjes.';
 
   @override
-  String get faqPlakplintQ8 => 'Hoe onderhoud ik plinten?';
+  String get faqPlakplintQ8 => 'Wat als de plint niet strak aansluit?';
 
   @override
-  String get faqPlakplintA8 => 'Vochtige doek.';
+  String get faqPlakplintA8 =>
+      'Controleer de vloer op hobbels. Gebruik eventueel acrylaatkit voor kleine kiertjes.';
 
   @override
   String get faqPlakplintQ9 => 'Welke veiligheidsmaatregelen?';
 
   @override
-  String get faqPlakplintA9 => 'Oog- en oorbescherming bij zagen.';
+  String get faqPlakplintA9 =>
+      'Draag oog- en oorbescherming bij het zagen. Let op je vingers bij de plintenschaar.';
 
   @override
   String get faqPlakplintQ10 => 'Beste tip?';
@@ -3575,58 +3597,65 @@ class AppLocalizationsNl extends AppLocalizations {
   String get faqTrapRenoverenQ1 => 'Moet ik de trap egaliseren?';
 
   @override
-  String get faqTrapRenoverenA1 => 'Alleen als dat nodig is.';
+  String get faqTrapRenoverenA1 =>
+      'Alleen als de treden erg beschadigd of ongelijk zijn. Gebruik anders een geschikte ondertapijt of lijm.';
 
   @override
   String get faqTrapRenoverenQ2 => 'Hoeveel materiaal heb ik nodig?';
 
   @override
   String get faqTrapRenoverenA2 =>
-      'Tel de treden en meet breedte, diepte en hoogte. Houd zaagverlies aan.';
+      'Tel het aantal treden en meet breedte, diepte en hoogte (stootbord). Houd rekening met 10% snijverlies.';
 
   @override
   String get faqTrapRenoverenQ3 => 'Welke lijm gebruik ik?';
 
   @override
-  String get faqTrapRenoverenA3 => 'Een lijm die geschikt is voor laminaat.';
+  String get faqTrapRenoverenA3 =>
+      'Gebruik speciale traplijm. Spijkeren of schroeven kan ook, maar let op splijten.';
 
   @override
   String get faqTrapRenoverenQ4 =>
       'Moet ik wachten voordat ik de trap gebruik?';
 
   @override
-  String get faqTrapRenoverenA4 => 'Volg de lijmfabrikant.';
+  String get faqTrapRenoverenA4 =>
+      'Volg de uithardingstijd van de lijm (vaak 24 uur) voordat je de trap weer gebruikt.';
 
   @override
   String get faqTrapRenoverenQ5 => 'Hoe werk ik de randen af?';
 
   @override
-  String get faqTrapRenoverenA5 => 'Met trapneuzen en profielen.';
+  String get faqTrapRenoverenA5 =>
+      'Gebruik trapneuzen (profielen) voor de voorzijde en kit of hoekprofielen voor de zijkanten.';
 
   @override
   String get faqTrapRenoverenQ6 => 'Wat als een trede beschadigd is?';
 
   @override
-  String get faqTrapRenoverenA6 => 'Repareer of vervang de trede.';
+  String get faqTrapRenoverenA6 =>
+      'Herstel de trede eerst met houtvuller of vervang deze voordat je het laminaat aanbrengt.';
 
   @override
   String get faqTrapRenoverenQ7 => 'Hoe onderhoud ik de trap?';
 
   @override
-  String get faqTrapRenoverenA7 => 'Volg het onderhoudsadvies.';
+  String get faqTrapRenoverenA7 =>
+      'Neem de trap af met een vochtige doek en gebruik geen agressieve schoonmaakmiddelen.';
 
   @override
   String get faqTrapRenoverenQ8 => 'Welke veiligheidsmaatregelen?';
 
   @override
   String get faqTrapRenoverenA8 =>
-      'Stabiele toegang, ventilatie en persoonlijke bescherming.';
+      'Zorg voor een stabiele trap (gebruik een trapspin) en goede ventilatie bij het lijmen.';
 
   @override
   String get faqTrapRenoverenQ9 => 'Meest voorkomende fouten?';
 
   @override
-  String get faqTrapRenoverenA9 => 'Meten, voorbereiding, lijm en afwerking.';
+  String get faqTrapRenoverenA9 =>
+      'Verkeerde maatvoering, onvoldoende lijm of het niet goed afwerken van de neus.';
 
   @override
   String get faqTrapRenoverenQ10 => 'Beste tip?';
@@ -3642,76 +3671,74 @@ class AppLocalizationsNl extends AppLocalizations {
       'Gebruik trapneuzen en profielen die geschikt zijn voor het gekozen systeem. Volg de instructies van de fabrikant voor een nette afwerking.';
 
   @override
-  String get faqWandPlaatsenQ1 =>
-      'Wat is de juiste hart-op-hart afstand voor de staanders?';
+  String get faqWandPlaatsenQ1 => 'Wat is de juiste hart-op-hartafstand?';
 
   @override
   String get faqWandPlaatsenA1 =>
-      'Volg het gekozen wandsysteem en de instructies van de fabrikant. Een afstand van 600 mm is gebruikelijk in veel Metal Stud systemen, maar is niet universeel correct voor elke plaat, wand of belasting.';
+      'Standaard 600 mm (60 cm). Dit is sterk genoeg voor normaal gebruik.';
 
   @override
-  String get faqWandPlaatsenQ2 => 'Heb ik isolatie nodig?';
+  String get faqWandPlaatsenQ2 => 'Hoe bouw ik het frame waterpas?';
 
   @override
   String get faqWandPlaatsenA2 =>
-      'Isolatie is afhankelijk van het doel van de wand, zoals thermische isolatie of geluidsisolatie. Kies een materiaal en dikte die geschikt is voor het gekozen wandsysteem.';
+      'Gebruik een slaglijnmolen voor de lijnen op de vloer/plafond en een lange waterpas voor de staanders.';
 
   @override
-  String get faqWandPlaatsenQ3 => 'Hoe bouw ik het frame waterpas?';
+  String get faqWandPlaatsenQ3 => 'Moet ik een vochtwerende plaat gebruiken?';
 
   @override
   String get faqWandPlaatsenA3 =>
-      'Teken de wand af, installeer de U-profielen volgens het systeem en controleer de vloer, plafond en staanders op uitlijning. Metal Stud U- en C-profielen zijn normaal gesproken gemaakt van verzinkt staal.';
+      'Ja, gebruik altijd groene vochtwerende platen in badkamers en keukens.';
 
   @override
-  String get faqWandPlaatsenQ4 =>
-      'Hoe lang moet ik wachten voor ik kan afvoegen/kitten?';
+  String get faqWandPlaatsenQ4 => 'Hoe werk ik de naden en schroefgaten weg?';
 
   @override
   String get faqWandPlaatsenA4 =>
-      'Er is geen algemene verplichte wachttijd van 24 uur voor de constructie. Volg de verwerkingstijden van de voegmassa, kit en andere gebruikte producten.';
+      'Breng voegenstuc aan, druk gaasband in de natte stuc en strijk af. Plamuur de schroefgaten af met een breed stucspaan.';
 
   @override
-  String get faqWandPlaatsenQ5 => 'Hoe werk ik de naden en schroefgaten af?';
+  String get faqWandPlaatsenQ5 => 'Wat als de muur of vloer niet vlak is?';
 
   @override
   String get faqWandPlaatsenA5 =>
-      'Gebruik voor gipsplaten een geschikt voeg-/afwerkingssysteem, zoals voegpasta en wapeningsband waar het systeem dit vereist. Volg de instructies van de fabrikant.';
+      'Gebruik stelwiggen onder de profielen. Gebruik absoluut geen purschuim als constructieve vulling.';
 
   @override
-  String get faqWandPlaatsenQ6 => 'Wat als de vloer of wand niet waterpas is?';
+  String get faqWandPlaatsenQ6 => 'Hoe hang ik een zwaar object op?';
 
   @override
   String get faqWandPlaatsenA6 =>
-      'Lijn het frame correct uit met behulp van geschikte, stabiele bevestigings- en uitvulmaterialen. Gebruik purschuim niet als algemeen constructief vulmiddel.';
+      'Gebruik speciale gipsplaatschroeven of bevestig vooraf een houten blok achter de gipsplaat.';
 
   @override
-  String get faqWandPlaatsenQ7 => 'Hoe onderhoud ik de wand?';
+  String get faqWandPlaatsenQ7 => 'Waarom moet ik akoestische tape gebruiken?';
 
   @override
   String get faqWandPlaatsenA7 =>
-      'Onderhoud de wand na een juiste afwerking volgens het gekozen verf- of afwerkingssysteem. Volg de instructies van de verf- en platenfabrikant.';
+      'De tape tussen de profielen en de vloer/muur voorkomt dat geluid zich via de constructie verspreidt (contactgeluid).';
 
   @override
-  String get faqWandPlaatsenQ8 => 'Welke veiligheidsmaatregelen zijn vereist?';
+  String get faqWandPlaatsenQ8 => 'Moet ik de wand isoleren?';
 
   @override
   String get faqWandPlaatsenA8 =>
-      'Gebruik oog-, hand- en adembescherming waar nodig. Pas op voor scherpe randen van de profielen en werk vanaf een stabiele trap of steiger die geschikt is voor de situatie.';
+      'Dit is niet verplicht, maar wel sterk aan te raden voor geluidsdemping of warmte-isolatie. Gebruik glaswol of steenwol.';
 
   @override
-  String get faqWandPlaatsenQ9 => 'Wat zijn de meest gemaakte fouten?';
+  String get faqWandPlaatsenQ9 => 'Welke schroeven moet ik gebruiken?';
 
   @override
   String get faqWandPlaatsenA9 =>
-      'Veelvoorkomende fouten zijn: verkeerde systeemkeuze, onjuiste hart-op-hart (h.o.h.) afstand, onvoldoende bevestiging, ontbrekende versteviging en verkeerde naadafwerking.';
+      'Gebruik gipsplaatschroeven met fijne draad en een dieptebegrenzer op de boormachine om te voorkomen dat je door het karton heen schroeft.';
 
   @override
-  String get faqWandPlaatsenQ10 => 'Wat is de beste tip voor een sterke wand?';
+  String get faqWandPlaatsenQ10 => 'Welke veiligheidsmaatregelen?';
 
   @override
   String get faqWandPlaatsenA10 =>
-      'Plan zware bevestigingspunten vooraf en installeer geschikte achterhout/ondersteuning of systeemversteviging volgens de instructies van de wandfabrikant.';
+      'Draag een stofmasker, veiligheidsbril en gehoorbescherming. Zorg voor een stabiele ondergrond (trap of steiger).';
 
   @override
   String get faqWandPlaatsenQ11 =>
@@ -3719,7 +3746,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get faqWandPlaatsenA11 =>
-      'Gebruik speciale gipsplaatschroeven of -pluggen voor lichte objecten. Voor zware objecten moet een verstevigd houten blok achter de gipsplaat zijn geplaatst tijdens de bouw van de wand.';
+      'Gebruik speciale gipsplaatschroeven of bevestig vooraf een houten blok achter de gipsplaat.';
 
   @override
   String get faqVloertegelsBadkamerQ1 =>

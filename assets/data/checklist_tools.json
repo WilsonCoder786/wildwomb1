@@ -10,16 +10,17 @@
   "_always_indoor_extra": "checklistStofferEnBlik",
   "Vloer leggen – laminaat": {
     "_default": [
-      "checklistWaterpas",
+      "checklistRolmaat",
+      "checklistPotlood",
       "checklistBlokhaak",
-      "checklistZwaaihaak",
+      "checklistDecoupeerzaag",
+      "checklistAfkortzaag",
       "checklistStanleymes",
       "checklistHamer",
-      "checklistContourmal",
       "checklistKniebeschermers",
-      "checklistDecoupeerzaag",
-      "checklistVerlengkabel",
-      "checklistAfkortzaag"
+      "checklistVeiligheidsbril",
+      "checklistGehoorbescherming",
+      "checklistStofferEnBlik"
     ],
     "_rental": [
       "checklistAfkortzaag"
@@ -32,37 +33,31 @@
       "checklistBlokhaak",
       "checklistHamer",
       "checklistBeitel",
-      "checklistSchroefboormachine",
-      "checklistDecoupeerzaag",
+      "checklistAccuschroefboormachine",
+      "checklistHoutboortjes",
       "checklistSpeedboor",
+      "checklistGatenzaag",
       "checklistKitpistool",
       "checklistDeken",
       "checklistDeurheffer",
       "checklistVerlengkabel",
-      "checklistCirkelzaag",
-      "checklistFreesmachine"
-    ],
-    "_rental": [
-      "checklistCirkelzaag",
-      "checklistFreesmachine"
-    ],
-    "_small_tools": [
-      "checklistDeurheffer",
-      "checklistBeitel",
-      "checklistDeken"
+      "checklistPotlood",
+      "checklistStofferEnBlik",
+      "checklistVeiligheidsbril"
     ]
   },
   "Plinten monteren – plakplint": {
     "_default": [
       "checklistRolmaat",
       "checklistWaterpas",
-      "checklistZwaaihaak",
-      "checklistBlokhaak",
+      "checklistPotlood",
+      "checklistDoek",
+      "checklistStofferEnBlik",
+      "checklistAfkortzaag",
+      "checklistPlintenknipper",
       "checklistVerstekbak",
       "checklistFijngetandeZaag",
-      "checklistDoek",
-      "checklistVerlengkabel",
-      "checklistVerstekzaag"
+      "checklistKitspuit"
     ],
     "_rental": [
       "checklistAfkortzaag"
@@ -125,31 +120,33 @@
       "checklistStanleymes",
       "checklistKitpistool",
       "checklistDecoupeerzaag",
-      "checklistSchroefboormachine",
+      "checklistAccuschroefboormachine",
       "checklistVerlengkabel",
+      "checklistPotlood",
+      "checklistStofferEnBlik",
       "checklistAfkortzaag",
-      "checklistTacker"
-    ],
-    "_rental": [
-      "checklistAfkortzaag",
-      "checklistTacker"
+      "checklistNietpistool"
     ]
   },
   "Wand plaatsen – gipsplaat met metaalstud": {
     "_default": [
+      "checklistRolmaat",
       "checklistWaterpas",
+      "checklistSlaglijnmolen",
       "checklistStanleymes",
-      "checklistGipsschaar",
-      "checklistPlamuurmes",
-      "checklistDecoupeerzaag",
-      "checklistSchroefboormachine",
-      "checklistTrapje",
-      "checklistVerlengkabel",
+      "checklistBlikschaar",
+      "checklistPotlood",
       "checklistKlopboormachine",
-      "checklistSteiger"
-    ],
-    "_rental": [
-      "checklistSteiger"
+      "checklistSDSBoortjes",
+      "checklistGipsplaatschraper",
+      "checklistAccuschroefboormachine",
+      "checklistDieptebegrenzer",
+      "checklistPlamuurmes",
+      "checklistBreedStucspaan",
+      "checklistSchuurblokje",
+      "checklistStofferEnBlik",
+      "checklistSteiger",
+      "checklistTrapje"
     ]
   },
   "Muur sauzen": {

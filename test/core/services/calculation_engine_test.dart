@@ -29,9 +29,9 @@ void main() {
         includeExtra: false,
       );
 
-      expect(result.materialCost, closeTo(31.00, 0.001));
-      expect(result.outsourcingCost, closeTo(30.75, 0.001));
-      expect(result.savings, closeTo(-0.25, 0.001));
+      expect(result.materialCost, closeTo(95.00, 0.001));
+      expect(result.outsourcingCost, closeTo(77.25, 0.001));
+      expect(result.savings, closeTo(-17.75, 0.001));
     });
 
     test('painting uses PDF material prices and trade rate', () {
@@ -135,9 +135,9 @@ void main() {
       expect(wallTiles.materialCost, closeTo(57.50, 0.001));
       expect(wallTiles.outsourcingCost, closeTo(57.00, 0.001));
       expect(wallTiles.savings, closeTo(-0.50, 0.001));
-      expect(drywall.materialCost, closeTo(30.00, 0.001));
-      expect(drywall.outsourcingCost, closeTo(34.35, 0.001));
-      expect(drywall.savings, closeTo(4.35, 0.001));
+      expect(drywall.materialCost, closeTo(83.00, 0.001));
+      expect(drywall.outsourcingCost, closeTo(67.35, 0.001));
+      expect(drywall.savings, closeTo(-15.65, 0.001));
       expect(canopy.materialCost, closeTo(123.00, 0.001));
       expect(canopy.outsourcingCost, closeTo(148.00, 0.001));
       expect(canopy.savings, closeTo(25.00, 0.001));

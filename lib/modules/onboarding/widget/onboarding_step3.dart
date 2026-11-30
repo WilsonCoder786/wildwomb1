@@ -1,4 +1,4 @@
-﻿import 'package:easy_four_diy/core/utils.dart';
+import 'package:easy_four_diy/core/utils.dart';
 import 'package:easy_four_diy/l10n/app_localizations.dart';
 import 'package:easy_four_diy/modules/onboarding/onboarding_provider.dart';
 import 'package:easy_four_diy/modules/onboarding/widget/build_gipsplaten_overview.dart';
@@ -289,6 +289,171 @@ class OnboardingStep3 extends StatelessWidget {
             const SizedBox(height: 10),
           ],
         ],
+
+        // ── Timmerman PDF smart questions ─────────────────────────────────
+        Builder(
+          builder: (context) {
+            final jobs = provider.selectedSpecificJobs.join(' ').toLowerCase();
+            final isLaminateJob =
+                jobs.contains('laminaat') || jobs.contains('laminate');
+            final isWallJob =
+                jobs.contains('gips') ||
+                jobs.contains('plasterboard') ||
+                jobs.contains('wand plaatsen') ||
+                jobs.contains('partition wall');
+
+            Widget choiceRow({
+              required String label,
+              required List<String> options,
+              required String selected,
+              required ValueChanged<String> onSelected,
+            }) {
+              return Padding(
+                padding: const EdgeInsets.only(bottom: 12),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      label,
+                      style: Utils.getTextStyle(
+                        baseSize: 12,
+                        isBold: true,
+                        color: Utils.kDarkBlue,
+                      ),
+                    ),
+                    const SizedBox(height: 6),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: options.map((option) {
+                        final active = selected == option;
+                        return ChoiceChip(
+                          label: Text(option),
+                          selected: active,
+                          onSelected: (_) => onSelected(option),
+                          selectedColor: Utils.kOrange.withValues(alpha: 0.18),
+                        );
+                      }).toList(),
+                    ),
+                  ],
+                ),
+              );
+            }
+
+            if (!isLaminateJob && !isWallJob) {
+              return const SizedBox.shrink();
+            }
+
+            return Container(
+              margin: const EdgeInsets.only(bottom: 12),
+              padding: const EdgeInsets.all(12),
+              decoration: BoxDecoration(
+                color: Colors.white,
+                borderRadius: BorderRadius.circular(12),
+                border: Border.all(
+                  color: Utils.kDarkBlue.withValues(alpha: 0.12),
+                ),
+              ),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  if (isLaminateJob) ...[
+                    choiceRow(
+                      label: isEn ? 'Laminate quality' : 'Kwaliteit laminaat',
+                      options: const ['Budget', 'Standaard', 'Premium'],
+                      selected: provider.laminateQuality,
+                      onSelected: provider.setLaminateQuality,
+                    ),
+                    choiceRow(
+                      label: isEn ? 'Living situation' : 'Woonsituatie',
+                      options: isEn
+                          ? const ['House', 'Apartment']
+                          : const ['Woning', 'Appartement'],
+                      selected: provider.isApartment
+                          ? (isEn ? 'Apartment' : 'Appartement')
+                          : (isEn ? 'House' : 'Woning'),
+                      onSelected: (value) => provider.setIsApartment(
+                        value == 'Appartement' || value == 'Apartment',
+                      ),
+                    ),
+                    choiceRow(
+                      label: isEn ? 'Underlay' : 'Ondervloer',
+                      options: isEn
+                          ? const ['Standard', 'Soundproof']
+                          : const ['Standaard', 'Geluiddempend'],
+                      selected: provider.isApartment
+                          ? (isEn ? 'Soundproof' : 'Geluiddempend')
+                          : (isEn ? 'Standard' : 'Standaard'),
+                      onSelected: (value) => provider.setFloorUnderlay(
+                        value == 'Soundproof'
+                            ? 'Geluiddempend'
+                            : value == 'Standard'
+                            ? 'Standaard'
+                            : value,
+                      ),
+                    ),
+                    Row(
+                      children: [
+                        Checkbox(
+                          value: provider.includeTransitionProfile,
+                          onChanged: (value) => provider
+                              .setIncludeTransitionProfile(value ?? false),
+                        ),
+                        Expanded(
+                          child: Text(
+                            isEn
+                                ? 'Add transition profile'
+                                : 'Overgangsprofiel toevoegen',
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                  if (isWallJob) ...[
+                    choiceRow(
+                      label: isEn ? 'Wall type' : 'Type wand',
+                      options: isEn
+                          ? const ['Lining wall', 'Partition wall']
+                          : const ['Voorzetwand', 'Scheidingswand'],
+                      selected: isEn
+                          ? (provider.wallType == 'Scheidingswand'
+                                ? 'Partition wall'
+                                : 'Lining wall')
+                          : provider.wallType,
+                      onSelected: (value) => provider.setWallType(
+                        value == 'Partition wall'
+                            ? 'Scheidingswand'
+                            : value == 'Lining wall'
+                            ? 'Voorzetwand'
+                            : value,
+                      ),
+                    ),
+                    choiceRow(
+                      label: isEn ? 'Wet room?' : 'Natte ruimte?',
+                      options: isEn ? const ['No', 'Yes'] : const ['Nee', 'Ja'],
+                      selected: provider.wallIsWetRoom
+                          ? (isEn ? 'Yes' : 'Ja')
+                          : (isEn ? 'No' : 'Nee'),
+                      onSelected: (value) => provider.setWallIsWetRoom(
+                        value == 'Ja' || value == 'Yes',
+                      ),
+                    ),
+                    choiceRow(
+                      label: isEn ? 'Add insulation?' : 'Isolatie toevoegen?',
+                      options: isEn ? const ['No', 'Yes'] : const ['Nee', 'Ja'],
+                      selected: provider.wallIncludeInsulation
+                          ? (isEn ? 'Yes' : 'Ja')
+                          : (isEn ? 'No' : 'Nee'),
+                      onSelected: (value) => provider.setWallIncludeInsulation(
+                        value == 'Ja' || value == 'Yes',
+                      ),
+                    ),
+                  ],
+                ],
+              ),
+            );
+          },
+        ),
 
         // Totale oppervlakte (read-only)
         BuildInputRow(

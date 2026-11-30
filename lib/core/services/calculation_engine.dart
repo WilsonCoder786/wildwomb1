@@ -20,6 +20,21 @@ class CalculationEngine {
     bool isTilerGrouting = false,
     bool isPlumber = false,
     bool includeExtra = true,
+    String laminateQuality = 'Standaard',
+    bool isApartment = false,
+    bool includeTransitionProfile = false,
+    String underlayType = 'Standaard',
+    int doorCount = 1,
+    double doorHeight = 2.015,
+    String doorType = 'Honingraat',
+    bool plinthHighTack = false,
+    int stairTreads = 1,
+    double stairDepth = 0.30,
+    double stairHeight = 0.18,
+    double stairWidth = 0.90,
+    String wallType = 'Voorzetwand',
+    bool isWetRoom = false,
+    bool includeWallInsulation = false,
   }) {
     if (isDeurbel) {
       // Doorbell installation (single unit)
@@ -91,17 +106,34 @@ class CalculationEngine {
       final double l = length > 0 ? length : 4.0;
       final double h = height > 0 ? height : 2.5;
       final double area = l * h;
+      final bool partition = wallType.toLowerCase().contains('scheid');
+      final bool greenBoard = isWetRoom;
 
-      // Universele regel: Snijverlies standaard +10%
-      const double wastePct = 0.10;
-      final double reserveArea = includeExtra ? area * (1.0 + wastePct) : area;
-      final double effectiveArea = includeExtra ? reserveArea : area;
+      final int boardsCount =
+          ((area * 1.10 / 3.12).ceil() * (partition ? 2 : 1)).clamp(1, 200);
+      final int studsCount = (l / 0.60).ceil() + 1;
+      final int tracksCount = ((l * 2) / 3).ceil();
+      final int screwBoxes = ((area * 25) / 250).ceil();
+      final int fillerBags = (area / 10).ceil();
+      final int insulationPacks = includeWallInsulation ? (area / 5).ceil() : 0;
 
-      // Document 2 – Klus 5: Standaard app-rekenmateriaal per m²: €30 C / €19,50 P
-      final double materialCost = effectiveArea * 30.00;
-      final double proMaterialCost = effectiveArea * 19.50;
-
-      final int boardsCount = ((reserveArea / 1.56).ceil() * 2).clamp(4, 200);
+      final double boardC = greenBoard ? 16.0 : 12.0;
+      final double boardP = greenBoard ? 10.0 : 7.5;
+      final double materialCost =
+          boardsCount * boardC +
+          studsCount * 12.0 +
+          tracksCount * 12.0 +
+          screwBoxes * 8.0 +
+          fillerBags * 15.0 +
+          insulationPacks * 18.0;
+      final double proMaterialCost =
+          boardsCount * boardP +
+          studsCount * 7.5 +
+          tracksCount * 7.5 +
+          screwBoxes * 5.0 +
+          fillerBags * 10.0 +
+          insulationPacks * 12.0;
+      final double reserveArea = area * 1.10;
 
       final double proHours = area * 0.33;
       // Document 5 – Klus 5: Klusser-tijd 1,0 u per m²
@@ -145,11 +177,12 @@ class CalculationEngine {
       final double effectivePerimeter = includeExtra
           ? perimeter * (1.0 + wastePct)
           : perimeter;
-
-      // Document 2 – Klus 3: Standaard app-rekenmateriaal per meter: €15 C / €9,50 P
-      final double materialCost = effectivePerimeter * 15.00;
-      final double proMaterialCost = effectivePerimeter * 9.50;
-      final int totalStrips = (effectivePerimeter / 2.40).ceil();
+      // Document 5 – Klus 3: length incl. 10% / 2.40 m per strip.
+      final int totalStrips = ((perimeter * 1.10) / 2.40).ceil();
+      final double materialCost =
+          totalStrips * 10.0 + 7.0 + (plinthHighTack ? 8.0 : 0.0) + 4.0;
+      final double proMaterialCost =
+          totalStrips * 7.0 + 5.0 + (plinthHighTack ? 6.0 : 0.0) + 2.5;
 
       final double proHours = perimeter * 0.10;
       // Document 5 – Klus 3: Klusser-tijd 0,30 u per meter
@@ -193,7 +226,9 @@ class CalculationEngine {
         ? (reserveArea / 5.3).ceil()
         : (isTiler
               ? max(1, (reserveArea / 1.44).ceil())
-              : (reserveArea / 2.4).ceil());
+              : (isLaminaat
+                    ? ((area * 1.10) / 2).ceil()
+                    : (reserveArea / 2.4).ceil()));
     int paintLiters = (area * 0.1).ceil();
 
     // laborHours is derived after proHours/klusserHours are computed below
@@ -208,9 +243,45 @@ class CalculationEngine {
       materialCost = effectiveArea * 48.0;
       proMaterialCost = effectiveArea * 33.0;
     } else if (isLaminaat) {
-      // Document 5 – Klus 1: standaard rekenmateriaal €31/m² C / €24/m² P
-      materialCost = effectiveArea * 31.00;
-      proMaterialCost = effectiveArea * 24.00;
+      final double m2 = area;
+      final int laminatePacks = ((m2 * 1.10) / 2).ceil();
+      final int underlayRolls = ((m2 * 1.10) / 15).ceil();
+
+      double laminateC;
+      double laminateP;
+      switch (laminateQuality.toLowerCase()) {
+        case 'budget':
+          laminateC = 20.0;
+          laminateP = 16.0;
+          break;
+        case 'premium':
+          laminateC = 36.0;
+          laminateP = 28.0;
+          break;
+        default:
+          laminateC = 28.0;
+          laminateP = 22.0;
+      }
+
+      final bool soundUnderlay =
+          isApartment || underlayType.toLowerCase().contains('geluid');
+      final double underlayC = soundUnderlay ? 90.0 : 45.0;
+      final double underlayP = soundUnderlay ? 70.0 : 35.0;
+
+      materialCost =
+          laminatePacks * laminateC +
+          underlayRolls * underlayC +
+          8.0 +
+          10.0 +
+          (includeTransitionProfile ? 12.0 : 0.0) +
+          4.0;
+      proMaterialCost =
+          laminatePacks * laminateP +
+          underlayRolls * underlayP +
+          5.0 +
+          6.0 +
+          (includeTransitionProfile ? 8.0 : 0.0) +
+          2.5;
     } else if (isArtificialGrass) {
       materialCost = effectiveArea * 41.60;
       proMaterialCost = effectiveArea * 28.50;

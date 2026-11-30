@@ -5687,7 +5687,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA1.
   ///
   /// In en, this message translates to:
-  /// **'Follow the manufacturer\'s instructions; often 48 hours.'**
+  /// **'Yes, leave the packs in the room where they will be installed for at least 48 hours so the material adapts to the temperature and humidity.'**
   String get faqVloerleggenA1;
 
   /// No description provided for @faqVloerleggenQ2.
@@ -5699,7 +5699,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA2.
   ///
   /// In en, this message translates to:
-  /// **'Level it or use a suitable underlay.'**
+  /// **'Yes, many apartments require sound-reducing underlay with a TNO/NSG mark to prevent nuisance for neighbours.'**
   String get faqVloerleggenA2;
 
   /// No description provided for @faqVloerleggenQ3.
@@ -5711,7 +5711,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA3.
   ///
   /// In en, this message translates to:
-  /// **'Usually yes, for sound insulation and stability.'**
+  /// **'Yes, provided the laminate is suitable (check the instructions) and the underlay allows heat to pass through.'**
   String get faqVloerleggenA3;
 
   /// No description provided for @faqVloerleggenQ4.
@@ -5723,7 +5723,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA4.
   ///
   /// In en, this message translates to:
-  /// **'Maintain the edge clearance specified by the manufacturer.'**
+  /// **'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the starter kit.'**
   String get faqVloerleggenA4;
 
   /// No description provided for @faqVloerleggenQ5.
@@ -5735,7 +5735,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA5.
   ///
   /// In en, this message translates to:
-  /// **'Follow the click-lock system\'s instructions; many systems can be walked on immediately.'**
+  /// **'Ensure the subfloor is completely level and clean. On a wooden subfloor, levelling compound may be used.'**
   String get faqVloerleggenA5;
 
   /// No description provided for @faqVloerleggenQ6.
@@ -5747,7 +5747,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA6.
   ///
   /// In en, this message translates to:
-  /// **'Ensure a level subfloor and correct installation.'**
+  /// **'If a vapour barrier is used as underlay, seal the joints with aluminium tape to prevent moisture from entering underneath.'**
   String get faqVloerleggenA6;
 
   /// No description provided for @faqVloerleggenQ7.
@@ -5759,7 +5759,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA7.
   ///
   /// In en, this message translates to:
-  /// **'Replace it according to the manufacturer\'s instructions.'**
+  /// **'Most click systems can be walked on immediately. Always follow the manufacturer\'s instructions.'**
   String get faqVloerleggenA7;
 
   /// No description provided for @faqVloerleggenQ8.
@@ -5771,7 +5771,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA8.
   ///
   /// In en, this message translates to:
-  /// **'Use a suitable cleaning product and do not make the floor too wet.'**
+  /// **'Replace the plank. Always keep a few offcuts from the same pack for future repairs.'**
   String get faqVloerleggenA8;
 
   /// No description provided for @faqVloerleggenQ9.
@@ -5783,7 +5783,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA9.
   ///
   /// In en, this message translates to:
-  /// **'Wear eye and hearing protection when sawing.'**
+  /// **'Wear eye and hearing protection when sawing planks. Use knee protectors while laying.'**
   String get faqVloerleggenA9;
 
   /// No description provided for @faqVloerleggenQ10.
@@ -5819,43 +5819,43 @@ abstract class AppLocalizations {
   /// No description provided for @faqDeurPlaatsenA1.
   ///
   /// In en, this message translates to:
-  /// **'Flush door or rebated door.'**
+  /// **'A flush door fits into the frame. A surface-mounted door overlaps the frame. Measure carefully.'**
   String get faqDeurPlaatsenA1;
 
   /// No description provided for @faqDeurPlaatsenQ2.
   ///
   /// In en, this message translates to:
-  /// **'How do I measure the door and frame?'**
+  /// **'Why use 4 hinges instead of 3?'**
   String get faqDeurPlaatsenQ2;
 
   /// No description provided for @faqDeurPlaatsenA2.
   ///
   /// In en, this message translates to:
-  /// **'Measure the structural opening and clearance according to the manufacturer\'s instructions.'**
+  /// **'Use four hinges for doors higher than 220 cm or heavy solid-core doors to prevent warping.'**
   String get faqDeurPlaatsenA2;
 
   /// No description provided for @faqDeurPlaatsenQ3.
   ///
   /// In en, this message translates to:
-  /// **'Where should the hinges go?'**
+  /// **'How do I measure the door and frame?'**
   String get faqDeurPlaatsenQ3;
 
   /// No description provided for @faqDeurPlaatsenA3.
   ///
   /// In en, this message translates to:
-  /// **'Follow the manufacturer\'s instructions.'**
+  /// **'Measure the clear opening and allow 2 to 3 mm clearance around the door.'**
   String get faqDeurPlaatsenA3;
 
   /// No description provided for @faqDeurPlaatsenQ4.
   ///
   /// In en, this message translates to:
-  /// **'How do I prevent the door from sticking?'**
+  /// **'Do I need to trim the door?'**
   String get faqDeurPlaatsenQ4;
 
   /// No description provided for @faqDeurPlaatsenA4.
   ///
   /// In en, this message translates to:
-  /// **'Ensure the correct clearance and alignment.'**
+  /// **'Existing frames are rarely perfectly straight. Trim the door if needed with an electric planer or hand saw.'**
   String get faqDeurPlaatsenA4;
 
   /// No description provided for @faqDeurPlaatsenQ5.
@@ -5867,55 +5867,55 @@ abstract class AppLocalizations {
   /// No description provided for @faqDeurPlaatsenA5.
   ///
   /// In en, this message translates to:
-  /// **'Check the frame, hinges, and clearance.'**
+  /// **'Check that the frame is level and the hinges are aligned correctly.'**
   String get faqDeurPlaatsenA5;
 
   /// No description provided for @faqDeurPlaatsenQ6.
   ///
   /// In en, this message translates to:
-  /// **'Do I need to wait before painting?'**
+  /// **'How do I maintain the hinges and locking hardware?'**
   String get faqDeurPlaatsenQ6;
 
   /// No description provided for @faqDeurPlaatsenA6.
   ///
   /// In en, this message translates to:
-  /// **'Follow the paint manufacturer\'s instructions.'**
+  /// **'Occasionally lubricate the hinges with a drop of oil and check the lock screws.'**
   String get faqDeurPlaatsenA6;
 
   /// No description provided for @faqDeurPlaatsenQ7.
   ///
   /// In en, this message translates to:
-  /// **'How do I prevent warping?'**
+  /// **'What are the most common mistakes?'**
   String get faqDeurPlaatsenQ7;
 
   /// No description provided for @faqDeurPlaatsenA7.
   ///
   /// In en, this message translates to:
-  /// **'Apply proper primer and finishing.'**
+  /// **'Incorrect sizing (door too large or too small), or failing to level the frame.'**
   String get faqDeurPlaatsenA7;
 
   /// No description provided for @faqDeurPlaatsenQ8.
   ///
   /// In en, this message translates to:
-  /// **'How do I maintain the hinges and locking hardware?'**
+  /// **'Do I need to pre-drill?'**
   String get faqDeurPlaatsenQ8;
 
   /// No description provided for @faqDeurPlaatsenA8.
   ///
   /// In en, this message translates to:
-  /// **'Follow the manufacturer\'s instructions.'**
+  /// **'Pre-drill with a 2 or 3 mm wood drill bit to prevent the wood from splitting.'**
   String get faqDeurPlaatsenA8;
 
   /// No description provided for @faqDeurPlaatsenQ9.
   ///
   /// In en, this message translates to:
-  /// **'What are the most common mistakes?'**
+  /// **'What safety precautions are required?'**
   String get faqDeurPlaatsenQ9;
 
   /// No description provided for @faqDeurPlaatsenA9.
   ///
   /// In en, this message translates to:
-  /// **'Incorrect measurements, clearance, or hardware.'**
+  /// **'Use a door lifter when lifting (to prevent back strain) and wear safety glasses when drilling or sawing.'**
   String get faqDeurPlaatsenA9;
 
   /// No description provided for @faqDeurPlaatsenQ10.
@@ -6059,7 +6059,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintA1.
   ///
   /// In en, this message translates to:
-  /// **'Yes, they must be clean, dry, and dust-free.'**
+  /// **'Yes, dust and grease prevent the adhesive from bonding. Degrease the floor and let it dry.'**
   String get faqPlakplintA1;
 
   /// No description provided for @faqPlakplintQ2.
@@ -6071,7 +6071,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintA2.
   ///
   /// In en, this message translates to:
-  /// **'Use a mitre box or mitre saw and measure the angle.'**
+  /// **'Use a mitre saw if possible. A skirting board cutter is a fast alternative. Always measure the angle again.'**
   String get faqPlakplintA2;
 
   /// No description provided for @faqPlakplintQ3.
@@ -6083,31 +6083,31 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintA3.
   ///
   /// In en, this message translates to:
-  /// **'Perimeter plus 10% for cutting waste.'**
+  /// **'Measure the room perimeter and add 10% for cutting waste. A stick-on skirting board is usually 2.40 metres long.'**
   String get faqPlakplintA3;
 
   /// No description provided for @faqPlakplintQ4.
   ///
   /// In en, this message translates to:
-  /// **'How do I prevent the skirting from coming loose?'**
+  /// **'Do I need to acclimatise adhesive skirting boards?'**
   String get faqPlakplintQ4;
 
   /// No description provided for @faqPlakplintA4.
   ///
   /// In en, this message translates to:
-  /// **'Ensure the floor is clean and dry, and press firmly.'**
+  /// **'Yes, leave them in the room for 24 hours beforehand to prevent shrinkage or loosening.'**
   String get faqPlakplintA4;
 
   /// No description provided for @faqPlakplintQ5.
   ///
   /// In en, this message translates to:
-  /// **'How do I hide uneven areas?'**
+  /// **'How do I deal with uneven surfaces?'**
   String get faqPlakplintQ5;
 
   /// No description provided for @faqPlakplintA5.
   ///
   /// In en, this message translates to:
-  /// **'Do not use sealant for this; ensure the floor is level.'**
+  /// **'Use High Tack sealant where the skirting does not bond because of gaps. Ensure the floor itself is level.'**
   String get faqPlakplintA5;
 
   /// No description provided for @faqPlakplintQ6.
@@ -6119,7 +6119,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintA6.
   ///
   /// In en, this message translates to:
-  /// **'It is ready immediately; follow the adhesive or sealant instructions.'**
+  /// **'Yes, wait 24 hours before placing heavy furniture against the skirting so the adhesive or sealant can cure.'**
   String get faqPlakplintA6;
 
   /// No description provided for @faqPlakplintQ7.
@@ -6131,19 +6131,19 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintA7.
   ///
   /// In en, this message translates to:
-  /// **'Check the floor; use filler for large gaps.'**
+  /// **'Check the floor for humps. For small gaps, use acrylic sealant.'**
   String get faqPlakplintA7;
 
   /// No description provided for @faqPlakplintQ8.
   ///
   /// In en, this message translates to:
-  /// **'How do I maintain skirting boards?'**
+  /// **'What if the skirting does not fit tightly?'**
   String get faqPlakplintQ8;
 
   /// No description provided for @faqPlakplintA8.
   ///
   /// In en, this message translates to:
-  /// **'Wipe with a damp cloth.'**
+  /// **'Check the floor for humps. Use acrylic sealant for small gaps.'**
   String get faqPlakplintA8;
 
   /// No description provided for @faqPlakplintQ9.
@@ -6155,7 +6155,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintA9.
   ///
   /// In en, this message translates to:
-  /// **'Wear eye and hearing protection when sawing.'**
+  /// **'Wear eye and hearing protection when sawing. Keep your fingers away from the skirting cutter.'**
   String get faqPlakplintA9;
 
   /// No description provided for @faqPlakplintQ10.
@@ -6299,7 +6299,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA1.
   ///
   /// In en, this message translates to:
-  /// **'Only if needed.'**
+  /// **'Only if the treads are badly damaged or uneven. Otherwise, use a suitable underlayment or adhesive.'**
   String get faqTrapRenoverenA1;
 
   /// No description provided for @faqTrapRenoverenQ2.
@@ -6311,7 +6311,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA2.
   ///
   /// In en, this message translates to:
-  /// **'Count the steps and measure the width, depth, and height. Allow for cutting waste.'**
+  /// **'Count the number of treads and measure width, depth and height (riser). Allow 10% for cutting waste.'**
   String get faqTrapRenoverenA2;
 
   /// No description provided for @faqTrapRenoverenQ3.
@@ -6323,7 +6323,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA3.
   ///
   /// In en, this message translates to:
-  /// **'An adhesive suitable for laminate.'**
+  /// **'Use special stair adhesive. Nails or screws can also be used, but watch for splitting.'**
   String get faqTrapRenoverenA3;
 
   /// No description provided for @faqTrapRenoverenQ4.
@@ -6335,7 +6335,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA4.
   ///
   /// In en, this message translates to:
-  /// **'Follow the adhesive manufacturer.'**
+  /// **'Follow the adhesive curing time (often 24 hours) before using the stairs again.'**
   String get faqTrapRenoverenA4;
 
   /// No description provided for @faqTrapRenoverenQ5.
@@ -6347,7 +6347,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA5.
   ///
   /// In en, this message translates to:
-  /// **'With stair nosings and profiles.'**
+  /// **'Use stair nosings (profiles) for the front edge and sealant or corner profiles for the sides.'**
   String get faqTrapRenoverenA5;
 
   /// No description provided for @faqTrapRenoverenQ6.
@@ -6359,7 +6359,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA6.
   ///
   /// In en, this message translates to:
-  /// **'Repair or replace the step.'**
+  /// **'Repair the tread first with wood filler or replace it before applying the laminate.'**
   String get faqTrapRenoverenA6;
 
   /// No description provided for @faqTrapRenoverenQ7.
@@ -6371,7 +6371,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA7.
   ///
   /// In en, this message translates to:
-  /// **'Follow the maintenance advice.'**
+  /// **'Clean the stairs with a damp cloth and do not use aggressive cleaning agents.'**
   String get faqTrapRenoverenA7;
 
   /// No description provided for @faqTrapRenoverenQ8.
@@ -6383,7 +6383,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA8.
   ///
   /// In en, this message translates to:
-  /// **'Stable access, ventilation, and personal protection.'**
+  /// **'Ensure a stable staircase (use a ladder aid) and good ventilation when gluing.'**
   String get faqTrapRenoverenA8;
 
   /// No description provided for @faqTrapRenoverenQ9.
@@ -6395,7 +6395,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA9.
   ///
   /// In en, this message translates to:
-  /// **'Measuring, preparation, adhesive, and finishing.'**
+  /// **'Incorrect measurements, insufficient adhesive or poor finishing of the stair nosing.'**
   String get faqTrapRenoverenA9;
 
   /// No description provided for @faqTrapRenoverenQ10.
@@ -6425,121 +6425,121 @@ abstract class AppLocalizations {
   /// No description provided for @faqWandPlaatsenQ1.
   ///
   /// In en, this message translates to:
-  /// **'What is the correct stud spacing?'**
+  /// **'What is the correct centre-to-centre spacing?'**
   String get faqWandPlaatsenQ1;
 
   /// No description provided for @faqWandPlaatsenA1.
   ///
   /// In en, this message translates to:
-  /// **'Follow the selected wall system and the manufacturer\'s instructions. A spacing of 600 mm is common in many Metal Stud systems, but it is not universally correct for every board, wall, or load.'**
+  /// **'Normally 600 mm (60 cm). This is strong enough for normal use.'**
   String get faqWandPlaatsenA1;
 
   /// No description provided for @faqWandPlaatsenQ2.
   ///
   /// In en, this message translates to:
-  /// **'Do I need insulation?'**
+  /// **'How do I build the frame level?'**
   String get faqWandPlaatsenQ2;
 
   /// No description provided for @faqWandPlaatsenA2.
   ///
   /// In en, this message translates to:
-  /// **'Insulation depends on the purpose of the wall, such as thermal insulation or sound insulation. Choose a material and thickness suitable for the selected wall system.'**
+  /// **'Use a chalk line for the lines on the floor/ceiling and a long spirit level for the studs.'**
   String get faqWandPlaatsenA2;
 
   /// No description provided for @faqWandPlaatsenQ3.
   ///
   /// In en, this message translates to:
-  /// **'How do I build the frame level?'**
+  /// **'Do I need to use moisture-resistant board?'**
   String get faqWandPlaatsenQ3;
 
   /// No description provided for @faqWandPlaatsenA3.
   ///
   /// In en, this message translates to:
-  /// **'Mark out the wall, install the U-profiles according to the system, and check the floor, ceiling, and studs for alignment. Metal Stud U- and C-profiles are normally made from galvanized steel.'**
+  /// **'Yes, always use green moisture-resistant boards in bathrooms and kitchens.'**
   String get faqWandPlaatsenA3;
 
   /// No description provided for @faqWandPlaatsenQ4.
   ///
   /// In en, this message translates to:
-  /// **'How long should I wait before sealing/jointing?'**
+  /// **'How do I finish joints and screw holes?'**
   String get faqWandPlaatsenQ4;
 
   /// No description provided for @faqWandPlaatsenA4.
   ///
   /// In en, this message translates to:
-  /// **'There is no general mandatory 24-hour waiting period for the construction. Follow the processing times of the jointing compound, sealant, and other products used.'**
+  /// **'Apply joint compound, press joint tape into the wet compound and smooth it. Fill screw holes with a broad putty knife.'**
   String get faqWandPlaatsenA4;
 
   /// No description provided for @faqWandPlaatsenQ5.
   ///
   /// In en, this message translates to:
-  /// **'How do I finish the joints and screw holes?'**
+  /// **'What if the wall or floor is not flat?'**
   String get faqWandPlaatsenQ5;
 
   /// No description provided for @faqWandPlaatsenA5.
   ///
   /// In en, this message translates to:
-  /// **'For plasterboard, use a suitable jointing/finishing system, such as joint compound and joint tape where required by the system. Follow the manufacturer\'s instructions.'**
+  /// **'Use setting wedges under the profiles. Never use expanding foam as structural filling.'**
   String get faqWandPlaatsenA5;
 
   /// No description provided for @faqWandPlaatsenQ6.
   ///
   /// In en, this message translates to:
-  /// **'What if the wall or floor is not level?'**
+  /// **'How do I hang a heavy object?'**
   String get faqWandPlaatsenQ6;
 
   /// No description provided for @faqWandPlaatsenA6.
   ///
   /// In en, this message translates to:
-  /// **'Correctly align the frame using suitable, stable fixing and leveling materials. Do not use expanding foam as a general structural filler.'**
+  /// **'Use special plasterboard screws or fit a timber block behind the plasterboard in advance.'**
   String get faqWandPlaatsenA6;
 
   /// No description provided for @faqWandPlaatsenQ7.
   ///
   /// In en, this message translates to:
-  /// **'How do I maintain the wall?'**
+  /// **'Why should I use acoustic tape?'**
   String get faqWandPlaatsenQ7;
 
   /// No description provided for @faqWandPlaatsenA7.
   ///
   /// In en, this message translates to:
-  /// **'After proper finishing, maintain the wall according to the selected paint or finishing system. Follow the instructions from the paint and board manufacturer.'**
+  /// **'Tape between the profiles and the floor/wall prevents sound from travelling through the structure (impact sound).'**
   String get faqWandPlaatsenA7;
 
   /// No description provided for @faqWandPlaatsenQ8.
   ///
   /// In en, this message translates to:
-  /// **'What safety measures are required?'**
+  /// **'Do I need to insulate the wall?'**
   String get faqWandPlaatsenQ8;
 
   /// No description provided for @faqWandPlaatsenA8.
   ///
   /// In en, this message translates to:
-  /// **'Use eye, hand, and respiratory protection where necessary. Be careful with sharp profile edges and work from a stable ladder or platform that is suitable for the situation.'**
+  /// **'It is not mandatory, but strongly recommended for sound or thermal insulation. Use glass wool or stone wool.'**
   String get faqWandPlaatsenA8;
 
   /// No description provided for @faqWandPlaatsenQ9.
   ///
   /// In en, this message translates to:
-  /// **'What are the most common mistakes?'**
+  /// **'Which screws should I use?'**
   String get faqWandPlaatsenQ9;
 
   /// No description provided for @faqWandPlaatsenA9.
   ///
   /// In en, this message translates to:
-  /// **'Common mistakes include: incorrect system selection, incorrect centre-to-centre (h.o.h.) spacing, insufficient fixing, missing reinforcement, and incorrect joint finishing.'**
+  /// **'Use fine-thread drywall screws and a depth stop on the drill to prevent screwing through the board.'**
   String get faqWandPlaatsenA9;
 
   /// No description provided for @faqWandPlaatsenQ10.
   ///
   /// In en, this message translates to:
-  /// **'What is the best tip for a strong wall?'**
+  /// **'What safety precautions are required?'**
   String get faqWandPlaatsenQ10;
 
   /// No description provided for @faqWandPlaatsenA10.
   ///
   /// In en, this message translates to:
-  /// **'Plan heavy attachment points in advance and install suitable backing/support or system reinforcement according to the wall manufacturer\'s instructions.'**
+  /// **'Wear a dust mask, safety glasses and hearing protection. Use a stable base such as a ladder or scaffold.'**
   String get faqWandPlaatsenA10;
 
   /// No description provided for @faqWandPlaatsenQ11.
@@ -6551,7 +6551,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqWandPlaatsenA11.
   ///
   /// In en, this message translates to:
-  /// **'Use special plasterboard screws or plugs for light objects. For heavy objects, a reinforced wooden block must be placed behind the plasterboard during construction of the wall.'**
+  /// **'Use special plasterboard screws or fit a timber block behind the plasterboard in advance.'**
   String get faqWandPlaatsenA11;
 
   /// No description provided for @faqVloertegelsBadkamerQ1.

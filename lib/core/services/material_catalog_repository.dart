@@ -61,7 +61,9 @@ class MaterialCatalogRepository {
         ? perimeterMeters * (1.0 + wastePct)
         : perimeterMeters;
     const double standardStripLength = 2.40; // meters per plakplint
-    final int totalStrips = (effectiveMeters / standardStripLength).ceil().clamp(1, 200);
+    final int totalStrips = (effectiveMeters / standardStripLength)
+        .ceil()
+        .clamp(1, 200);
 
     // Document 2 – Klus 3: Plakplint €10/m (C). Pencil and bags are included
     // in the €15/m standard rate and listed once per job.
@@ -74,8 +76,10 @@ class MaterialCatalogRepository {
         nameNl: 'Zelfklevende plakplinten (bijpassend laminaat)',
         nameEn: 'Self-adhesive flat skirting strips (matching laminate)',
         standardTradeDimension: '240 × 2,4 × 0,5 cm',
-        qty: '$totalStrips stuks (${(totalStrips * standardStripLength).toStringAsFixed(1)} m)',
-        qtyEn: '$totalStrips pieces (${(totalStrips * standardStripLength).toStringAsFixed(1)} m)',
+        qty:
+            '$totalStrips stuks (${(totalStrips * standardStripLength).toStringAsFixed(1)} m)',
+        qtyEn:
+            '$totalStrips pieces (${(totalStrips * standardStripLength).toStringAsFixed(1)} m)',
         calculatedCost: totalSkirtingCost,
         icon: Icons.border_bottom,
         isOutdoor: false,
@@ -131,54 +135,59 @@ class MaterialCatalogRepository {
     required double length,
     required double height,
     required bool includeExtra,
+    String wallType = 'Voorzetwand',
+    bool isWetRoom = false,
+    bool includeInsulation = false,
   }) {
     final double area = length * height;
     final double wastePct = 0.10;
-    final double effectiveArea = includeExtra ? area * (1.0 + wastePct) : area;
+    final double effectiveArea = area * (1.0 + wastePct);
+    final bool partition = wallType.toLowerCase().contains('scheid');
 
     // Tracks (U-profielen) for floor and ceiling: length * 2
     // Standard length is 3.00 m or 4.00 m
-    final double trackMeters = (length * 2) * (includeExtra ? 1.05 : 1.0);
-    final int tracksCount = (trackMeters / 3.0).ceil().clamp(2, 50);
+    final int tracksCount = ((length * 2) / 3.0).ceil().clamp(1, 50);
 
     // Studs (C-profielen staanders): h.o.h. 60 cm
     // Total uprights = ceil(length / 0.60) + 1
     final int studsCount = (length / 0.60).ceil() + 1;
 
-    // Plasterboard sheets (Gipsplaten AK 12.5 mm, standard 60 × 260 cm = 1.56 m²)
-    // Assuming double-sided drywall partition: 2 sides * effectiveArea
-    const double boardArea = 1.56; // 60x260 cm Knauf/Gyproc standard
-    final int boardsPerSide = (effectiveArea / boardArea).ceil();
-    final int totalBoards = (boardsPerSide * 2).clamp(4, 200);
+    // Plasterboard sheets: 120 × 260 cm = 3.12 m², one face.
+    const double boardArea = 3.12;
+    final int boardsPerFace = (effectiveArea / boardArea).ceil();
+    final int totalBoards = (boardsPerFace * (partition ? 2 : 1)).clamp(1, 200);
 
-    // Drywall screws: ~25-30 screws per board per side
-    // Standard boxes contain 250 or 500 screws
-    final int totalScrews = totalBoards * 25;
-    final int screwBoxes = (totalScrews / 250).ceil().clamp(1, 10);
+    // About 20 screws per m², sold in boxes of 250.
+    final int screwBoxes = ((area * 25) / 250).ceil().clamp(1, 50);
 
     // Acoustic tape / schuimband for perimeter tracks: length * 2 + height * 2
     final double perimeterMeters = (length * 2) + (height * 2);
-    final int tapeRolls = (perimeterMeters / 30.0).ceil().clamp(1, 5); // 30m rolls
+    final int tapeRolls = (perimeterMeters / 30.0).ceil().clamp(
+      1,
+      5,
+    ); // 30m rolls
 
     // Insulation (Glaswol/steenwol 45mm of 70mm): covers wall area
     // 1 pack typically covers 6.0 m²
-    final int insulationPacks = (effectiveArea / 6.0).ceil().clamp(1, 20);
+    final int insulationPacks = includeInsulation
+        ? (area / 5.0).ceil().clamp(1, 20)
+        : 0;
 
     // Joint filler & tape:
     // Joint filler 1 kg / 2 m² wall -> ceil(effectiveArea * 2 / 2) = effectiveArea kg
-    final int jointFillerBuckets = (effectiveArea * 0.5 / 5.0).ceil().clamp(1, 10); // 5kg buckets
-    final int meshTapeRolls = (length * 3 / 45.0).ceil().clamp(1, 5); // 45m roll
+    final int jointFillerBuckets = (area / 10.0).ceil().clamp(1, 10);
+    final int meshTapeRolls = (area / 50.0).ceil().clamp(0, 20); // 45m roll
 
     // Hardware and impact plugs: 1 box of 50
     final int plugBoxes = (perimeterMeters / 0.6 / 50.0).ceil().clamp(1, 5);
 
     // Benchmark prices per Document 2 – Klus 5:
     // Gipsplaat: stuk | €12 C | €7,50 P
-    final double boardsCost = totalBoards * 12.00;
+    final double boardsCost = totalBoards * (isWetRoom ? 16.00 : 12.00);
     // C-profiel: meter | €4 C | €2,50 P (lengte 2.60m -> €10.40 C / €6.50 P per stuk)
-    final double studsCost = studsCount * (2.60 * 4.00);
+    final double studsCost = studsCount * 12.00;
     // U-profiel: meter | €4 C | €2,50 P (lengte 3.00m -> €12.00 C / €7.50 P per stuk)
-    final double tracksCost = tracksCount * (3.00 * 4.00);
+    final double tracksCost = tracksCount * 12.00;
     // Gipsplaatschroeven: doos | €8 C | €5 P
     final double screwsCost = screwBoxes * 8.00;
     // Slagpluggen: stuk | €0,30 C | €0,20 P (doos 50st -> €15.00 C / €10.00 P)
@@ -188,7 +197,7 @@ class MaterialCatalogRepository {
     // Voegen-/stucmateriaal: zak | €15 C | €10 P
     final double fillerCost = jointFillerBuckets * 15.00;
     // Schuurpapier: stuk/rol | €5 C | €3,50 P
-    const double sandpaperCost = 5.00;
+    const double sandpaperCost = 1.50;
     // Akoestisch band (optionele randisolatie): € 8,95
     final double tapeCost = tapeRolls * 8.95;
     // Isolatie (optionele spouwvulling): € 28,50
@@ -198,11 +207,13 @@ class MaterialCatalogRepository {
       ConstructionMaterialItem(
         id: 'gips_platen',
         category: 'gipswand',
-        nameNl: 'Gipsplaten AK (12,5 mm, tweezijdig beplaat)',
-        nameEn: 'Plasterboard sheets T&G/AK (12.5 mm, both sides)',
+        nameNl: 'Gipsplaten AK (12,5 mm, 120 × 260 cm)',
+        nameEn: 'Plasterboard sheets AK (12.5 mm, 120 × 260 cm)',
         standardTradeDimension: '60 × 260 cm (of 120 × 260 cm)',
-        qty: '$totalBoards platen (~${(totalBoards * boardArea).toStringAsFixed(1)} m²)',
-        qtyEn: '$totalBoards boards (~${(totalBoards * boardArea).toStringAsFixed(1)} m²)',
+        qty:
+            '$totalBoards platen (~${(totalBoards * boardArea).toStringAsFixed(1)} m²)',
+        qtyEn:
+            '$totalBoards boards (~${(totalBoards * boardArea).toStringAsFixed(1)} m²)',
         calculatedCost: boardsCost,
         icon: Icons.layers,
         isOutdoor: false,
@@ -220,7 +231,8 @@ class MaterialCatalogRepository {
         nameEn: 'Metal Stud C-studs C50 / C75 (60 cm c-t-c)',
         standardTradeDimension: 'Lengte 260 cm (€4/m C / €2,50/m P)',
         qty: '$studsCount stuks (${(studsCount * 2.6).toStringAsFixed(1)} m)',
-        qtyEn: '$studsCount pieces (${(studsCount * 2.6).toStringAsFixed(1)} m)',
+        qtyEn:
+            '$studsCount pieces (${(studsCount * 2.6).toStringAsFixed(1)} m)',
         calculatedCost: studsCost,
         icon: Icons.view_column,
         isOutdoor: false,
@@ -237,7 +249,8 @@ class MaterialCatalogRepository {
         nameEn: 'Metal Stud U-tracks U50 / U75 (floor & ceiling)',
         standardTradeDimension: 'Lengte 300 cm (€4/m C / €2,50/m P)',
         qty: '$tracksCount stuks (${(tracksCount * 3).toStringAsFixed(0)} m)',
-        qtyEn: '$tracksCount pieces (${(tracksCount * 3).toStringAsFixed(0)} m)',
+        qtyEn:
+            '$tracksCount pieces (${(tracksCount * 3).toStringAsFixed(0)} m)',
         calculatedCost: tracksCost,
         icon: Icons.horizontal_rule,
         isOutdoor: false,
@@ -288,8 +301,10 @@ class MaterialCatalogRepository {
         nameNl: 'Voegen-/stucmateriaal & voegenvuller',
         nameEn: 'Joint filler & finishing compound',
         standardTradeDimension: 'Zak/emmer (€15/zak C / €10/zak P)',
-        qty: '$jointFillerBuckets ${jointFillerBuckets == 1 ? 'zak' : 'zakken'}',
-        qtyEn: '$jointFillerBuckets ${jointFillerBuckets == 1 ? 'bag' : 'bags'}',
+        qty:
+            '$jointFillerBuckets ${jointFillerBuckets == 1 ? 'zak' : 'zakken'}',
+        qtyEn:
+            '$jointFillerBuckets ${jointFillerBuckets == 1 ? 'bag' : 'bags'}',
         calculatedCost: fillerCost,
         icon: Icons.format_paint,
         isOutdoor: false,
@@ -339,8 +354,10 @@ class MaterialCatalogRepository {
         nameNl: 'Akoestische steenwol / glaswol isolatieplaten (optioneel)',
         nameEn: 'Acoustic mineral wool / glasswool insulation (optional)',
         standardTradeDimension: 'Dikte 45 mm / 60 × 120 cm',
-        qty: '$insulationPacks ${insulationPacks == 1 ? 'pak' : 'pakken'} (~${(insulationPacks * 6.0).toStringAsFixed(0)} m²)',
-        qtyEn: '$insulationPacks ${insulationPacks == 1 ? 'pack' : 'packs'} (~${(insulationPacks * 6.0).toStringAsFixed(0)} m²)',
+        qty:
+            '$insulationPacks ${insulationPacks == 1 ? 'pak' : 'pakken'} (~${(insulationPacks * 6.0).toStringAsFixed(0)} m²)',
+        qtyEn:
+            '$insulationPacks ${insulationPacks == 1 ? 'pack' : 'packs'} (~${(insulationPacks * 6.0).toStringAsFixed(0)} m²)',
         calculatedCost: insulationCost,
         icon: Icons.thermostat,
         isOutdoor: false,
@@ -443,20 +460,26 @@ class MaterialCatalogRepository {
     // 8. Schroeven & Bevestiging (Universele regel: Buitenshuis = RVS Torx, 2.5x houtdikte):
     // Main timber thickness is 45mm -> screw length = 45 * 2.5 = 112.5mm -> standard 5.0x120mm RVS Torx
     // Sheet screws: RVS zelftappers met EPDM afdichtring (4.8x38mm of 5.5x65mm)
-    final String timberScrewSpec = getScrewSpec(timberThicknessMm: 45, isOutdoor: true);
+    final String timberScrewSpec = getScrewSpec(
+      timberThicknessMm: 45,
+      isOutdoor: true,
+    );
 
     // Costs benchmarked across Gamma, Hornbach, Bouwmaat, Jongeneel:
     // Kanaalplaten 16mm 100x250cm: Hornbach € 44,95 per plaat (100x250)
     final double sheetPriceEach = (sheetLengthCm == 250)
         ? 44.95
-        : (sheetLengthCm == 300 ? 54.50 : (sheetLengthCm == 350 ? 64.00 : 74.00));
+        : (sheetLengthCm == 300
+              ? 54.50
+              : (sheetLengthCm == 350 ? 64.00 : 74.00));
     final double totalRoofSheetsCost = totalSheets * sheetPriceEach;
 
     // Palen 12x12 cm douglas / geïmpregneerd (lengte 2.50m / 3.00m): € 34,50 per paal
     final double totalPostsCost = totalPosts * 34.50;
 
     // Betonpoeren & snelbeton:
-    final double totalFoundationCost = totalPosts * (poerPrice + snelbetonPrice);
+    final double totalFoundationCost =
+        totalPosts * (poerPrice + snelbetonPrice);
 
     // Draagbalken (45x145mm douglas/vuren per stuk): € 36.00 per balk van bijv. 3m of 4m
     final double mainBeamsCost = mainBeamsCount * (width >= 4.5 ? 65.0 : 42.0);
@@ -480,8 +503,10 @@ class MaterialCatalogRepository {
         nameNl: 'Polycarbonaat kanaalplaten 16 mm (helder/opaal, UV-bestendig)',
         nameEn: 'Polycarbonate multiwall sheets 16 mm (UV-resistant)',
         standardTradeDimension: '100 × $sheetLengthCm cm (16 mm X-structuur)',
-        qty: '$totalSheets platen (${(totalSheets * 1.0 * (sheetLengthCm / 100.0)).toStringAsFixed(1)} m²)',
-        qtyEn: '$totalSheets sheets (${(totalSheets * 1.0 * (sheetLengthCm / 100.0)).toStringAsFixed(1)} m²)',
+        qty:
+            '$totalSheets platen (${(totalSheets * 1.0 * (sheetLengthCm / 100.0)).toStringAsFixed(1)} m²)',
+        qtyEn:
+            '$totalSheets sheets (${(totalSheets * 1.0 * (sheetLengthCm / 100.0)).toStringAsFixed(1)} m²)',
         calculatedCost: totalRoofSheetsCost,
         icon: Icons.roofing,
         isOutdoor: true,
@@ -513,7 +538,8 @@ class MaterialCatalogRepository {
         id: 'overkapping_betonpoeren',
         category: 'overkapping',
         nameNl: 'Betonpoeren met verstelbare stelplaat + snelbeton',
-        nameEn: 'Concrete post footings with adjustable plates + fast-setting concrete',
+        nameEn:
+            'Concrete post footings with adjustable plates + fast-setting concrete',
         standardTradeDimension: 'Poer 15 × 15 × 60 cm (M16) + zakken 25 kg',
         qty: '$totalPosts poeren + $totalPosts zakken snelbeton',
         qtyEn: '$totalPosts footings + $totalPosts bags concrete',
@@ -548,7 +574,8 @@ class MaterialCatalogRepository {
         category: 'overkapping',
         nameNl: 'Horizontale draagbalken (muurbalk & voorligger)',
         nameEn: 'Horizontal support beams (wall beam & front beam)',
-        standardTradeDimension: '45 × 145 mm (geschaafd, lengte ${width.toStringAsFixed(1)} m)',
+        standardTradeDimension:
+            '45 × 145 mm (geschaafd, lengte ${width.toStringAsFixed(1)} m)',
         qty: '$mainBeamsCount stuks',
         qtyEn: '$mainBeamsCount pieces',
         calculatedCost: mainBeamsCost,
@@ -565,7 +592,8 @@ class MaterialCatalogRepository {
         category: 'overkapping',
         nameNl: 'Dakregels / gordingen (ondersteuning kanaalplaten)',
         nameEn: 'Roof rafters / purlins (sheet support rafters)',
-        standardTradeDimension: '45 × 120 mm (h.o.h. 100 cm, lengte ${depth.toStringAsFixed(1)} m)',
+        standardTradeDimension:
+            '45 × 120 mm (h.o.h. 100 cm, lengte ${depth.toStringAsFixed(1)} m)',
         qty: '$raftersCount stuks',
         qtyEn: '$raftersCount pieces',
         calculatedCost: raftersCost,
@@ -582,7 +610,8 @@ class MaterialCatalogRepository {
         category: 'overkapping',
         nameNl: 'Aluminium opleg-, tussen- en muurprofielen met EPDM',
         nameEn: 'Aluminium connecting & wall profiles with EPDM rubber seals',
-        standardTradeDimension: 'Compleet profielsysteem lengte $sheetLengthCm cm',
+        standardTradeDimension:
+            'Compleet profielsysteem lengte $sheetLengthCm cm',
         qty: '$aluminiumProfilesCount complete profielensets',
         qtyEn: '$aluminiumProfilesCount profile sets',
         calculatedCost: profilesCost,
@@ -599,7 +628,8 @@ class MaterialCatalogRepository {
         category: 'overkapping',
         nameNl: 'Complete dakgootset met regenpijp, beugels & bladvanger',
         nameEn: 'Gutter set with downpipe, brackets & leaf guard',
-        standardTradeDimension: 'PVC/Zink bakgoot lengte ${width.toStringAsFixed(1)} m + buis 2,5 m',
+        standardTradeDimension:
+            'PVC/Zink bakgoot lengte ${width.toStringAsFixed(1)} m + buis 2,5 m',
         qty: '1 complete set',
         qtyEn: '1 complete set',
         calculatedCost: gutterSetPrice,
@@ -615,7 +645,8 @@ class MaterialCatalogRepository {
         id: 'overkapping_bevestiging',
         category: 'overkapping',
         nameNl: 'RVS constructieschroeven (Torx) & dakplaatschroeven met EPDM',
-        nameEn: 'Structural stainless Torx screws & roofing screws with EPDM washer',
+        nameEn:
+            'Structural stainless Torx screws & roofing screws with EPDM washer',
         standardTradeDimension: timberScrewSpec,
         qty: '2 assortidozen (RVS A2 Torx)',
         qtyEn: '2 assorted boxes (RVS A2 Torx)',
@@ -634,9 +665,13 @@ class MaterialCatalogRepository {
         category: 'overkapping',
         nameNl: 'Houtbescherming / UV-buitenbeits voor douglas/geïmpregneerd',
         nameEn: 'Exterior wood stain / UV protective oil',
-        standardTradeDimension: effectiveArea >= 12.0 ? 'Blik 5,0 Liter' : 'Blik 2,5 Liter',
+        standardTradeDimension: effectiveArea >= 12.0
+            ? 'Blik 5,0 Liter'
+            : 'Blik 2,5 Liter',
         qty: effectiveArea >= 12.0 ? '1 blik (5 liter)' : '1 blik (2,5 liter)',
-        qtyEn: effectiveArea >= 12.0 ? '1 can (5 liters)' : '1 can (2.5 liters)',
+        qtyEn: effectiveArea >= 12.0
+            ? '1 can (5 liters)'
+            : '1 can (2.5 liters)',
         calculatedCost: woodPreservativeCost,
         icon: Icons.water_drop,
         isOutdoor: true,
