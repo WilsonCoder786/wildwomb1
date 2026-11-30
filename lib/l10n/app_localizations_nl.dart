@@ -3302,7 +3302,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get faqVloerleggenA10 =>
-      'Lees de installatie-instructies en controleer de ondergrond.';
+      'Lees de installatie-instructies en controleer de ondergrond voordat je begint.';
 
   @override
   String get faqVloerleggenQ11 => 'Hoe onderhoud ik de vloer?';
@@ -3602,7 +3602,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Alleen als de treden erg beschadigd of ongelijk zijn. Gebruik anders een geschikte ondertapijt of lijm.';
 
   @override
-  String get faqTrapRenoverenQ2 => 'Hoeveel materiaal heb ik nodig?';
+  String get faqTrapRenoverenQ2 => 'Hoe bereken ik treden en maten?';
 
   @override
   String get faqTrapRenoverenA2 =>
@@ -3662,7 +3662,8 @@ class AppLocalizationsNl extends AppLocalizations {
   String get faqTrapRenoverenQ10 => 'Beste tip?';
 
   @override
-  String get faqTrapRenoverenA10 => 'Werk eerst één trede af als referentie.';
+  String get faqTrapRenoverenA10 =>
+      'Maak eerst één trede passend als referentie.';
 
   @override
   String get faqTrapRenoverenQ11 => 'Hoe werk ik randen en hoeken af?';

@@ -1071,6 +1071,7 @@ List<FaqItem> getOnboardingFaqs({
     return [
       // Doc 4 - Job 5 Wand plaatsen: 10 dedicated FAQ entries
       FaqItem(question: l10n.faqWandPlaatsenQ1, answer: l10n.faqWandPlaatsenA1),
+      FaqItem(question: l10n.faqWandPlaatsenQ2, answer: l10n.faqWandPlaatsenA2),
       FaqItem(question: l10n.faqWandPlaatsenQ3, answer: l10n.faqWandPlaatsenA3),
       FaqItem(question: l10n.faqWandPlaatsenQ4, answer: l10n.faqWandPlaatsenA4),
       FaqItem(question: l10n.faqWandPlaatsenQ5, answer: l10n.faqWandPlaatsenA5),

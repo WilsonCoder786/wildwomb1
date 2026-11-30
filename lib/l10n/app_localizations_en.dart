@@ -3293,7 +3293,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqVloerleggenA10 =>
-      'Read the installation instructions and check the subfloor.';
+      'Read the installation instructions and check the subfloor before you start.';
 
   @override
   String get faqVloerleggenQ11 => 'How do I maintain the floor?';
@@ -3602,7 +3602,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Only if the treads are badly damaged or uneven. Otherwise, use a suitable underlayment or adhesive.';
 
   @override
-  String get faqTrapRenoverenQ2 => 'How much material do I need?';
+  String get faqTrapRenoverenQ2 =>
+      'How do I calculate the treads and measurements?';
 
   @override
   String get faqTrapRenoverenA2 =>
@@ -3661,7 +3662,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get faqTrapRenoverenQ10 => 'Best tip?';
 
   @override
-  String get faqTrapRenoverenA10 => 'Finish one step first as a reference.';
+  String get faqTrapRenoverenA10 => 'Make one tread fit first as a reference.';
 
   @override
   String get faqTrapRenoverenQ11 => 'How do I finish edges and corners?';

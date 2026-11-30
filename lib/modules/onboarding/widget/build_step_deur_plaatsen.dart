@@ -164,90 +164,228 @@ class BuildStepDeurPlaatsen extends StatelessWidget {
             ),
             const SizedBox(height: 20),
 
-            // ── Q1: Location ─────────────────────────────────────────────────
-            chipGroup(
-              sectionLabel: 'Stap 1: Locatie',
-              sectionLabelEn: 'Step 1: Location (Inside or Outside?)',
-              sectionIcon: '🏠',
-              hint: 'Buiten = weerbestendig hang- en sluitwerk, tochtstrip, waterdichte kit (+€150)',
-              hintEn: 'Outside = weather-resistant hardware, draft seal, waterproof sealant (+€150)',
-              options: OnboardingDataService.instance.uiDoorLocation,
-              optionsEn: ['Inside', 'Outside'],
-              selected: provider.deurLocatie,
-              onSelected: (v) {
-                provider.setDeurLocatie(v);
-                ss(() {});
-              },
-            ),
-
-            // ── Q1b: If Outside: Exterior Door Type ──────────────────────────
-            if (provider.deurLocatie == 'Buiten')
-              Padding(
-                padding: const EdgeInsets.only(left: 12.0),
-                child: chipGroup(
-                  sectionLabel: 'Type buitendeur',
-                  sectionLabelEn: 'Exterior door type',
-                  sectionIcon: '🚪',
-                  hint: 'Voordeur = extra veiligheidsslot/meerpuntssluiting  •  Achter-/balkondeur',
-                  hintEn: 'Front door = multi-point security lock  •  Back door / Balcony door',
-                  options: OnboardingDataService.instance.uiDoorOutsideType,
-                  optionsEn: ['Front door', 'Back door', 'Balcony door'],
-                  selected: provider.deurBuitenType,
-                  onSelected: (v) {
-                    provider.setDeurBuitenType(v);
-                    ss(() {});
-                  },
-                ),
+            if (false) ...[
+              // ── Q1: Location ─────────────────────────────────────────────────
+              chipGroup(
+                sectionLabel: 'Stap 1: Locatie',
+                sectionLabelEn: 'Step 1: Location (Inside or Outside?)',
+                sectionIcon: '🏠',
+                hint:
+                    'Buiten = weerbestendig hang- en sluitwerk, tochtstrip, waterdichte kit (+€150)',
+                hintEn:
+                    'Outside = weather-resistant hardware, draft seal, waterproof sealant (+€150)',
+                options: OnboardingDataService.instance.uiDoorLocation,
+                optionsEn: ['Inside', 'Outside'],
+                selected: provider.deurLocatie,
+                onSelected: (v) {
+                  provider.setDeurLocatie(v);
+                  ss(() {});
+                },
               ),
 
-            // ── Q2: Construction Type (Door System) ──────────────────────────
-            chipGroup(
-              sectionLabel: 'Stap 2: Type constructie (Deursysteem)',
-              sectionLabelEn: 'Step 2: Construction Type (Door System)',
-              sectionIcon: '🔩',
-              hint: 'Stomp = strak, valt in kozijn  •  Opdek = valt over kozijn  •  Inleg = valt ín kozijn (oudere woningen)',
-              hintEn: 'Flush = sleek, concealed hinges  •  Surface-mounted = overlaps frame  •  Recessed = fits inside frame',
-              options: OnboardingDataService.instance.uiDoorConstruction,
-              optionsEn: [
-                'Flush (Stomp)',
-                'Surface-mounted (Opdek)',
-                'Recessed (Inleg)',
-              ],
-              selected: provider.deurType,
-              onSelected: (v) {
-                provider.setDeurType(v);
-                ss(() {});
-              },
-            ),
+              // ── Q1b: If Outside: Exterior Door Type ──────────────────────────
+              if (provider.deurLocatie == 'Buiten')
+                Padding(
+                  padding: const EdgeInsets.only(left: 12.0),
+                  child: chipGroup(
+                    sectionLabel: 'Type buitendeur',
+                    sectionLabelEn: 'Exterior door type',
+                    sectionIcon: '🚪',
+                    hint:
+                        'Voordeur = extra veiligheidsslot/meerpuntssluiting  •  Achter-/balkondeur',
+                    hintEn:
+                        'Front door = multi-point security lock  •  Back door / Balcony door',
+                    options: OnboardingDataService.instance.uiDoorOutsideType,
+                    optionsEn: ['Front door', 'Back door', 'Balcony door'],
+                    selected: provider.deurBuitenType,
+                    onSelected: (v) {
+                      provider.setDeurBuitenType(v);
+                      ss(() {});
+                    },
+                  ),
+                ),
 
-            // ── Q3: Filling / Material ───────────────────────────────────────
-            chipGroup(
-              sectionLabel: 'Stap 3: Vulling / Materiaal',
-              sectionLabelEn: 'Step 3: Filling / Finish (Material)',
-              sectionIcon: '🪵',
-              hint: 'Massief = massief hout (+€80)  •  Volspaan = stevige kern  •  Board = vlak/glad scharnierdeur  •  Paneel = klassieke paneeldeur  •  Met glas = glaslatten + glas (+€60)  •  Bovenlicht (+€75)',
-              hintEn: 'Solid wood = heavy & exterior (+€80)  •  Solid-core = dense interior  •  Board = flat/smooth door  •  Panel = traditional panelled door  •  With glass (+€60)  •  With transom (+€75)',
-              options: OnboardingDataService.instance.uiDoorMaterial,
-              optionsEn: [
-                'Solid wood',
-                'Solid-core',
-                'Hollow-core',
-                'Particleboard / MDF',
-                'Board',
-                'Panel',
-                'With glass',
-                'With transom / panels',
-              ],
-              selected: provider.deurFinish,
-              onSelected: (v) {
-                provider.setDeurFinish(v);
-                ss(() {});
-              },
-            ),
+              // ── Q2: Construction Type (Door System) ──────────────────────────
+              chipGroup(
+                sectionLabel: 'Stap 2: Type constructie (Deursysteem)',
+                sectionLabelEn: 'Step 2: Construction Type (Door System)',
+                sectionIcon: '🔩',
+                hint:
+                    'Stomp = strak, valt in kozijn  •  Opdek = valt over kozijn  •  Inleg = valt ín kozijn (oudere woningen)',
+                hintEn:
+                    'Flush = sleek, concealed hinges  •  Surface-mounted = overlaps frame  •  Recessed = fits inside frame',
+                options: OnboardingDataService.instance.uiDoorConstruction,
+                optionsEn: [
+                  'Flush (Stomp)',
+                  'Surface-mounted (Opdek)',
+                  'Recessed (Inleg)',
+                ],
+                selected: provider.deurType,
+                onSelected: (v) {
+                  provider.setDeurType(v);
+                  ss(() {});
+                },
+              ),
 
-            // ── Q3b: Glass? (Only show if not already With Glass / Transom) ──
-            if (provider.deurUitvoering != 'Met glas' &&
-                provider.deurUitvoering != 'Met bovenlicht')
+              // ── Q3: Filling / Material ───────────────────────────────────────
+              chipGroup(
+                sectionLabel: 'Stap 3: Vulling / Materiaal',
+                sectionLabelEn: 'Step 3: Filling / Finish (Material)',
+                sectionIcon: '🪵',
+                hint:
+                    'Massief = massief hout (+€80)  •  Volspaan = stevige kern  •  Board = vlak/glad scharnierdeur  •  Paneel = klassieke paneeldeur  •  Met glas = glaslatten + glas (+€60)  •  Bovenlicht (+€75)',
+                hintEn:
+                    'Solid wood = heavy & exterior (+€80)  •  Solid-core = dense interior  •  Board = flat/smooth door  •  Panel = traditional panelled door  •  With glass (+€60)  •  With transom (+€75)',
+                options: OnboardingDataService.instance.uiDoorMaterial,
+                optionsEn: [
+                  'Solid wood',
+                  'Solid-core',
+                  'Hollow-core',
+                  'Particleboard / MDF',
+                  'Board',
+                  'Panel',
+                  'With glass',
+                  'With transom / panels',
+                ],
+                selected: provider.deurFinish,
+                onSelected: (v) {
+                  provider.setDeurFinish(v);
+                  ss(() {});
+                },
+              ),
+
+              // ── Q3b: Glass? (Only show if not already With Glass / Transom) ──
+              if (provider.deurUitvoering != 'Met glas' &&
+                  provider.deurUitvoering != 'Met bovenlicht')
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 18),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        children: [
+                          const Text('🔍', style: TextStyle(fontSize: 18)),
+                          const SizedBox(width: 8),
+                          Expanded(
+                            child: Text(
+                              isEn
+                                  ? 'Extra glass insert? (Optional)'
+                                  : 'Extra glaspaneel toevoegen? (Optioneel)',
+                              style: Utils.getTextStyle(
+                                baseSize: 14,
+                                isBold: true,
+                                color: Utils.kDarkBlue,
+                              ),
+                            ),
+                          ),
+                          Switch(
+                            value: provider.deurGlas,
+                            activeThumbColor: Utils.kOrange,
+                            onChanged: (v) {
+                              provider.setDeurGlas(v);
+                              ss(() {});
+                            },
+                          ),
+                        ],
+                      ),
+                      Text(
+                        isEn
+                            ? (provider.deurGlas
+                                  ? 'Yes — adds a glass insert to a solid/opaque door (+€45)'
+                                  : 'No extra glass insert (choose "With glass" above for a full glass-door)')
+                            : (provider.deurGlas
+                                  ? 'Ja — voegt een glaspaneel toe aan een dichte deur (+€45)'
+                                  : 'Geen extra glaspaneel (kies hierboven "Met glas" voor een volledige glasdeur)'),
+                        style: Utils.getTextStyle(
+                          baseSize: 11,
+                          isBold: false,
+                          color: provider.deurGlas
+                              ? Utils.kOrange
+                              : Colors.black45,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+
+              // ── Q3c: Glass installation method (if has glass) ────────────────
+              if (provider.deurGlas ||
+                  provider.deurUitvoering == 'Met glas' ||
+                  provider.deurUitvoering == 'Met bovenlicht')
+                Padding(
+                  padding: const EdgeInsets.only(left: 12.0),
+                  child: chipGroup(
+                    sectionLabel: 'Glasmontage methode',
+                    sectionLabelEn: 'Glass installation method',
+                    sectionIcon: '🪟',
+                    hint:
+                        'Glaslatten = gemonteerd met glaslatten  •  Direct in deur = fabrieksmatig geïntegreerd',
+                    hintEn:
+                        'Glazing beads = installed with glazing beads  •  Direct = integrated into door',
+                    options: OnboardingDataService.instance.uiDoorGlassMounting,
+                    optionsEn: ['Glazing beads', 'Directly in door'],
+                    selected: provider.deurGlasMontage,
+                    onSelected: (v) {
+                      provider.setDeurGlasMontage(v);
+                      ss(() {});
+                    },
+                  ),
+                ),
+
+              // ── Q4: Finishing & Hardware ─────────────────────────────────────
+              chipGroup(
+                sectionLabel: 'Stap 4a: Afwerking / Behandeling',
+                sectionLabelEn: 'Step 4a: Finishing (Treatment)',
+                sectionIcon: '🎨',
+                hint:
+                    'Gegrond = voorbehandeld  •  Onbehandeld = zelf schilderen  •  Blank hout = transparant afgewerkt',
+                hintEn:
+                    'Primed = pre-treated  •  Untreated = raw wood  •  Natural wood = clear coated',
+                options: OnboardingDataService.instance.uiDoorTreatment,
+                optionsEn: ['Primed', 'Untreated', 'Natural wood'],
+                selected: provider.deurBehandeling,
+                onSelected: (v) {
+                  provider.setDeurBehandeling(v);
+                  ss(() {});
+                },
+              ),
+
+              chipGroup(
+                sectionLabel: 'Stap 4b: Deurbeslag type',
+                sectionLabelEn: 'Step 4b: Hardware / Handle',
+                sectionIcon: '🔑',
+                hint:
+                    'Krukstel = deurklink met langschild  •  Deurknop = vaste of draaiknop',
+                hintEn:
+                    'Lever handle = long backplate lever  •  Door knob = knob hardware',
+                options: OnboardingDataService.instance.uiDoorHandle,
+                optionsEn: ['Lever handle (long model)', 'Door knob'],
+                selected: provider.deurBeslagType,
+                onSelected: (v) {
+                  provider.setDeurBeslagType(v);
+                  ss(() {});
+                },
+              ),
+
+              // ── Q5: Frame ────────────────────────────────────────────────────
+              chipGroup(
+                sectionLabel: 'Stap 5: Kozijn (Nieuw of bestaand?)',
+                sectionLabelEn: 'Step 5: Frame (New frame or existing?)',
+                sectionIcon: '🪟',
+                hint:
+                    'Nieuw kozijn = kozijnhout, ankers, purschuim, omlijsting (+€120)',
+                hintEn:
+                    'New frame = frame wood, anchors, expanding foam, trim (+€120)',
+                options: OnboardingDataService.instance.uiDoorFrame,
+                optionsEn: ['Existing frame', 'New frame (+€120)'],
+                selected: provider.deurKozijn,
+                onSelected: (v) {
+                  provider.setDeurKozijn(v);
+                  ss(() {});
+                },
+              ),
+
+              // ── Deurmaat ─────────────────────────────────────────────────────
               Padding(
                 padding: const EdgeInsets.only(bottom: 18),
                 child: Column(
@@ -255,120 +393,121 @@ class BuildStepDeurPlaatsen extends StatelessWidget {
                   children: [
                     Row(
                       children: [
-                        const Text('🔍', style: TextStyle(fontSize: 18)),
+                        const Text('📐', style: TextStyle(fontSize: 18)),
                         const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            isEn
-                                ? 'Extra glass insert? (Optional)'
-                                : 'Extra glaspaneel toevoegen? (Optioneel)',
-                            style: Utils.getTextStyle(
-                              baseSize: 14,
-                              isBold: true,
-                              color: Utils.kDarkBlue,
-                            ),
+                        Text(
+                          isEn ? 'Step 6: Door size' : 'Stap 6: Deurmaat',
+                          style: Utils.getTextStyle(
+                            baseSize: 14,
+                            isBold: true,
+                            color: Utils.kDarkBlue,
                           ),
                         ),
-                        Switch(
-                          value: provider.deurGlas,
-                          activeThumbColor: Utils.kOrange,
-                          onChanged: (v) {
-                            provider.setDeurGlas(v);
+                      ],
+                    ),
+                    const SizedBox(height: 6),
+                    Text(
+                      isEn
+                          ? 'Standard NL door: 201.5 × 83 × 4 cm. Choose custom for non-standard sizes.'
+                          : 'Standaard NL deur: 201,5 × 83 × 4 cm. Kies op maat voor afwijkende maten.',
+                      style: Utils.getTextStyle(
+                        baseSize: 11,
+                        isBold: false,
+                        color: Colors.grey.shade600,
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    // Standard / Custom toggle
+                    Row(
+                      children: [
+                        _sizeToggleChip(
+                          label: isEn ? '✔ Standard size' : '✔ Standaardmaat',
+                          selected: provider.deurStandaardMaat,
+                          onTap: () {
+                            provider.setDeurStandaardMaat(true);
+                            ss(() {});
+                          },
+                        ),
+                        const SizedBox(width: 10),
+                        _sizeToggleChip(
+                          label: isEn ? '✏ Custom size' : '✏ Op maat',
+                          selected: !provider.deurStandaardMaat,
+                          onTap: () {
+                            provider.setDeurStandaardMaat(false);
                             ss(() {});
                           },
                         ),
                       ],
                     ),
-                    Text(
-                      isEn
-                          ? (provider.deurGlas
-                                ? 'Yes — adds a glass insert to a solid/opaque door (+€45)'
-                                : 'No extra glass insert (choose "With glass" above for a full glass-door)')
-                          : (provider.deurGlas
-                                ? 'Ja — voegt een glaspaneel toe aan een dichte deur (+€45)'
-                                : 'Geen extra glaspaneel (kies hierboven "Met glas" voor een volledige glasdeur)'),
-                      style: Utils.getTextStyle(
-                        baseSize: 11,
-                        isBold: false,
-                        color: provider.deurGlas
-                            ? Utils.kOrange
-                            : Colors.black45,
+                    if (!provider.deurStandaardMaat) ...[
+                      const SizedBox(height: 12),
+                      _dimensionRow(
+                        label: isEn ? 'Height (cm)' : 'Hoogte (cm)',
+                        value: (provider.deurHoogte * 100).round(),
+                        min: 170,
+                        max: 260,
+                        onChanged: (v) {
+                          provider.setDeurHoogte(v / 100);
+                          ss(() {});
+                        },
                       ),
-                    ),
+                      const SizedBox(height: 8),
+                      _dimensionRow(
+                        label: isEn ? 'Width (cm)' : 'Breedte (cm)',
+                        value: (provider.deurBreedte * 100).round(),
+                        min: 55,
+                        max: 120,
+                        onChanged: (v) {
+                          provider.setDeurBreedte(v / 100);
+                          ss(() {});
+                        },
+                      ),
+                      const SizedBox(height: 8),
+                      _dimensionRow(
+                        label: isEn ? 'Thickness (cm)' : 'Dikte (cm)',
+                        value: (provider.deurDikte * 100).round(),
+                        min: 3,
+                        max: 8,
+                        onChanged: (v) {
+                          provider.setDeurDikte(v / 100);
+                          ss(() {});
+                        },
+                      ),
+                    ] else ...[
+                      const SizedBox(height: 8),
+                      Text(
+                        isEn
+                            ? '📏 H: 201.5 cm  ·  W: 83 cm  ·  T: 4 cm'
+                            : '📏 H: 201,5 cm  ·  B: 83 cm  ·  D: 4 cm',
+                        style: Utils.getTextStyle(
+                          baseSize: 12,
+                          isBold: false,
+                          color: Utils.kDarkBlue,
+                        ),
+                      ),
+                    ],
                   ],
                 ),
               ),
+            ],
 
-            // ── Q3c: Glass installation method (if has glass) ────────────────
-            if (provider.deurGlas ||
-                provider.deurUitvoering == 'Met glas' ||
-                provider.deurUitvoering == 'Met bovenlicht')
-              Padding(
-                padding: const EdgeInsets.only(left: 12.0),
-                child: chipGroup(
-                  sectionLabel: 'Glasmontage methode',
-                  sectionLabelEn: 'Glass installation method',
-                  sectionIcon: '🪟',
-                  hint: 'Glaslatten = gemonteerd met glaslatten  •  Direct in deur = fabrieksmatig geïntegreerd',
-                  hintEn: 'Glazing beads = installed with glazing beads  •  Direct = integrated into door',
-                  options: OnboardingDataService.instance.uiDoorGlassMounting,
-                  optionsEn: ['Glazing beads', 'Directly in door'],
-                  selected: provider.deurGlasMontage,
-                  onSelected: (v) {
-                    provider.setDeurGlasMontage(v);
-                    ss(() {});
-                  },
-                ),
-              ),
-
-            // ── Q4: Finishing & Hardware ─────────────────────────────────────
             chipGroup(
-              sectionLabel: 'Stap 4a: Afwerking / Behandeling',
-              sectionLabelEn: 'Step 4a: Finishing (Treatment)',
-              sectionIcon: '🎨',
-              hint: 'Gegrond = voorbehandeld  •  Onbehandeld = zelf schilderen  •  Blank hout = transparant afgewerkt',
-              hintEn: 'Primed = pre-treated  •  Untreated = raw wood  •  Natural wood = clear coated',
-              options: OnboardingDataService.instance.uiDoorTreatment,
-              optionsEn: ['Primed', 'Untreated', 'Natural wood'],
-              selected: provider.deurBehandeling,
-              onSelected: (v) {
-                provider.setDeurBehandeling(v);
+              sectionLabel: 'Stap 1: Type deur',
+              sectionLabelEn: 'Step 1: Door type',
+              sectionIcon: '🚪',
+              hint: '',
+              hintEn: '',
+              options: const ['Honingraat', 'Volspaan'],
+              optionsEn: const ['Hollow-core', 'Solid-core'],
+              selected: provider.deurUitvoering == 'Volspaan'
+                  ? 'Volspaan'
+                  : 'Honingraat',
+              onSelected: (value) {
+                provider.setDeurUitvoering(value);
                 ss(() {});
               },
             ),
 
-            chipGroup(
-              sectionLabel: 'Stap 4b: Deurbeslag type',
-              sectionLabelEn: 'Step 4b: Hardware / Handle',
-              sectionIcon: '🔑',
-              hint: 'Krukstel = deurklink met langschild  •  Deurknop = vaste of draaiknop',
-              hintEn: 'Lever handle = long backplate lever  •  Door knob = knob hardware',
-              options: OnboardingDataService.instance.uiDoorHandle,
-              optionsEn: ['Lever handle (long model)', 'Door knob'],
-              selected: provider.deurBeslagType,
-              onSelected: (v) {
-                provider.setDeurBeslagType(v);
-                ss(() {});
-              },
-            ),
-
-            // ── Q5: Frame ────────────────────────────────────────────────────
-            chipGroup(
-              sectionLabel: 'Stap 5: Kozijn (Nieuw of bestaand?)',
-              sectionLabelEn: 'Step 5: Frame (New frame or existing?)',
-              sectionIcon: '🪟',
-              hint: 'Nieuw kozijn = kozijnhout, ankers, purschuim, omlijsting (+€120)',
-              hintEn: 'New frame = frame wood, anchors, expanding foam, trim (+€120)',
-              options: OnboardingDataService.instance.uiDoorFrame,
-              optionsEn: ['Existing frame', 'New frame (+€120)'],
-              selected: provider.deurKozijn,
-              onSelected: (v) {
-                provider.setDeurKozijn(v);
-                ss(() {});
-              },
-            ),
-
-            // ── Deurmaat ─────────────────────────────────────────────────────
             Padding(
               padding: const EdgeInsets.only(bottom: 18),
               child: Column(
@@ -379,66 +518,28 @@ class BuildStepDeurPlaatsen extends StatelessWidget {
                       const Text('📐', style: TextStyle(fontSize: 18)),
                       const SizedBox(width: 8),
                       Text(
-                        isEn ? 'Step 6: Door size' : 'Stap 6: Deurmaat',
-                        style: Utils.getTextStyle(baseSize: 14, isBold: true, color: Utils.kDarkBlue),
+                        isEn
+                            ? 'Step 2: Door height (cm)'
+                            : 'Stap 2: Hoogte deur (cm)',
+                        style: Utils.getTextStyle(
+                          baseSize: 14,
+                          isBold: true,
+                          color: Utils.kDarkBlue,
+                        ),
                       ),
                     ],
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    isEn
-                        ? 'Standard NL door: 201.5 × 83 × 4 cm. Choose custom for non-standard sizes.'
-                        : 'Standaard NL deur: 201,5 × 83 × 4 cm. Kies op maat voor afwijkende maten.',
-                    style: Utils.getTextStyle(baseSize: 11, isBold: false, color: Colors.grey.shade600),
                   ),
                   const SizedBox(height: 10),
-                  // Standard / Custom toggle
-                  Row(
-                    children: [
-                      _sizeToggleChip(
-                        label: isEn ? '✔ Standard size' : '✔ Standaardmaat',
-                        selected: provider.deurStandaardMaat,
-                        onTap: () { provider.setDeurStandaardMaat(true); ss(() {}); },
-                      ),
-                      const SizedBox(width: 10),
-                      _sizeToggleChip(
-                        label: isEn ? '✏ Custom size' : '✏ Op maat',
-                        selected: !provider.deurStandaardMaat,
-                        onTap: () { provider.setDeurStandaardMaat(false); ss(() {}); },
-                      ),
-                    ],
+                  _dimensionRow(
+                    label: isEn ? 'Height (cm)' : 'Hoogte (cm)',
+                    value: (provider.deurHoogte * 100).round(),
+                    min: 170,
+                    max: 260,
+                    onChanged: (value) {
+                      provider.setDeurHoogte(value / 100);
+                      ss(() {});
+                    },
                   ),
-                  if (!provider.deurStandaardMaat) ...[
-                    const SizedBox(height: 12),
-                    _dimensionRow(
-                      label: isEn ? 'Height (cm)' : 'Hoogte (cm)',
-                      value: (provider.deurHoogte * 100).round(),
-                      min: 170, max: 260,
-                      onChanged: (v) { provider.setDeurHoogte(v / 100); ss(() {}); },
-                    ),
-                    const SizedBox(height: 8),
-                    _dimensionRow(
-                      label: isEn ? 'Width (cm)' : 'Breedte (cm)',
-                      value: (provider.deurBreedte * 100).round(),
-                      min: 55, max: 120,
-                      onChanged: (v) { provider.setDeurBreedte(v / 100); ss(() {}); },
-                    ),
-                    const SizedBox(height: 8),
-                    _dimensionRow(
-                      label: isEn ? 'Thickness (cm)' : 'Dikte (cm)',
-                      value: (provider.deurDikte * 100).round(),
-                      min: 3, max: 8,
-                      onChanged: (v) { provider.setDeurDikte(v / 100); ss(() {}); },
-                    ),
-                  ] else ...[
-                    const SizedBox(height: 8),
-                    Text(
-                      isEn
-                          ? '📏 H: 201.5 cm  ·  W: 83 cm  ·  T: 4 cm'
-                          : '📏 H: 201,5 cm  ·  B: 83 cm  ·  D: 4 cm',
-                      style: Utils.getTextStyle(baseSize: 12, isBold: false, color: Utils.kDarkBlue),
-                    ),
-                  ],
                 ],
               ),
             ),
@@ -480,7 +581,9 @@ class BuildStepDeurPlaatsen extends StatelessWidget {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        isEn ? 'Price overview (material estimate)' : 'Prijsoverzicht (materiaalraming)',
+                        isEn
+                            ? 'Price overview (material estimate)'
+                            : 'Prijsoverzicht (materiaalraming)',
                         style: Utils.getTextStyle(
                           baseSize: 13,
                           isBold: true,
@@ -493,10 +596,14 @@ class BuildStepDeurPlaatsen extends StatelessWidget {
                   // Show each material item from the itemized list
                   ...provider.materials.map((item) {
                     final name = isEn
-                        ? (item['nameEn'] as String? ?? item['name'] as String? ?? '')
+                        ? (item['nameEn'] as String? ??
+                              item['name'] as String? ??
+                              '')
                         : (item['name'] as String? ?? '');
                     final qty = isEn
-                        ? (item['qtyEn'] as String? ?? item['qty'] as String? ?? '')
+                        ? (item['qtyEn'] as String? ??
+                              item['qty'] as String? ??
+                              '')
                         : (item['qty'] as String? ?? '');
                     final price = item['price'] as String? ?? '';
                     return Padding(
@@ -683,7 +790,9 @@ Widget _sizeToggleChip({
       decoration: BoxDecoration(
         color: selected ? Utils.kOrange : Colors.transparent,
         border: Border.all(
-          color: selected ? Utils.kOrange : Utils.kDarkBlue.withValues(alpha: 0.3),
+          color: selected
+              ? Utils.kOrange
+              : Utils.kDarkBlue.withValues(alpha: 0.3),
         ),
         borderRadius: BorderRadius.circular(20),
       ),
@@ -713,7 +822,11 @@ Widget _dimensionRow({
         width: 110,
         child: Text(
           label,
-          style: Utils.getTextStyle(baseSize: 12, isBold: false, color: Utils.kDarkBlue),
+          style: Utils.getTextStyle(
+            baseSize: 12,
+            isBold: false,
+            color: Utils.kDarkBlue,
+          ),
         ),
       ),
       IconButton(
@@ -734,7 +847,11 @@ Widget _dimensionRow({
         ),
         child: Text(
           '$value',
-          style: Utils.getTextStyle(baseSize: 13, isBold: true, color: Utils.kDarkBlue),
+          style: Utils.getTextStyle(
+            baseSize: 13,
+            isBold: true,
+            color: Utils.kDarkBlue,
+          ),
         ),
       ),
       const SizedBox(width: 6),
@@ -748,13 +865,15 @@ Widget _dimensionRow({
       const SizedBox(width: 4),
       Text(
         'cm',
-        style: Utils.getTextStyle(baseSize: 11, isBold: false, color: Colors.grey.shade500),
+        style: Utils.getTextStyle(
+          baseSize: 11,
+          isBold: false,
+          color: Colors.grey.shade500,
+        ),
       ),
     ],
   );
 }
-
-
 
 class _CustomIntegerInputField extends StatefulWidget {
   final String label;

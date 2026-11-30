@@ -5795,7 +5795,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA10.
   ///
   /// In en, this message translates to:
-  /// **'Read the installation instructions and check the subfloor.'**
+  /// **'Read the installation instructions and check the subfloor before you start.'**
   String get faqVloerleggenA10;
 
   /// No description provided for @faqVloerleggenQ11.
@@ -6305,7 +6305,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenQ2.
   ///
   /// In en, this message translates to:
-  /// **'How much material do I need?'**
+  /// **'How do I calculate the treads and measurements?'**
   String get faqTrapRenoverenQ2;
 
   /// No description provided for @faqTrapRenoverenA2.
@@ -6407,7 +6407,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqTrapRenoverenA10.
   ///
   /// In en, this message translates to:
-  /// **'Finish one step first as a reference.'**
+  /// **'Make one tread fit first as a reference.'**
   String get faqTrapRenoverenA10;
 
   /// No description provided for @faqTrapRenoverenQ11.

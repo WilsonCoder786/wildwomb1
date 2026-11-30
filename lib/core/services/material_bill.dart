@@ -213,7 +213,6 @@ List<MaterialBillLine> drywallBill({
       totalP: 2.50,
       icon: Icons.delete_outline,
     ),
-    _once('Potlood', 'Pencil', '1 stuk', '1 piece', 1, 0.50),
   ];
 }
 
