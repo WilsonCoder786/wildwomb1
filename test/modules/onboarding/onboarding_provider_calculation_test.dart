@@ -187,8 +187,8 @@ void main() {
         name: 'interior door',
         trade: 'carpenter',
         job: 'Door installation',
-        materialC: 193,
-        materialP: 130.5,
+        materialC: 192,
+        materialP: 130,
         proHours: 2.5,
         diyHours: 7,
         hourlyRate: 45,
@@ -197,8 +197,8 @@ void main() {
         name: 'adhesive skirting',
         trade: 'carpenter',
         job: 'Skirting board installation',
-        materialC: 15,
-        materialP: 10,
+        materialC: 21,
+        materialP: 14.5,
         proHours: 0.1,
         diyHours: 0.3,
         hourlyRate: 45,
@@ -208,8 +208,8 @@ void main() {
         name: 'stair renovation',
         trade: 'carpenter',
         job: 'Staircase renovation',
-        materialC: 41.6,
-        materialP: 29,
+        materialC: 47,
+        materialP: 32.5,
         proHours: 0.75,
         diyHours: 2,
         hourlyRate: 45,
@@ -424,8 +424,8 @@ void main() {
         name: 'laminate floor',
         trade: 'carpenter',
         job: 'Floor installation',
-        materialC: 31,
-        materialP: 24,
+        materialC: 95,
+        materialP: 70.50,
         proHours: 0.15,
         diyHours: 0.45,
         hourlyRate: 45,
@@ -434,8 +434,8 @@ void main() {
         name: 'drywall partition',
         trade: 'carpenter',
         job: 'Partition wall installation',
-        materialC: 96.30,
-        materialP: 61.40,
+        materialC: 122.50,
+        materialP: 78.00,
         proHours: 0.33,
         diyHours: 1,
         hourlyRate: 45,
@@ -556,32 +556,48 @@ void main() {
       });
     }
 
-    test('drywall 16 m² prices each material by quantity times C-price', () {
+    test('Timmerman laminate smart choices use packs and sound underlay', () {
       final provider = OnboardingProvider()
         ..selectJob('Carpenter', 'carpenter')
-        ..selectSpecificJob('Partition wall installation')
-        ..updateMeasurements(
-          length: 4,
-          height: 4,
-          includeExtra: false,
-        );
+        ..selectSpecificJob('Floor installation')
+        ..setLaminateQuality('Budget')
+        ..setIsApartment(true)
+        ..setFloorSubfloor('Vloerverwarming')
+        ..updateMeasurements(length: 10, width: 1, includeExtra: false);
 
       final rows = provider.materials;
       Map<String, dynamic> row(String name) =>
           rows.firstWhere((item) => item['name'] == name);
 
-      expect(row('Gipsplaat')['qty'], '6 stuks');
-      expect(row('Gipsplaat')['price'], '€ 72.00');
-      expect(row('Gipsplaatschroeven')['qty'], '2 dozen (320 schroeven)');
+      expect(row('Laminaat (Budget)')['qty'], '6 pak (2 m²)');
+      expect(row('Laminaat (Budget)')['price'], '€ 120.00');
+      expect(row('Ondervloer (Geluiddempend)')['qty'], '1 rol (15 m²)');
+      expect(row('Ondervloer (Geluiddempend)')['price'], '€ 90.00');
+      expect(provider.calcResult!.materialCost, closeTo(232.0, 0.001));
+    });
+
+    test('drywall 16 m² prices each material by quantity times C-price', () {
+      final provider = OnboardingProvider()
+        ..selectJob('Carpenter', 'carpenter')
+        ..selectSpecificJob('Partition wall installation')
+        ..updateMeasurements(length: 4, height: 4, includeExtra: false);
+
+      final rows = provider.materials;
+      Map<String, dynamic> row(String name) =>
+          rows.firstWhere((item) => item['name'] == name);
+
+      expect(row('Gipsplaat (Standaard, AK)')['qty'], '6 stuks');
+      expect(row('Gipsplaat (Standaard, AK)')['price'], '€ 72.00');
+      expect(row('Gipsplaatschroeven')['qty'], '2 dozen (500 stuks)');
       expect(row('Gipsplaatschroeven')['price'], '€ 16.00');
       expect(row('Schuurpapier')['qty'], '1 stuk');
-      expect(row('Schuurpapier')['price'], '€ 5.00');
+      expect(row('Schuurpapier')['price'], '€ 1.50');
       expect(row('Puinzakken')['qty'], '1 rol');
       expect(row('Puinzakken')['price'], '€ 4.00');
-      expect(row('C-profiel')['qty'], '8 stuks (32.0 m)');
-      expect(row('C-profiel')['price'], '€ 128.00');
-      expect(row('U-profiel')['qty'], '3 stuks (9.0 m)');
-      expect(row('U-profiel')['price'], '€ 36.00');
+      expect(row('C-profiel (Staander, 3 m)')['qty'], '8 stuks');
+      expect(row('C-profiel (Staander, 3 m)')['price'], '€ 96.00');
+      expect(row('U-profiel (Boven/onder, 3 m)')['qty'], '3 stuks');
+      expect(row('U-profiel (Boven/onder, 3 m)')['price'], '€ 36.00');
 
       for (final item in rows) {
         expect(item['qty'], isNot(contains('m²')));

@@ -118,6 +118,8 @@ class OnboardingProvider extends ChangeNotifier {
   String get laminateQuality => _laminateQuality;
   String _floorUnderlay = 'Standaard';
   String get floorUnderlay => _floorUnderlay;
+  String _floorSubfloor = 'Beton';
+  String get floorSubfloor => _floorSubfloor;
   bool _isApartment = false;
   bool get isApartment => _isApartment;
   bool _includeTransitionProfile = false;
@@ -158,6 +160,12 @@ class OnboardingProvider extends ChangeNotifier {
 
   void setFloorUnderlay(String value) {
     _floorUnderlay = value;
+    _calculate();
+    notifyListeners();
+  }
+
+  void setFloorSubfloor(String value) {
+    _floorSubfloor = value;
     _calculate();
     notifyListeners();
   }
@@ -1869,6 +1877,16 @@ class OnboardingProvider extends ChangeNotifier {
       hotMeters: _hotWaterMetres,
       elbows: _pipeElbows,
       tees: _pipeTees,
+      laminateQuality: _laminateQuality,
+      isApartment: _isApartment,
+      subfloor: _floorSubfloor,
+      includeTransitionProfile: _includeTransitionProfile,
+      plinthHighTack: _plinthHighTack,
+      doorHeight: _deurHoogte,
+      doorType: _deurUitvoering,
+      wallType: _wallType,
+      isWetRoom: _wallIsWetRoom,
+      includeWallInsulation: _wallIncludeInsulation,
     );
     if (documented != null) {
       return documented.map((line) => line.toMap()).toList();
@@ -2565,6 +2583,16 @@ class OnboardingProvider extends ChangeNotifier {
       hotMeters: _hotWaterMetres,
       elbows: _pipeElbows,
       tees: _pipeTees,
+      laminateQuality: _laminateQuality,
+      isApartment: _isApartment,
+      subfloor: _floorSubfloor,
+      includeTransitionProfile: _includeTransitionProfile,
+      plinthHighTack: _plinthHighTack,
+      doorHeight: _deurHoogte,
+      doorType: _deurUitvoering,
+      wallType: _wallType,
+      isWetRoom: _wallIsWetRoom,
+      includeWallInsulation: _wallIncludeInsulation,
     );
     if (lines == null || lines.isEmpty) return;
     final materialCost = lines.fold<double>(0, (sum, line) => sum + line.total);

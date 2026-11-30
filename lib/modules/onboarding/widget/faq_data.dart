@@ -6,12 +6,16 @@ List<FaqItem> getOnboardingFaqs({
   required List<String> selectedSpecificJobs,
   bool isPlakplinten = false,
 }) {
-  final jobs = selectedSpecificJobs.map((job) => job.toLowerCase()).toList(growable: false);
+  final jobs = selectedSpecificJobs
+      .map((job) => job.toLowerCase())
+      .toList(growable: false);
 
-  bool hasAny(List<String> keywords) =>
-      jobs.any((job) => keywords.any((keyword) => job.contains(keyword.toLowerCase())));
+  bool hasAny(List<String> keywords) => jobs.any(
+    (job) => keywords.any((keyword) => job.contains(keyword.toLowerCase())),
+  );
 
-  bool matches(String id, List<String> keywords) => jobId == id && hasAny(keywords);
+  bool matches(String id, List<String> keywords) =>
+      jobId == id && hasAny(keywords);
 
   if (matches('painter', ['behangen', 'wallpapering'])) {
     return [
@@ -25,7 +29,10 @@ List<FaqItem> getOnboardingFaqs({
       FaqItem(question: l10n.faqBehangenDoc4Q7, answer: l10n.faqBehangenDoc4A7),
       FaqItem(question: l10n.faqBehangenDoc4Q8, answer: l10n.faqBehangenDoc4A8),
       FaqItem(question: l10n.faqBehangenDoc4Q9, answer: l10n.faqBehangenDoc4A9),
-      FaqItem(question: l10n.faqBehangenDoc4Q10, answer: l10n.faqBehangenDoc4A10),
+      FaqItem(
+        question: l10n.faqBehangenDoc4Q10,
+        answer: l10n.faqBehangenDoc4A10,
+      ),
     ];
   }
 
@@ -48,100 +55,285 @@ List<FaqItem> getOnboardingFaqs({
   if (matches('painter', ['plafond', 'ceiling'])) {
     return [
       // Doc 4 – Job 7 Plafond sauzen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqPlafondSauzenQ1, answer: l10n.faqPlafondSauzenA1),
-      FaqItem(question: l10n.faqPlafondSauzenQ2, answer: l10n.faqPlafondSauzenA2),
-      FaqItem(question: l10n.faqPlafondSauzenQ3, answer: l10n.faqPlafondSauzenA3),
-      FaqItem(question: l10n.faqPlafondSauzenQ4, answer: l10n.faqPlafondSauzenA4),
-      FaqItem(question: l10n.faqPlafondSauzenQ5, answer: l10n.faqPlafondSauzenA5),
-      FaqItem(question: l10n.faqPlafondSauzenQ6, answer: l10n.faqPlafondSauzenA6),
-      FaqItem(question: l10n.faqPlafondSauzenQ7, answer: l10n.faqPlafondSauzenA7),
-      FaqItem(question: l10n.faqPlafondSauzenQ8, answer: l10n.faqPlafondSauzenA8),
-      FaqItem(question: l10n.faqPlafondSauzenQ9, answer: l10n.faqPlafondSauzenA9),
-      FaqItem(question: l10n.faqPlafondSauzenQ10, answer: l10n.faqPlafondSauzenA10),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ1,
+        answer: l10n.faqPlafondSauzenA1,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ2,
+        answer: l10n.faqPlafondSauzenA2,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ3,
+        answer: l10n.faqPlafondSauzenA3,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ4,
+        answer: l10n.faqPlafondSauzenA4,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ5,
+        answer: l10n.faqPlafondSauzenA5,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ6,
+        answer: l10n.faqPlafondSauzenA6,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ7,
+        answer: l10n.faqPlafondSauzenA7,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ8,
+        answer: l10n.faqPlafondSauzenA8,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ9,
+        answer: l10n.faqPlafondSauzenA9,
+      ),
+      FaqItem(
+        question: l10n.faqPlafondSauzenQ10,
+        answer: l10n.faqPlafondSauzenA10,
+      ),
     ];
   }
 
   if (matches('painter', ['kozijn', 'frame'])) {
     return [
       // Doc 4 – Job 9 Kozijn/deur schilderen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqKozijnSchilderenQ1, answer: l10n.faqKozijnSchilderenA1),
-      FaqItem(question: l10n.faqKozijnSchilderenQ2, answer: l10n.faqKozijnSchilderenA2),
-      FaqItem(question: l10n.faqKozijnSchilderenQ3, answer: l10n.faqKozijnSchilderenA3),
-      FaqItem(question: l10n.faqKozijnSchilderenQ4, answer: l10n.faqKozijnSchilderenA4),
-      FaqItem(question: l10n.faqKozijnSchilderenQ5, answer: l10n.faqKozijnSchilderenA5),
-      FaqItem(question: l10n.faqKozijnSchilderenQ6, answer: l10n.faqKozijnSchilderenA6),
-      FaqItem(question: l10n.faqKozijnSchilderenQ7, answer: l10n.faqKozijnSchilderenA7),
-      FaqItem(question: l10n.faqKozijnSchilderenQ8, answer: l10n.faqKozijnSchilderenA8),
-      FaqItem(question: l10n.faqKozijnSchilderenQ9, answer: l10n.faqKozijnSchilderenA9),
-      FaqItem(question: l10n.faqKozijnSchilderenQ10, answer: l10n.faqKozijnSchilderenA10),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ1,
+        answer: l10n.faqKozijnSchilderenA1,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ2,
+        answer: l10n.faqKozijnSchilderenA2,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ3,
+        answer: l10n.faqKozijnSchilderenA3,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ4,
+        answer: l10n.faqKozijnSchilderenA4,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ5,
+        answer: l10n.faqKozijnSchilderenA5,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ6,
+        answer: l10n.faqKozijnSchilderenA6,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ7,
+        answer: l10n.faqKozijnSchilderenA7,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ8,
+        answer: l10n.faqKozijnSchilderenA8,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ9,
+        answer: l10n.faqKozijnSchilderenA9,
+      ),
+      FaqItem(
+        question: l10n.faqKozijnSchilderenQ10,
+        answer: l10n.faqKozijnSchilderenA10,
+      ),
     ];
   }
 
   if (matches('painter', ['radiator'])) {
     return [
       // Doc 4 – Job 10 Radiator schilderen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqRadiatorSchilderenQ1, answer: l10n.faqRadiatorSchilderenA1),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ2, answer: l10n.faqRadiatorSchilderenA2),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ3, answer: l10n.faqRadiatorSchilderenA3),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ4, answer: l10n.faqRadiatorSchilderenA4),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ5, answer: l10n.faqRadiatorSchilderenA5),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ6, answer: l10n.faqRadiatorSchilderenA6),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ7, answer: l10n.faqRadiatorSchilderenA7),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ8, answer: l10n.faqRadiatorSchilderenA8),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ9, answer: l10n.faqRadiatorSchilderenA9),
-      FaqItem(question: l10n.faqRadiatorSchilderenQ10, answer: l10n.faqRadiatorSchilderenA10),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ1,
+        answer: l10n.faqRadiatorSchilderenA1,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ2,
+        answer: l10n.faqRadiatorSchilderenA2,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ3,
+        answer: l10n.faqRadiatorSchilderenA3,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ4,
+        answer: l10n.faqRadiatorSchilderenA4,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ5,
+        answer: l10n.faqRadiatorSchilderenA5,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ6,
+        answer: l10n.faqRadiatorSchilderenA6,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ7,
+        answer: l10n.faqRadiatorSchilderenA7,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ8,
+        answer: l10n.faqRadiatorSchilderenA8,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ9,
+        answer: l10n.faqRadiatorSchilderenA9,
+      ),
+      FaqItem(
+        question: l10n.faqRadiatorSchilderenQ10,
+        answer: l10n.faqRadiatorSchilderenA10,
+      ),
     ];
   }
 
   if (matches('plumber', ['kraan', 'keukenkraan', 'tap', 'kitchen tap'])) {
     return [
       // Doc 4 – Job 16 Kraan vervangen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqKraanVervangenQ1, answer: l10n.faqKraanVervangenA1),
-      FaqItem(question: l10n.faqKraanVervangenQ2, answer: l10n.faqKraanVervangenA2),
-      FaqItem(question: l10n.faqKraanVervangenQ3, answer: l10n.faqKraanVervangenA3),
-      FaqItem(question: l10n.faqKraanVervangenQ4, answer: l10n.faqKraanVervangenA4),
-      FaqItem(question: l10n.faqKraanVervangenQ5, answer: l10n.faqKraanVervangenA5),
-      FaqItem(question: l10n.faqKraanVervangenQ6, answer: l10n.faqKraanVervangenA6),
-      FaqItem(question: l10n.faqKraanVervangenQ7, answer: l10n.faqKraanVervangenA7),
-      FaqItem(question: l10n.faqKraanVervangenQ8, answer: l10n.faqKraanVervangenA8),
-      FaqItem(question: l10n.faqKraanVervangenQ9, answer: l10n.faqKraanVervangenA9),
-      FaqItem(question: l10n.faqKraanVervangenQ10, answer: l10n.faqKraanVervangenA10),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ1,
+        answer: l10n.faqKraanVervangenA1,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ2,
+        answer: l10n.faqKraanVervangenA2,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ3,
+        answer: l10n.faqKraanVervangenA3,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ4,
+        answer: l10n.faqKraanVervangenA4,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ5,
+        answer: l10n.faqKraanVervangenA5,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ6,
+        answer: l10n.faqKraanVervangenA6,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ7,
+        answer: l10n.faqKraanVervangenA7,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ8,
+        answer: l10n.faqKraanVervangenA8,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ9,
+        answer: l10n.faqKraanVervangenA9,
+      ),
+      FaqItem(
+        question: l10n.faqKraanVervangenQ10,
+        answer: l10n.faqKraanVervangenA10,
+      ),
     ];
   }
 
   if (matches('plumber', ['ontstoppen', 'afvoer', 'unblock', 'drain'])) {
     return [
       // Doc 4 – Job 17 Leiding ontstoppen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqLeidingOntstoppenQ1, answer: l10n.faqLeidingOntstoppenA1),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ2, answer: l10n.faqLeidingOntstoppenA2),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ3, answer: l10n.faqLeidingOntstoppenA3),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ4, answer: l10n.faqLeidingOntstoppenA4),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ5, answer: l10n.faqLeidingOntstoppenA5),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ6, answer: l10n.faqLeidingOntstoppenA6),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ7, answer: l10n.faqLeidingOntstoppenA7),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ8, answer: l10n.faqLeidingOntstoppenA8),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ9, answer: l10n.faqLeidingOntstoppenA9),
-      FaqItem(question: l10n.faqLeidingOntstoppenQ10, answer: l10n.faqLeidingOntstoppenA10),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ1,
+        answer: l10n.faqLeidingOntstoppenA1,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ2,
+        answer: l10n.faqLeidingOntstoppenA2,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ3,
+        answer: l10n.faqLeidingOntstoppenA3,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ4,
+        answer: l10n.faqLeidingOntstoppenA4,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ5,
+        answer: l10n.faqLeidingOntstoppenA5,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ6,
+        answer: l10n.faqLeidingOntstoppenA6,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ7,
+        answer: l10n.faqLeidingOntstoppenA7,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ8,
+        answer: l10n.faqLeidingOntstoppenA8,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ9,
+        answer: l10n.faqLeidingOntstoppenA9,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingOntstoppenQ10,
+        answer: l10n.faqLeidingOntstoppenA10,
+      ),
     ];
   }
 
   if (matches('plumber', ['toilet', 'wc'])) {
     return [
       // Doc 4 – Job 18 Toilet installeren: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqToiletInstallerenQ1, answer: l10n.faqToiletInstallerenA1),
-      FaqItem(question: l10n.faqToiletInstallerenQ2, answer: l10n.faqToiletInstallerenA2),
-      FaqItem(question: l10n.faqToiletInstallerenQ3, answer: l10n.faqToiletInstallerenA3),
-      FaqItem(question: l10n.faqToiletInstallerenQ4, answer: l10n.faqToiletInstallerenA4),
-      FaqItem(question: l10n.faqToiletInstallerenQ5, answer: l10n.faqToiletInstallerenA5),
-      FaqItem(question: l10n.faqToiletInstallerenQ6, answer: l10n.faqToiletInstallerenA6),
-      FaqItem(question: l10n.faqToiletInstallerenQ7, answer: l10n.faqToiletInstallerenA7),
-      FaqItem(question: l10n.faqToiletInstallerenQ8, answer: l10n.faqToiletInstallerenA8),
-      FaqItem(question: l10n.faqToiletInstallerenQ9, answer: l10n.faqToiletInstallerenA9),
-      FaqItem(question: l10n.faqToiletInstallerenQ10, answer: l10n.faqToiletInstallerenA10),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ1,
+        answer: l10n.faqToiletInstallerenA1,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ2,
+        answer: l10n.faqToiletInstallerenA2,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ3,
+        answer: l10n.faqToiletInstallerenA3,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ4,
+        answer: l10n.faqToiletInstallerenA4,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ5,
+        answer: l10n.faqToiletInstallerenA5,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ6,
+        answer: l10n.faqToiletInstallerenA6,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ7,
+        answer: l10n.faqToiletInstallerenA7,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ8,
+        answer: l10n.faqToiletInstallerenA8,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ9,
+        answer: l10n.faqToiletInstallerenA9,
+      ),
+      FaqItem(
+        question: l10n.faqToiletInstallerenQ10,
+        answer: l10n.faqToiletInstallerenA10,
+      ),
     ];
   }
 
-  if (matches('plumber', ['cv', 'cv-installatie', 'bijvullen', 'central heating'])) {
+  if (matches('plumber', [
+    'cv',
+    'cv-installatie',
+    'bijvullen',
+    'central heating',
+  ])) {
     return [
       // Doc 4 – Job 19 CV bijvullen: 10 dedicated FAQ entries
       FaqItem(question: l10n.faqCvBijvullenQ1, answer: l10n.faqCvBijvullenA1),
@@ -157,19 +349,58 @@ List<FaqItem> getOnboardingFaqs({
     ];
   }
 
-  if (matches('plumber', ['leiding', 'waterleiding', 'pipe', 'water pipe', 'aanleggen', 'installeren', 'lay', 'install'])) {
+  if (matches('plumber', [
+    'leiding',
+    'waterleiding',
+    'pipe',
+    'water pipe',
+    'aanleggen',
+    'installeren',
+    'lay',
+    'install',
+  ])) {
     return [
       // Doc 4 – Job 20 Leiding aanleggen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqLeidingAanleggenQ1, answer: l10n.faqLeidingAanleggenA1),
-      FaqItem(question: l10n.faqLeidingAanleggenQ2, answer: l10n.faqLeidingAanleggenA2),
-      FaqItem(question: l10n.faqLeidingAanleggenQ3, answer: l10n.faqLeidingAanleggenA3),
-      FaqItem(question: l10n.faqLeidingAanleggenQ4, answer: l10n.faqLeidingAanleggenA4),
-      FaqItem(question: l10n.faqLeidingAanleggenQ5, answer: l10n.faqLeidingAanleggenA5),
-      FaqItem(question: l10n.faqLeidingAanleggenQ6, answer: l10n.faqLeidingAanleggenA6),
-      FaqItem(question: l10n.faqLeidingAanleggenQ7, answer: l10n.faqLeidingAanleggenA7),
-      FaqItem(question: l10n.faqLeidingAanleggenQ8, answer: l10n.faqLeidingAanleggenA8),
-      FaqItem(question: l10n.faqLeidingAanleggenQ9, answer: l10n.faqLeidingAanleggenA9),
-      FaqItem(question: l10n.faqLeidingAanleggenQ10, answer: l10n.faqLeidingAanleggenA10),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ1,
+        answer: l10n.faqLeidingAanleggenA1,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ2,
+        answer: l10n.faqLeidingAanleggenA2,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ3,
+        answer: l10n.faqLeidingAanleggenA3,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ4,
+        answer: l10n.faqLeidingAanleggenA4,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ5,
+        answer: l10n.faqLeidingAanleggenA5,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ6,
+        answer: l10n.faqLeidingAanleggenA6,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ7,
+        answer: l10n.faqLeidingAanleggenA7,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ8,
+        answer: l10n.faqLeidingAanleggenA8,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ9,
+        answer: l10n.faqLeidingAanleggenA9,
+      ),
+      FaqItem(
+        question: l10n.faqLeidingAanleggenQ10,
+        answer: l10n.faqLeidingAanleggenA10,
+      ),
     ];
   }
 
@@ -234,128 +465,368 @@ List<FaqItem> getOnboardingFaqs({
   if (matches('electrician', ['stopcontact', 'socket', 'outlet'])) {
     return [
       // Doc 4 – Job 26 Stopcontact plaatsen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ1, answer: l10n.faqStopcontactPlaatsenA1),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ2, answer: l10n.faqStopcontactPlaatsenA2),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ3, answer: l10n.faqStopcontactPlaatsenA3),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ4, answer: l10n.faqStopcontactPlaatsenA4),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ5, answer: l10n.faqStopcontactPlaatsenA5),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ6, answer: l10n.faqStopcontactPlaatsenA6),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ7, answer: l10n.faqStopcontactPlaatsenA7),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ8, answer: l10n.faqStopcontactPlaatsenA8),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ9, answer: l10n.faqStopcontactPlaatsenA9),
-      FaqItem(question: l10n.faqStopcontactPlaatsenQ10, answer: l10n.faqStopcontactPlaatsenA10),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ1,
+        answer: l10n.faqStopcontactPlaatsenA1,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ2,
+        answer: l10n.faqStopcontactPlaatsenA2,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ3,
+        answer: l10n.faqStopcontactPlaatsenA3,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ4,
+        answer: l10n.faqStopcontactPlaatsenA4,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ5,
+        answer: l10n.faqStopcontactPlaatsenA5,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ6,
+        answer: l10n.faqStopcontactPlaatsenA6,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ7,
+        answer: l10n.faqStopcontactPlaatsenA7,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ8,
+        answer: l10n.faqStopcontactPlaatsenA8,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ9,
+        answer: l10n.faqStopcontactPlaatsenA9,
+      ),
+      FaqItem(
+        question: l10n.faqStopcontactPlaatsenQ10,
+        answer: l10n.faqStopcontactPlaatsenA10,
+      ),
     ];
   }
 
   if (matches('electrician', ['verlichting', 'lighting', 'lamp'])) {
     return [
       // Doc 4 – Job 27 Verlichting plaatsen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ1, answer: l10n.faqVerlichtingPlaatsenA1),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ2, answer: l10n.faqVerlichtingPlaatsenA2),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ3, answer: l10n.faqVerlichtingPlaatsenA3),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ4, answer: l10n.faqVerlichtingPlaatsenA4),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ5, answer: l10n.faqVerlichtingPlaatsenA5),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ6, answer: l10n.faqVerlichtingPlaatsenA6),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ7, answer: l10n.faqVerlichtingPlaatsenA7),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ8, answer: l10n.faqVerlichtingPlaatsenA8),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ9, answer: l10n.faqVerlichtingPlaatsenA9),
-      FaqItem(question: l10n.faqVerlichtingPlaatsenQ10, answer: l10n.faqVerlichtingPlaatsenA10),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ1,
+        answer: l10n.faqVerlichtingPlaatsenA1,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ2,
+        answer: l10n.faqVerlichtingPlaatsenA2,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ3,
+        answer: l10n.faqVerlichtingPlaatsenA3,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ4,
+        answer: l10n.faqVerlichtingPlaatsenA4,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ5,
+        answer: l10n.faqVerlichtingPlaatsenA5,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ6,
+        answer: l10n.faqVerlichtingPlaatsenA6,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ7,
+        answer: l10n.faqVerlichtingPlaatsenA7,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ8,
+        answer: l10n.faqVerlichtingPlaatsenA8,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ9,
+        answer: l10n.faqVerlichtingPlaatsenA9,
+      ),
+      FaqItem(
+        question: l10n.faqVerlichtingPlaatsenQ10,
+        answer: l10n.faqVerlichtingPlaatsenA10,
+      ),
     ];
   }
 
   if (matches('electrician', ['stroomleiding', 'kabel', 'cable', 'wiring'])) {
     return [
       // Doc 4 – Job 28 Stroomleiding leggen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqStroomleidingLeggenQ1, answer: l10n.faqStroomleidingLeggenA1),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ2, answer: l10n.faqStroomleidingLeggenA2),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ3, answer: l10n.faqStroomleidingLeggenA3),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ4, answer: l10n.faqStroomleidingLeggenA4),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ5, answer: l10n.faqStroomleidingLeggenA5),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ6, answer: l10n.faqStroomleidingLeggenA6),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ7, answer: l10n.faqStroomleidingLeggenA7),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ8, answer: l10n.faqStroomleidingLeggenA8),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ9, answer: l10n.faqStroomleidingLeggenA9),
-      FaqItem(question: l10n.faqStroomleidingLeggenQ10, answer: l10n.faqStroomleidingLeggenA10),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ1,
+        answer: l10n.faqStroomleidingLeggenA1,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ2,
+        answer: l10n.faqStroomleidingLeggenA2,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ3,
+        answer: l10n.faqStroomleidingLeggenA3,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ4,
+        answer: l10n.faqStroomleidingLeggenA4,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ5,
+        answer: l10n.faqStroomleidingLeggenA5,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ6,
+        answer: l10n.faqStroomleidingLeggenA6,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ7,
+        answer: l10n.faqStroomleidingLeggenA7,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ8,
+        answer: l10n.faqStroomleidingLeggenA8,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ9,
+        answer: l10n.faqStroomleidingLeggenA9,
+      ),
+      FaqItem(
+        question: l10n.faqStroomleidingLeggenQ10,
+        answer: l10n.faqStroomleidingLeggenA10,
+      ),
     ];
   }
 
   if (matches('electrician', ['kabelgoot', 'cable duct', 'cable trunking'])) {
     return [
       // Doc 4 – Job 29 Kabelgoot monteren: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqKabelgootMonterenQ1, answer: l10n.faqKabelgootMonterenA1),
-      FaqItem(question: l10n.faqKabelgootMonterenQ2, answer: l10n.faqKabelgootMonterenA2),
-      FaqItem(question: l10n.faqKabelgootMonterenQ3, answer: l10n.faqKabelgootMonterenA3),
-      FaqItem(question: l10n.faqKabelgootMonterenQ4, answer: l10n.faqKabelgootMonterenA4),
-      FaqItem(question: l10n.faqKabelgootMonterenQ5, answer: l10n.faqKabelgootMonterenA5),
-      FaqItem(question: l10n.faqKabelgootMonterenQ6, answer: l10n.faqKabelgootMonterenA6),
-      FaqItem(question: l10n.faqKabelgootMonterenQ7, answer: l10n.faqKabelgootMonterenA7),
-      FaqItem(question: l10n.faqKabelgootMonterenQ8, answer: l10n.faqKabelgootMonterenA8),
-      FaqItem(question: l10n.faqKabelgootMonterenQ9, answer: l10n.faqKabelgootMonterenA9),
-      FaqItem(question: l10n.faqKabelgootMonterenQ10, answer: l10n.faqKabelgootMonterenA10),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ1,
+        answer: l10n.faqKabelgootMonterenA1,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ2,
+        answer: l10n.faqKabelgootMonterenA2,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ3,
+        answer: l10n.faqKabelgootMonterenA3,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ4,
+        answer: l10n.faqKabelgootMonterenA4,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ5,
+        answer: l10n.faqKabelgootMonterenA5,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ6,
+        answer: l10n.faqKabelgootMonterenA6,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ7,
+        answer: l10n.faqKabelgootMonterenA7,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ8,
+        answer: l10n.faqKabelgootMonterenA8,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ9,
+        answer: l10n.faqKabelgootMonterenA9,
+      ),
+      FaqItem(
+        question: l10n.faqKabelgootMonterenQ10,
+        answer: l10n.faqKabelgootMonterenA10,
+      ),
     ];
   }
 
   if (matches('electrician', ['rookmelder', 'smoke detector', 'fire alarm'])) {
     return [
       // Doc 4 – Job 30 Rookmelder plaatsen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ1, answer: l10n.faqRookmelderPlaatsenA1),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ2, answer: l10n.faqRookmelderPlaatsenA2),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ3, answer: l10n.faqRookmelderPlaatsenA3),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ4, answer: l10n.faqRookmelderPlaatsenA4),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ5, answer: l10n.faqRookmelderPlaatsenA5),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ6, answer: l10n.faqRookmelderPlaatsenA6),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ7, answer: l10n.faqRookmelderPlaatsenA7),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ8, answer: l10n.faqRookmelderPlaatsenA8),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ9, answer: l10n.faqRookmelderPlaatsenA9),
-      FaqItem(question: l10n.faqRookmelderPlaatsenQ10, answer: l10n.faqRookmelderPlaatsenA10),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ1,
+        answer: l10n.faqRookmelderPlaatsenA1,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ2,
+        answer: l10n.faqRookmelderPlaatsenA2,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ3,
+        answer: l10n.faqRookmelderPlaatsenA3,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ4,
+        answer: l10n.faqRookmelderPlaatsenA4,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ5,
+        answer: l10n.faqRookmelderPlaatsenA5,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ6,
+        answer: l10n.faqRookmelderPlaatsenA6,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ7,
+        answer: l10n.faqRookmelderPlaatsenA7,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ8,
+        answer: l10n.faqRookmelderPlaatsenA8,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ9,
+        answer: l10n.faqRookmelderPlaatsenA9,
+      ),
+      FaqItem(
+        question: l10n.faqRookmelderPlaatsenQ10,
+        answer: l10n.faqRookmelderPlaatsenA10,
+      ),
     ];
   }
 
   if (matches('tiler', ['vloertegel', 'floor tile'])) {
     return [
       // Doc 4 – Job 11 Vloertegels leggen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ1, answer: l10n.faqVloertegelsBadkamerA1),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ2, answer: l10n.faqVloertegelsBadkamerA2),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ3, answer: l10n.faqVloertegelsBadkamerA3),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ4, answer: l10n.faqVloertegelsBadkamerA4),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ5, answer: l10n.faqVloertegelsBadkamerA5),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ6, answer: l10n.faqVloertegelsBadkamerA6),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ7, answer: l10n.faqVloertegelsBadkamerA7),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ8, answer: l10n.faqVloertegelsBadkamerA8),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ9, answer: l10n.faqVloertegelsBadkamerA9),
-      FaqItem(question: l10n.faqVloertegelsBadkamerQ10, answer: l10n.faqVloertegelsBadkamerA10),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ1,
+        answer: l10n.faqVloertegelsBadkamerA1,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ2,
+        answer: l10n.faqVloertegelsBadkamerA2,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ3,
+        answer: l10n.faqVloertegelsBadkamerA3,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ4,
+        answer: l10n.faqVloertegelsBadkamerA4,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ5,
+        answer: l10n.faqVloertegelsBadkamerA5,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ6,
+        answer: l10n.faqVloertegelsBadkamerA6,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ7,
+        answer: l10n.faqVloertegelsBadkamerA7,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ8,
+        answer: l10n.faqVloertegelsBadkamerA8,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ9,
+        answer: l10n.faqVloertegelsBadkamerA9,
+      ),
+      FaqItem(
+        question: l10n.faqVloertegelsBadkamerQ10,
+        answer: l10n.faqVloertegelsBadkamerA10,
+      ),
     ];
   }
 
   if (matches('tiler', ['wandtegel', 'wall tile'])) {
     return [
       // Doc 4 – Job 12 Wandtegels plaatsen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ1, answer: l10n.faqWandtegelsPlaatsenA1),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ2, answer: l10n.faqWandtegelsPlaatsenA2),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ3, answer: l10n.faqWandtegelsPlaatsenA3),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ4, answer: l10n.faqWandtegelsPlaatsenA4),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ5, answer: l10n.faqWandtegelsPlaatsenA5),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ6, answer: l10n.faqWandtegelsPlaatsenA6),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ7, answer: l10n.faqWandtegelsPlaatsenA7),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ8, answer: l10n.faqWandtegelsPlaatsenA8),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ9, answer: l10n.faqWandtegelsPlaatsenA9),
-      FaqItem(question: l10n.faqWandtegelsPlaatsenQ10, answer: l10n.faqWandtegelsPlaatsenA10),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ1,
+        answer: l10n.faqWandtegelsPlaatsenA1,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ2,
+        answer: l10n.faqWandtegelsPlaatsenA2,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ3,
+        answer: l10n.faqWandtegelsPlaatsenA3,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ4,
+        answer: l10n.faqWandtegelsPlaatsenA4,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ5,
+        answer: l10n.faqWandtegelsPlaatsenA5,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ6,
+        answer: l10n.faqWandtegelsPlaatsenA6,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ7,
+        answer: l10n.faqWandtegelsPlaatsenA7,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ8,
+        answer: l10n.faqWandtegelsPlaatsenA8,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ9,
+        answer: l10n.faqWandtegelsPlaatsenA9,
+      ),
+      FaqItem(
+        question: l10n.faqWandtegelsPlaatsenQ10,
+        answer: l10n.faqWandtegelsPlaatsenA10,
+      ),
     ];
   }
 
   if (matches('tiler', ['tegels repareren', 'tile repair'])) {
     return [
       // Doc 4 – Job 13 Tegels repareren: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqTegelReparerenQ1, answer: l10n.faqTegelReparerenA1),
-      FaqItem(question: l10n.faqTegelReparerenQ2, answer: l10n.faqTegelReparerenA2),
-      FaqItem(question: l10n.faqTegelReparerenQ3, answer: l10n.faqTegelReparerenA3),
-      FaqItem(question: l10n.faqTegelReparerenQ4, answer: l10n.faqTegelReparerenA4),
-      FaqItem(question: l10n.faqTegelReparerenQ5, answer: l10n.faqTegelReparerenA5),
-      FaqItem(question: l10n.faqTegelReparerenQ6, answer: l10n.faqTegelReparerenA6),
-      FaqItem(question: l10n.faqTegelReparerenQ7, answer: l10n.faqTegelReparerenA7),
-      FaqItem(question: l10n.faqTegelReparerenQ8, answer: l10n.faqTegelReparerenA8),
-      FaqItem(question: l10n.faqTegelReparerenQ9, answer: l10n.faqTegelReparerenA9),
-      FaqItem(question: l10n.faqTegelReparerenQ10, answer: l10n.faqTegelReparerenA10),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ1,
+        answer: l10n.faqTegelReparerenA1,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ2,
+        answer: l10n.faqTegelReparerenA2,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ3,
+        answer: l10n.faqTegelReparerenA3,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ4,
+        answer: l10n.faqTegelReparerenA4,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ5,
+        answer: l10n.faqTegelReparerenA5,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ6,
+        answer: l10n.faqTegelReparerenA6,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ7,
+        answer: l10n.faqTegelReparerenA7,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ8,
+        answer: l10n.faqTegelReparerenA8,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ9,
+        answer: l10n.faqTegelReparerenA9,
+      ),
+      FaqItem(
+        question: l10n.faqTegelReparerenQ10,
+        answer: l10n.faqTegelReparerenA10,
+      ),
     ];
   }
 
@@ -378,52 +849,147 @@ List<FaqItem> getOnboardingFaqs({
   if (matches('tiler', ['kit', 'caulk', 'sealant'])) {
     return [
       // Doc 4 – Job 15 Kit aanbrengen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqKitAanbrengenQ1, answer: l10n.faqKitAanbrengenA1),
-      FaqItem(question: l10n.faqKitAanbrengenQ2, answer: l10n.faqKitAanbrengenA2),
-      FaqItem(question: l10n.faqKitAanbrengenQ3, answer: l10n.faqKitAanbrengenA3),
-      FaqItem(question: l10n.faqKitAanbrengenQ4, answer: l10n.faqKitAanbrengenA4),
-      FaqItem(question: l10n.faqKitAanbrengenQ5, answer: l10n.faqKitAanbrengenA5),
-      FaqItem(question: l10n.faqKitAanbrengenQ6, answer: l10n.faqKitAanbrengenA6),
-      FaqItem(question: l10n.faqKitAanbrengenQ7, answer: l10n.faqKitAanbrengenA7),
-      FaqItem(question: l10n.faqKitAanbrengenQ8, answer: l10n.faqKitAanbrengenA8),
-      FaqItem(question: l10n.faqKitAanbrengenQ9, answer: l10n.faqKitAanbrengenA9),
-      FaqItem(question: l10n.faqKitAanbrengenQ10, answer: l10n.faqKitAanbrengenA10),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ1,
+        answer: l10n.faqKitAanbrengenA1,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ2,
+        answer: l10n.faqKitAanbrengenA2,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ3,
+        answer: l10n.faqKitAanbrengenA3,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ4,
+        answer: l10n.faqKitAanbrengenA4,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ5,
+        answer: l10n.faqKitAanbrengenA5,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ6,
+        answer: l10n.faqKitAanbrengenA6,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ7,
+        answer: l10n.faqKitAanbrengenA7,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ8,
+        answer: l10n.faqKitAanbrengenA8,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ9,
+        answer: l10n.faqKitAanbrengenA9,
+      ),
+      FaqItem(
+        question: l10n.faqKitAanbrengenQ10,
+        answer: l10n.faqKitAanbrengenA10,
+      ),
     ];
   }
 
   if (matches('gardener', ['schutting', 'fence', 'omheining'])) {
     return [
       // Doc 4 – Job 21 Schutting plaatsen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ1, answer: l10n.faqSchuttingPlaatsenA1),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ2, answer: l10n.faqSchuttingPlaatsenA2),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ3, answer: l10n.faqSchuttingPlaatsenA3),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ4, answer: l10n.faqSchuttingPlaatsenA4),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ5, answer: l10n.faqSchuttingPlaatsenA5),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ6, answer: l10n.faqSchuttingPlaatsenA6),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ7, answer: l10n.faqSchuttingPlaatsenA7),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ8, answer: l10n.faqSchuttingPlaatsenA8),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ9, answer: l10n.faqSchuttingPlaatsenA9),
-      FaqItem(question: l10n.faqSchuttingPlaatsenQ10, answer: l10n.faqSchuttingPlaatsenA10),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ1,
+        answer: l10n.faqSchuttingPlaatsenA1,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ2,
+        answer: l10n.faqSchuttingPlaatsenA2,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ3,
+        answer: l10n.faqSchuttingPlaatsenA3,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ4,
+        answer: l10n.faqSchuttingPlaatsenA4,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ5,
+        answer: l10n.faqSchuttingPlaatsenA5,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ6,
+        answer: l10n.faqSchuttingPlaatsenA6,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ7,
+        answer: l10n.faqSchuttingPlaatsenA7,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ8,
+        answer: l10n.faqSchuttingPlaatsenA8,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ9,
+        answer: l10n.faqSchuttingPlaatsenA9,
+      ),
+      FaqItem(
+        question: l10n.faqSchuttingPlaatsenQ10,
+        answer: l10n.faqSchuttingPlaatsenA10,
+      ),
     ];
   }
 
   if (matches('gardener', ['terras', 'bestrating', 'paving', 'patio'])) {
     return [
       // Doc 4 – Job 22 Bestrating aanleggen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqBestratingAanleggenQ1, answer: l10n.faqBestratingAanleggenA1),
-      FaqItem(question: l10n.faqBestratingAanleggenQ2, answer: l10n.faqBestratingAanleggenA2),
-      FaqItem(question: l10n.faqBestratingAanleggenQ3, answer: l10n.faqBestratingAanleggenA3),
-      FaqItem(question: l10n.faqBestratingAanleggenQ4, answer: l10n.faqBestratingAanleggenA4),
-      FaqItem(question: l10n.faqBestratingAanleggenQ5, answer: l10n.faqBestratingAanleggenA5),
-      FaqItem(question: l10n.faqBestratingAanleggenQ6, answer: l10n.faqBestratingAanleggenA6),
-      FaqItem(question: l10n.faqBestratingAanleggenQ7, answer: l10n.faqBestratingAanleggenA7),
-      FaqItem(question: l10n.faqBestratingAanleggenQ8, answer: l10n.faqBestratingAanleggenA8),
-      FaqItem(question: l10n.faqBestratingAanleggenQ9, answer: l10n.faqBestratingAanleggenA9),
-      FaqItem(question: l10n.faqBestratingAanleggenQ10, answer: l10n.faqBestratingAanleggenA10),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ1,
+        answer: l10n.faqBestratingAanleggenA1,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ2,
+        answer: l10n.faqBestratingAanleggenA2,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ3,
+        answer: l10n.faqBestratingAanleggenA3,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ4,
+        answer: l10n.faqBestratingAanleggenA4,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ5,
+        answer: l10n.faqBestratingAanleggenA5,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ6,
+        answer: l10n.faqBestratingAanleggenA6,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ7,
+        answer: l10n.faqBestratingAanleggenA7,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ8,
+        answer: l10n.faqBestratingAanleggenA8,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ9,
+        answer: l10n.faqBestratingAanleggenA9,
+      ),
+      FaqItem(
+        question: l10n.faqBestratingAanleggenQ10,
+        answer: l10n.faqBestratingAanleggenA10,
+      ),
     ];
   }
 
-  if (matches('gardener', ['snoeien', 'pruning', 'tuinonderhoud', 'garden maintenance'])) {
+  if (matches('gardener', [
+    'snoeien',
+    'pruning',
+    'tuinonderhoud',
+    'garden maintenance',
+  ])) {
     return [
       // Doc 4 – Job 23 Snoeien: 10 dedicated FAQ entries
       FaqItem(question: l10n.faqSnoeienQ1, answer: l10n.faqSnoeienA1),
@@ -442,16 +1008,46 @@ List<FaqItem> getOnboardingFaqs({
   if (matches('gardener', ['overkapping', 'canopy', 'veranda'])) {
     return [
       // Doc 4 – Job 24 Overkapping bouwen: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqOverkappingBouwenQ1, answer: l10n.faqOverkappingBouwenA1),
-      FaqItem(question: l10n.faqOverkappingBouwenQ2, answer: l10n.faqOverkappingBouwenA2),
-      FaqItem(question: l10n.faqOverkappingBouwenQ3, answer: l10n.faqOverkappingBouwenA3),
-      FaqItem(question: l10n.faqOverkappingBouwenQ4, answer: l10n.faqOverkappingBouwenA4),
-      FaqItem(question: l10n.faqOverkappingBouwenQ5, answer: l10n.faqOverkappingBouwenA5),
-      FaqItem(question: l10n.faqOverkappingBouwenQ6, answer: l10n.faqOverkappingBouwenA6),
-      FaqItem(question: l10n.faqOverkappingBouwenQ7, answer: l10n.faqOverkappingBouwenA7),
-      FaqItem(question: l10n.faqOverkappingBouwenQ8, answer: l10n.faqOverkappingBouwenA8),
-      FaqItem(question: l10n.faqOverkappingBouwenQ9, answer: l10n.faqOverkappingBouwenA9),
-      FaqItem(question: l10n.faqOverkappingBouwenQ10, answer: l10n.faqOverkappingBouwenA10),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ1,
+        answer: l10n.faqOverkappingBouwenA1,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ2,
+        answer: l10n.faqOverkappingBouwenA2,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ3,
+        answer: l10n.faqOverkappingBouwenA3,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ4,
+        answer: l10n.faqOverkappingBouwenA4,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ5,
+        answer: l10n.faqOverkappingBouwenA5,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ6,
+        answer: l10n.faqOverkappingBouwenA6,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ7,
+        answer: l10n.faqOverkappingBouwenA7,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ8,
+        answer: l10n.faqOverkappingBouwenA8,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ9,
+        answer: l10n.faqOverkappingBouwenA9,
+      ),
+      FaqItem(
+        question: l10n.faqOverkappingBouwenQ10,
+        answer: l10n.faqOverkappingBouwenA10,
+      ),
     ];
   }
 
@@ -482,8 +1078,10 @@ List<FaqItem> getOnboardingFaqs({
       FaqItem(question: l10n.faqWandPlaatsenQ7, answer: l10n.faqWandPlaatsenA7),
       FaqItem(question: l10n.faqWandPlaatsenQ8, answer: l10n.faqWandPlaatsenA8),
       FaqItem(question: l10n.faqWandPlaatsenQ9, answer: l10n.faqWandPlaatsenA9),
-      FaqItem(question: l10n.faqWandPlaatsenQ10, answer: l10n.faqWandPlaatsenA10),
-      FaqItem(question: l10n.faqWandPlaatsenQ11, answer: l10n.faqWandPlaatsenA11),
+      FaqItem(
+        question: l10n.faqWandPlaatsenQ10,
+        answer: l10n.faqWandPlaatsenA10,
+      ),
     ];
   }
 
@@ -515,7 +1113,10 @@ List<FaqItem> getOnboardingFaqs({
       FaqItem(question: l10n.faqDeurPlaatsenQ7, answer: l10n.faqDeurPlaatsenA7),
       FaqItem(question: l10n.faqDeurPlaatsenQ8, answer: l10n.faqDeurPlaatsenA8),
       FaqItem(question: l10n.faqDeurPlaatsenQ9, answer: l10n.faqDeurPlaatsenA9),
-      FaqItem(question: l10n.faqDeurPlaatsenQ10, answer: l10n.faqDeurPlaatsenA10),
+      FaqItem(
+        question: l10n.faqDeurPlaatsenQ10,
+        answer: l10n.faqDeurPlaatsenA10,
+      ),
     ];
   }
 
@@ -547,23 +1148,56 @@ List<FaqItem> getOnboardingFaqs({
       FaqItem(question: l10n.faqVoorzetplintQ7, answer: l10n.faqVoorzetplintA7),
       FaqItem(question: l10n.faqVoorzetplintQ8, answer: l10n.faqVoorzetplintA8),
       FaqItem(question: l10n.faqVoorzetplintQ9, answer: l10n.faqVoorzetplintA9),
-      FaqItem(question: l10n.faqVoorzetplintQ10, answer: l10n.faqVoorzetplintA10),
+      FaqItem(
+        question: l10n.faqVoorzetplintQ10,
+        answer: l10n.faqVoorzetplintA10,
+      ),
     ];
   }
 
   if (matches('carpenter', ['trap', 'stair'])) {
     return [
       // Doc 4 – Job 4 Trap renoveren: 10 dedicated FAQ entries
-      FaqItem(question: l10n.faqTrapRenoverenQ1, answer: l10n.faqTrapRenoverenA1),
-      FaqItem(question: l10n.faqTrapRenoverenQ2, answer: l10n.faqTrapRenoverenA2),
-      FaqItem(question: l10n.faqTrapRenoverenQ3, answer: l10n.faqTrapRenoverenA3),
-      FaqItem(question: l10n.faqTrapRenoverenQ4, answer: l10n.faqTrapRenoverenA4),
-      FaqItem(question: l10n.faqTrapRenoverenQ5, answer: l10n.faqTrapRenoverenA5),
-      FaqItem(question: l10n.faqTrapRenoverenQ6, answer: l10n.faqTrapRenoverenA6),
-      FaqItem(question: l10n.faqTrapRenoverenQ7, answer: l10n.faqTrapRenoverenA7),
-      FaqItem(question: l10n.faqTrapRenoverenQ8, answer: l10n.faqTrapRenoverenA8),
-      FaqItem(question: l10n.faqTrapRenoverenQ9, answer: l10n.faqTrapRenoverenA9),
-      FaqItem(question: l10n.faqTrapRenoverenQ10, answer: l10n.faqTrapRenoverenA10),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ1,
+        answer: l10n.faqTrapRenoverenA1,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ2,
+        answer: l10n.faqTrapRenoverenA2,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ3,
+        answer: l10n.faqTrapRenoverenA3,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ4,
+        answer: l10n.faqTrapRenoverenA4,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ5,
+        answer: l10n.faqTrapRenoverenA5,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ6,
+        answer: l10n.faqTrapRenoverenA6,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ7,
+        answer: l10n.faqTrapRenoverenA7,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ8,
+        answer: l10n.faqTrapRenoverenA8,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ9,
+        answer: l10n.faqTrapRenoverenA9,
+      ),
+      FaqItem(
+        question: l10n.faqTrapRenoverenQ10,
+        answer: l10n.faqTrapRenoverenA10,
+      ),
     ];
   }
 
@@ -693,7 +1327,13 @@ List<FaqItem> getOnboardingFaqs({
   }
 
   // Doc 4 – Job 2 Deur plaatsen: 10 dedicated FAQ entries (PDF v4.0)
-  if (matches('carpenter', ['deur plaatsen', 'door install', 'install door', 'deur afhangen', 'door placement'])) {
+  if (matches('carpenter', [
+    'deur plaatsen',
+    'door install',
+    'install door',
+    'deur afhangen',
+    'door placement',
+  ])) {
     return [
       FaqItem(question: l10n.faqDeurPlaatsenQ1, answer: l10n.faqDeurPlaatsenA1),
       FaqItem(question: l10n.faqDeurPlaatsenQ2, answer: l10n.faqDeurPlaatsenA2),
@@ -704,7 +1344,10 @@ List<FaqItem> getOnboardingFaqs({
       FaqItem(question: l10n.faqDeurPlaatsenQ7, answer: l10n.faqDeurPlaatsenA7),
       FaqItem(question: l10n.faqDeurPlaatsenQ8, answer: l10n.faqDeurPlaatsenA8),
       FaqItem(question: l10n.faqDeurPlaatsenQ9, answer: l10n.faqDeurPlaatsenA9),
-      FaqItem(question: l10n.faqDeurPlaatsenQ10, answer: l10n.faqDeurPlaatsenA10),
+      FaqItem(
+        question: l10n.faqDeurPlaatsenQ10,
+        answer: l10n.faqDeurPlaatsenA10,
+      ),
     ];
   }
 

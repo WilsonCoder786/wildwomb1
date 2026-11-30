@@ -365,6 +365,28 @@ class OnboardingStep3 extends StatelessWidget {
                       onSelected: provider.setLaminateQuality,
                     ),
                     choiceRow(
+                      label: isEn ? 'Subfloor' : 'Ondergrond',
+                      options: isEn
+                          ? const ['Concrete', 'Wood', 'Underfloor heating']
+                          : const ['Beton', 'Hout', 'Vloerverwarming'],
+                      selected: isEn
+                          ? (provider.floorSubfloor == 'Hout'
+                                ? 'Wood'
+                                : provider.floorSubfloor == 'Vloerverwarming'
+                                ? 'Underfloor heating'
+                                : 'Concrete')
+                          : provider.floorSubfloor,
+                      onSelected: (value) => provider.setFloorSubfloor(
+                        value == 'Wood'
+                            ? 'Hout'
+                            : value == 'Underfloor heating'
+                            ? 'Vloerverwarming'
+                            : value == 'Concrete'
+                            ? 'Beton'
+                            : value,
+                      ),
+                    ),
+                    choiceRow(
                       label: isEn ? 'Living situation' : 'Woonsituatie',
                       options: isEn
                           ? const ['House', 'Apartment']

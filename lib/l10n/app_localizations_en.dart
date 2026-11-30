@@ -3230,14 +3230,16 @@ class AppLocalizationsEn extends AppLocalizations {
       'Yes, leave the packs in the room where they will be installed for at least 48 hours so the material adapts to the temperature and humidity.';
 
   @override
-  String get faqVloerleggenQ2 => 'What if the subfloor is not level?';
+  String get faqVloerleggenQ2 =>
+      'Do I need a special underlay in an apartment?';
 
   @override
   String get faqVloerleggenA2 =>
       'Yes, many apartments require sound-reducing underlay with a TNO/NSG mark to prevent nuisance for neighbours.';
 
   @override
-  String get faqVloerleggenQ3 => 'Do I need underlay?';
+  String get faqVloerleggenQ3 =>
+      'Can laminate be installed over underfloor heating?';
 
   @override
   String get faqVloerleggenA3 =>
@@ -3251,29 +3253,29 @@ class AppLocalizationsEn extends AppLocalizations {
       'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the starter kit.';
 
   @override
-  String get faqVloerleggenQ5 =>
-      'Do I need to wait before walking on the floor?';
+  String get faqVloerleggenQ5 => 'How do I prevent the floor from creaking?';
 
   @override
   String get faqVloerleggenA5 =>
       'Ensure the subfloor is completely level and clean. On a wooden subfloor, levelling compound may be used.';
 
   @override
-  String get faqVloerleggenQ6 => 'How do I prevent creaking?';
+  String get faqVloerleggenQ6 => 'What is aluminium tape used for?';
 
   @override
   String get faqVloerleggenA6 =>
       'If a vapour barrier is used as underlay, seal the joints with aluminium tape to prevent moisture from entering underneath.';
 
   @override
-  String get faqVloerleggenQ7 => 'What should I do if a plank is damaged?';
+  String get faqVloerleggenQ7 =>
+      'Do I need to wait before walking on the floor?';
 
   @override
   String get faqVloerleggenA7 =>
       'Most click systems can be walked on immediately. Always follow the manufacturer\'s instructions.';
 
   @override
-  String get faqVloerleggenQ8 => 'How do I maintain the floor?';
+  String get faqVloerleggenQ8 => 'What if a plank is damaged?';
 
   @override
   String get faqVloerleggenA8 =>
@@ -3475,26 +3477,26 @@ class AppLocalizationsEn extends AppLocalizations {
       'Yes, leave them in the room for 24 hours beforehand to prevent shrinkage or loosening.';
 
   @override
-  String get faqPlakplintQ5 => 'How do I deal with uneven surfaces?';
+  String get faqPlakplintQ5 =>
+      'How do I prevent the skirting from coming loose?';
 
   @override
   String get faqPlakplintA5 =>
-      'Use High Tack sealant where the skirting does not bond because of gaps. Ensure the floor itself is level.';
+      'Ensure the floor is completely dry, press the skirting firmly in place and use High Tack mounting sealant for uneven areas.';
 
   @override
-  String get faqPlakplintQ6 =>
-      'Do I need to wait before putting pressure on the skirting?';
+  String get faqPlakplintQ6 => 'How do I deal with uneven surfaces?';
 
   @override
   String get faqPlakplintA6 =>
-      'Yes, wait 24 hours before placing heavy furniture against the skirting so the adhesive or sealant can cure.';
+      'Use High Tack sealant for gaps where the skirting does not adhere properly. Ensure the floor itself is level.';
 
   @override
-  String get faqPlakplintQ7 => 'What if the skirting does not fit tightly?';
+  String get faqPlakplintQ7 => 'Do I need to wait before loading the skirting?';
 
   @override
   String get faqPlakplintA7 =>
-      'Check the floor for humps. For small gaps, use acrylic sealant.';
+      'Yes, wait 24 hours before placing heavy furniture against the skirting so the adhesive or sealant can cure.';
 
   @override
   String get faqPlakplintQ8 => 'What if the skirting does not fit tightly?';

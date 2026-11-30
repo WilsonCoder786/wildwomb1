@@ -5693,7 +5693,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenQ2.
   ///
   /// In en, this message translates to:
-  /// **'What if the subfloor is not level?'**
+  /// **'Do I need a special underlay in an apartment?'**
   String get faqVloerleggenQ2;
 
   /// No description provided for @faqVloerleggenA2.
@@ -5705,7 +5705,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenQ3.
   ///
   /// In en, this message translates to:
-  /// **'Do I need underlay?'**
+  /// **'Can laminate be installed over underfloor heating?'**
   String get faqVloerleggenQ3;
 
   /// No description provided for @faqVloerleggenA3.
@@ -5729,7 +5729,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenQ5.
   ///
   /// In en, this message translates to:
-  /// **'Do I need to wait before walking on the floor?'**
+  /// **'How do I prevent the floor from creaking?'**
   String get faqVloerleggenQ5;
 
   /// No description provided for @faqVloerleggenA5.
@@ -5741,7 +5741,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenQ6.
   ///
   /// In en, this message translates to:
-  /// **'How do I prevent creaking?'**
+  /// **'What is aluminium tape used for?'**
   String get faqVloerleggenQ6;
 
   /// No description provided for @faqVloerleggenA6.
@@ -5753,7 +5753,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenQ7.
   ///
   /// In en, this message translates to:
-  /// **'What should I do if a plank is damaged?'**
+  /// **'Do I need to wait before walking on the floor?'**
   String get faqVloerleggenQ7;
 
   /// No description provided for @faqVloerleggenA7.
@@ -5765,7 +5765,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenQ8.
   ///
   /// In en, this message translates to:
-  /// **'How do I maintain the floor?'**
+  /// **'What if a plank is damaged?'**
   String get faqVloerleggenQ8;
 
   /// No description provided for @faqVloerleggenA8.
@@ -6101,37 +6101,37 @@ abstract class AppLocalizations {
   /// No description provided for @faqPlakplintQ5.
   ///
   /// In en, this message translates to:
-  /// **'How do I deal with uneven surfaces?'**
+  /// **'How do I prevent the skirting from coming loose?'**
   String get faqPlakplintQ5;
 
   /// No description provided for @faqPlakplintA5.
   ///
   /// In en, this message translates to:
-  /// **'Use High Tack sealant where the skirting does not bond because of gaps. Ensure the floor itself is level.'**
+  /// **'Ensure the floor is completely dry, press the skirting firmly in place and use High Tack mounting sealant for uneven areas.'**
   String get faqPlakplintA5;
 
   /// No description provided for @faqPlakplintQ6.
   ///
   /// In en, this message translates to:
-  /// **'Do I need to wait before putting pressure on the skirting?'**
+  /// **'How do I deal with uneven surfaces?'**
   String get faqPlakplintQ6;
 
   /// No description provided for @faqPlakplintA6.
   ///
   /// In en, this message translates to:
-  /// **'Yes, wait 24 hours before placing heavy furniture against the skirting so the adhesive or sealant can cure.'**
+  /// **'Use High Tack sealant for gaps where the skirting does not adhere properly. Ensure the floor itself is level.'**
   String get faqPlakplintA6;
 
   /// No description provided for @faqPlakplintQ7.
   ///
   /// In en, this message translates to:
-  /// **'What if the skirting does not fit tightly?'**
+  /// **'Do I need to wait before loading the skirting?'**
   String get faqPlakplintQ7;
 
   /// No description provided for @faqPlakplintA7.
   ///
   /// In en, this message translates to:
-  /// **'Check the floor for humps. For small gaps, use acrylic sealant.'**
+  /// **'Yes, wait 24 hours before placing heavy furniture against the skirting so the adhesive or sealant can cure.'**
   String get faqPlakplintA7;
 
   /// No description provided for @faqPlakplintQ8.

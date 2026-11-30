@@ -3241,14 +3241,15 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ja, leg de pakken minimaal 48 uur in de ruimte waar ze geplaatst worden, zodat het materiaal kan wennen aan de temperatuur en luchtvochtigheid.';
 
   @override
-  String get faqVloerleggenQ2 => 'Wat als de ondervloer niet vlak is?';
+  String get faqVloerleggenQ2 =>
+      'Heb ik een speciale ondervloer nodig in een appartement?';
 
   @override
   String get faqVloerleggenA2 =>
       'Ja, in veel appartementen is een geluiddempende ondervloer met TNO/NSG-keurmerk verplicht om overlast voor de buren te voorkomen.';
 
   @override
-  String get faqVloerleggenQ3 => 'Heb ik een ondervloer nodig?';
+  String get faqVloerleggenQ3 => 'Kan ik laminaat op vloerverwarming leggen?';
 
   @override
   String get faqVloerleggenA3 =>
@@ -3262,28 +3263,28 @@ class AppLocalizationsNl extends AppLocalizations {
       'Houd een randspeling van 8 tot 10 mm aan. Gebruik hiervoor de afstandswiggen uit het starterspakket.';
 
   @override
-  String get faqVloerleggenQ5 => 'Moet ik wachten voordat ik de vloer beloop?';
+  String get faqVloerleggenQ5 => 'Hoe voorkom ik dat de vloer gaat kraken?';
 
   @override
   String get faqVloerleggenA5 =>
       'Zorg voor een volledig vlakke en schone ondergrond. Strooi bij een houten ondervloer eventueel een egalisatiemiddel.';
 
   @override
-  String get faqVloerleggenQ6 => 'Hoe voorkom ik kraken?';
+  String get faqVloerleggenQ6 => 'Waarvoor dient de Alu-tape?';
 
   @override
   String get faqVloerleggenA6 =>
       'Als je een dampdichte folie als ondervloer gebruikt, plak je de naden af met Alu-tape om te voorkomen dat er vocht onder de vloer komt.';
 
   @override
-  String get faqVloerleggenQ7 => 'Wat bij een beschadigde plank?';
+  String get faqVloerleggenQ7 => 'Moet ik wachten voordat ik de vloer beloop?';
 
   @override
   String get faqVloerleggenA7 =>
       'De meeste kliksystemen zijn direct beloopbaar. Volg hiervoor altijd de instructies van de fabrikant.';
 
   @override
-  String get faqVloerleggenQ8 => 'Hoe onderhoud ik de vloer?';
+  String get faqVloerleggenQ8 => 'Wat bij een beschadigde plank?';
 
   @override
   String get faqVloerleggenA8 =>
@@ -3359,7 +3360,7 @@ class AppLocalizationsNl extends AppLocalizations {
       'Verkeerde maatvoering (deur te groot/klein) of het niet waterpas stellen van het kozijn.';
 
   @override
-  String get faqDeurPlaatsenQ8 => 'Hoe onderhoud ik hang- en sluitwerk?';
+  String get faqDeurPlaatsenQ8 => 'Moet ik voorboren?';
 
   @override
   String get faqDeurPlaatsenA8 =>
@@ -3479,25 +3480,25 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ja, leg ze 24 uur van tevoren in de kamer om krimp of loslaten te voorkomen.';
 
   @override
-  String get faqPlakplintQ5 => 'Hoe werk ik oneffenheden weg?';
+  String get faqPlakplintQ5 => 'Hoe voorkom ik dat de plint loslaat?';
 
   @override
   String get faqPlakplintA5 =>
-      'Gebruik High Tack kit voor kieren waar de plint niet goed pakt. Zorg dat de vloer zelf vlak is.';
+      'Zorg voor een kurkdroge vloer, druk de plint stevig aan en gebruik bij oneffenheden High Tack montagekit.';
 
   @override
-  String get faqPlakplintQ6 => 'Moet ik wachten voordat de plint wordt belast?';
+  String get faqPlakplintQ6 => 'Hoe werk ik oneffenheden weg?';
 
   @override
   String get faqPlakplintA6 =>
-      'Ja, wacht 24 uur voordat je zware meubels tegen de plint plaatst, zodat de lijm of kit kan uitharden.';
+      'Gebruik High Tack kit voor kieren waar de plint niet goed pakt. Zorg dat de vloer zelf vlak is.';
 
   @override
-  String get faqPlakplintQ7 => 'Wat als de plint niet strak aansluit?';
+  String get faqPlakplintQ7 => 'Moet ik wachten voordat de plint wordt belast?';
 
   @override
   String get faqPlakplintA7 =>
-      'Controleer de vloer op hobbels. Gebruik eventueel acrylaatkit voor kleine kiertjes.';
+      'Ja, wacht 24 uur voordat je zware meubels tegen de plint plaatst, zodat de lijm of kit kan uitharden.';
 
   @override
   String get faqPlakplintQ8 => 'Wat als de plint niet strak aansluit?';
