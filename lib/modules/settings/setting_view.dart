@@ -254,11 +254,7 @@ class _SettingViewState extends State<SettingView> {
             () {
               AppNavigator.toName(
                 context: context,
-                page: const InfoPage(
-                  title: InfoPage.privacyTitle,
-                  body: InfoPage.privacyBody,
-                  emailLabel: 'Info@Easy4Diy.com',
-                ),
+                page: InfoPage.privacy(context),
               );
             },
             l10n.settingsPrivacyPolicy,
@@ -269,11 +265,18 @@ class _SettingViewState extends State<SettingView> {
             () {
               AppNavigator.toName(
                 context: context,
-                page: const InfoPage(
-                  title: InfoPage.helpTitle,
-                  body: InfoPage.helpBody,
-                  emailLabel: 'E-mail ons',
-                ),
+                page: InfoPage.terms(context),
+              );
+            },
+            l10n.settingsTermsConditions,
+            "",
+          ),
+          const Divider(height: 24),
+          _buildListTile(
+            () {
+              AppNavigator.toName(
+                context: context,
+                page: InfoPage.help(context),
               );
             },
             l10n.settingsHelpSupport,
@@ -284,11 +287,7 @@ class _SettingViewState extends State<SettingView> {
             () {
               AppNavigator.toName(
                 context: context,
-                page: const InfoPage(
-                  title: InfoPage.aboutTitle,
-                  body: InfoPage.aboutBody,
-                  emailLabel: 'Info@Easy4Diy.com',
-                ),
+                page: InfoPage.about(context),
               );
             },
             l10n.settingsAbout,

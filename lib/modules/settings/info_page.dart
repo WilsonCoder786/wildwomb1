@@ -13,13 +13,55 @@ class InfoPage extends StatelessWidget {
     this.emailLabel,
   });
 
+  static bool _english(BuildContext context) =>
+      Localizations.localeOf(context).languageCode == 'en';
+
+  static InfoPage privacy(BuildContext context) {
+    final en = _english(context);
+    return InfoPage(
+      title: en ? privacyTitleEn : privacyTitle,
+      body: en ? privacyBodyEn : privacyBody,
+      emailLabel: 'Info@Easy4Diy.com',
+    );
+  }
+
+  static InfoPage terms(BuildContext context) {
+    final en = _english(context);
+    return InfoPage(
+      title: en ? termsTitleEn : termsTitle,
+      body: en ? termsBodyEn : termsBody,
+      emailLabel: 'Info@Easy4Diy.com',
+    );
+  }
+
+  static InfoPage help(BuildContext context) {
+    final en = _english(context);
+    return InfoPage(
+      title: en ? helpTitleEn : helpTitle,
+      body: en ? helpBodyEn : helpBody,
+      emailLabel: en ? 'Email us' : 'E-mail ons',
+    );
+  }
+
+  static InfoPage about(BuildContext context) {
+    final en = _english(context);
+    return InfoPage(
+      title: en ? aboutTitleEn : aboutTitle,
+      body: en ? aboutBodyEn : aboutBody,
+      emailLabel: 'Info@Easy4Diy.com',
+    );
+  }
+
   static const privacyTitle = 'Privacybeleid Easy4Diy';
+  static const privacyTitleEn = 'Privacy Policy Easy4Diy';
+  static const termsTitle = 'Algemene voorwaarden';
+  static const termsTitleEn = 'Terms & Conditions';
   static const helpTitle = 'Hulp & Ondersteuning';
+  static const helpTitleEn = 'Help & Support';
   static const aboutTitle = 'Over Easy4DIY';
+  static const aboutTitleEn = 'About Easy4DIY';
 
-  static const privacyBody = '''Laatst bijgewerkt: 20 oktober 2024
-
-Welkom bij Easy4Diy. Easy4Diy is een applicatie (de "App") en handelsnaam van DigyFix.com. Wij respecteren je privacy en vinden het belangrijk dat je erop kunt vertrouwen dat wij zorgvuldig met je gegevens omgaan. In dit privacybeleid leggen we uit welke gegevens we verzamelen via de App, waarom we dat doen, en welke rechten je hebt.
+  static const privacyBody = '''Welkom bij Easy4Diy. Easy4Diy is een applicatie (de "App") en handelsnaam van DigyFix.com. Wij respecteren je privacy en vinden het belangrijk dat je erop kunt vertrouwen dat wij zorgvuldig met je gegevens omgaan. In dit privacybeleid leggen we uit welke gegevens we verzamelen via de App, waarom we dat doen, en welke rechten je hebt.
 
 DigyFix.com (hierna: "wij", "ons" of "onze") is de verwerkingsverantwoordelijke voor de verwerking van je persoonsgegevens zoals beschreven in dit beleid.
 
@@ -111,6 +153,134 @@ Contactgegevens voor de Applicatie (Easy4Diy):
 · E-mail (Gebruikers & Support): Info@Easy4Diy.com
 · E-mail (Algemeen/Administratie): Easy4Diy@hotmail.com en DigyFix@hotmail.com''';
 
+  static const privacyBodyEn = '''Welcome to Easy4Diy. Easy4Diy is an application (the "App") and a trade name of DigyFix.com. We respect your privacy and want you to trust that we handle your data with care. This privacy policy explains which data we collect through the App, why we do that, and which rights you have.
+
+DigyFix.com ("we", "us" or "our") is the controller for the processing of your personal data as described in this policy.
+
+1. Which data do we collect?
+
+Depending on how you use the App, we may collect the following personal data:
+
+· Account data: If you create an account, we collect your name, email address and a password.
+· Job and project data: Information you enter to plan a job, such as the chosen trade, the specific job, the measurements (length, width, height), and the selected materials and tools.
+· Location data (if applicable): If you give permission, we can use your general location to find hardware stores or "The Tradesperson" near you. You can always turn this off in your phone settings.
+· Payment data: To take out a subscription we process billing details. Payments are handled by a secure external payment provider. We do not store full credit-card details ourselves.
+· Communication data: If you contact us (for example through customer service or the FAQ), we keep that correspondence.
+· Technical data: Information about your device (phone type, operating system), IP address, app version and crash reports. This helps us improve and secure the App.
+
+2. Why do we process this data?
+
+We use your data only for the following purposes:
+
+· To run the App: We use your job data to calculate materials, show prices and generate step-by-step guides.
+· Account management: So you can sign in and we can save your progress.
+· Subscriptions and payments: To activate and invoice your subscription.
+· Customer service: To answer your questions through our support channel.
+· Improving the App: Through anonymised statistics and crash logs.
+· Communication (with your consent): To send you updates, newsletters or promotions.
+
+3. What is the legal basis?
+
+We process your data on the following bases from the General Data Protection Regulation (GDPR):
+
+· Performance of a contract: Because you use our App and/or have taken out a subscription.
+· Consent: For specific things, such as sending marketing emails or using GPS location.
+· Legitimate interest: To improve the App, protect it against fraud and optimise our service.
+
+4. Do we share your data with third parties?
+
+We never sell your data to third parties. We share your data only when that is strictly necessary:
+
+· With "The Tradesperson": If you explicitly choose "Easily request a quote" (step 7 in the app), we share the job description and measurements you entered with that tradesperson or the connected network.
+· With service providers: Companies that help us with the App, such as hosting providers, payment providers and analytics services. They may use your data only to provide their service to us.
+· Legal obligations: If the law requires us to (for example in a fraud investigation).
+
+5. Retention
+
+We do not keep your personal data longer than is strictly necessary for the purposes for which it was collected.
+
+· We keep your account data for as long as you have an active account.
+· We keep invoice data for 7 years because of the tax retention duty.
+· If you delete your account, we delete or anonymise your data within 30 days, unless a legal retention duty applies.
+
+6. Security of your data
+
+DigyFix.com takes the protection of your data seriously and takes appropriate measures against misuse, loss, unauthorised access, unwanted disclosure and unauthorised alteration. The connection to the App is secured with SSL/TLS.
+
+7. Your rights
+
+Under the GDPR you have a number of rights regarding your personal data:
+
+· Right of access: You can ask which data we hold about you.
+· Right to rectification: You can have incorrect data corrected.
+· Right to erasure: You can ask us to delete your data.
+· Right to restriction of processing: You can ask us to process less of your data.
+· Right to data portability: You can ask for your data in a common file format.
+· Right to object: You can object to the use of your data for marketing.
+
+To use your rights, contact us with the details at the bottom of this document. We respond to your request within 30 days. You also always have the right to lodge a complaint with the Dutch Data Protection Authority (Autoriteit Persoonsgegevens).
+
+8. Children
+
+Our App is not aimed at children under 16. We do not knowingly collect personal data from children under 16. If you suspect that a child under 16 has provided data, contact us so we can delete it.
+
+9. Changes to this privacy policy
+
+We may change this privacy policy from time to time (for example when the App gains new features). The latest version is always available in the App and on our website (www.easy4diy.com). For major changes we will notify you through the App or by email.
+
+10. Contact
+
+Do you have questions about this privacy policy or about how we handle your data? Contact us:
+
+Controller:
+
+· Company: DigyFix.com (parent company of Easy4Diy)
+· Address: Stationsstraat 109, 3112 VT Schiedam, the Netherlands
+· Chamber of Commerce number: 42089918
+· Parent-company website: www.digyfix.com
+
+Contact details for the application (Easy4Diy):
+
+· App website: www.easy4diy.com
+· Email (users & support): Info@Easy4Diy.com
+· Email (general / administration): Easy4Diy@hotmail.com and DigyFix@hotmail.com''';
+
+  static const termsBody = '''Easy4DIY is een applicatie en handelsnaam van DigyFix.com.
+
+1. Gebruik van de app
+De berekeningen, materiaallijsten en prijzen in de app zijn een indicatie. Prijzen bij de bouwmarkt kunnen afwijken door acties, locatie of leveringskosten.
+
+2. Abonnement
+Een abonnement sluit je af en zeg je op via je Google Play- of Apple-account. De betaling loopt via die winkel.
+
+3. Account
+Je kunt je account en gegevens verwijderen via Instellingen of door contact op te nemen met support. Wij verwijderen je gegevens binnen 30 dagen, tenzij een wettelijke bewaarplicht geldt.
+
+4. Contact
+DigyFix.com
+Stationsstraat 109, 3112 VT Schiedam
+KvK-nummer: 42089918
+E-mail: Info@Easy4Diy.com
+Website: www.easy4diy.com''';
+
+  static const termsBodyEn = '''Easy4DIY is an application and a trade name of DigyFix.com.
+
+1. Use of the app
+The calculations, material lists and prices in the app are an indication. Hardware-store prices can differ because of offers, location or delivery costs.
+
+2. Subscription
+You take out and cancel a subscription through your Google Play or Apple account. Payment runs through that store.
+
+3. Account
+You can delete your account and data through Settings or by contacting support. We delete your data within 30 days, unless a legal retention duty applies.
+
+4. Contact
+DigyFix.com
+Stationsstraat 109, 3112 VT Schiedam
+Chamber of Commerce number: 42089918
+Email: Info@Easy4Diy.com
+Website: www.easy4diy.com''';
+
   static const helpBody = '''Hoe kunnen we je helpen?
 Welkom bij de helpdesk van Easy4Diy. We willen dat je klus zo soepel mogelijk verloopt. Bekijk hieronder de meestgestelde vragen of neem direct contact met ons op.
 
@@ -146,6 +316,41 @@ Ons supportteam staat klaar om je te helpen! We streven ernaar om je vraag binne
 
 Heb je een suggestie voor de app of loop je tegen een technische fout aan? Laat het ons weten via de mail! We bouwen de app samen met jou.''';
 
+  static const helpBodyEn = '''How can we help?
+Welcome to the Easy4Diy help desk. We want your job to go as smoothly as possible. Read the frequently asked questions below or contact us directly.
+
+Frequently asked questions (FAQ)
+
+1. How does the Easy4Diy app work?
+The app guides you in 7 simple steps. You choose the trade, the job and the measurements (steps 1 to 3). The app then calculates the materials, prices and tools for you (steps 4 to 7). That way you know exactly what you need before you go to the hardware store.
+
+2. Does the app work without internet?
+Yes, the basic information and your saved jobs are available offline. Note: you do need an internet connection to fetch the latest prices and to watch videos.
+
+3. Are the prices in the app up to date?
+The app calculates with the latest average hardware-store prices. Prices can differ because of offers, location or delivery costs. The app gives you a solid indication of the cost.
+
+4. How do the yearly subscription and the discount work?
+You can use a yearly subscription with a 45% discount (equal to 5 months free). You can manage and cancel your subscription in the settings of your Google Play or Apple account.
+
+5. Can I request a quote from a real tradesperson?
+Yes, that is step 7 in the app. After you enter a job, you can choose "The Tradesperson". The app then sends your job description and measurements to the network of connected professionals. They contact you for a quote.
+
+6. I forgot my password. What now?
+Go to the sign-in screen and tap "Forgot password?". You will receive an email with instructions to set a new password.
+
+7. How can I delete my account?
+You have the right to delete your account and data. Go to Settings > Other > Delete account (or contact our support). We delete your data within 30 days, unless a legal retention duty applies.
+
+Is your question not listed?
+
+Our support team is ready to help. We aim to answer your question within 2 working days.
+
+· Email us: Info@Easy4Diy.com
+· Watch the video: How does Easy4Diy work?
+
+Do you have a suggestion for the app, or did you run into a technical error? Tell us by email. We build the app together with you.''';
+
   static const aboutBody = '''Stap voor stap.
 Dat is ons motto! Easy4DIY is dé app die klussen zonder stress mogelijk maakt. Of je nu een beginner bent of een ervaren klusser, wij begeleiden je stap voor stap van het eerste idee tot het eindresultaat.
 
@@ -165,6 +370,26 @@ E-mail: Info@Easy4Diy.com
 Website: www.easy4diy.com
 
 ©️ 2024 DigyFix.com. Alle rechten voorbehouden.''';
+
+  static const aboutBodyEn = '''Step by step.
+That is our motto. Easy4DIY is the app that makes jobs possible without stress. Whether you are a beginner or an experienced DIYer, we guide you step by step from the first idea to the finished result.
+
+With our app you calculate the materials, tools and costs for your project. You take the first steps and choose the measurements, and the app does the rest. You know exactly what you are starting, and you do not have to go to the hardware store more often than needed. Save time, money and frustration, and start your job today.
+
+App version:
+Version 10.0
+
+Developer:
+This application is a product of DigyFix.com.
+Stationsstraat 109, 3112 VT Schiedam
+Chamber of Commerce number: 42089918
+
+Contact & support:
+For questions, suggestions or technical support you can contact us at:
+Email: Info@Easy4Diy.com
+Website: www.easy4diy.com
+
+©️ 2024 DigyFix.com. All rights reserved.''';
 
   @override
   Widget build(BuildContext context) {
