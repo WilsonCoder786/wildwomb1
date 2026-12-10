@@ -110,12 +110,37 @@ class OnboardingStep7 extends StatelessWidget {
           ),
         ),
         const SizedBox(height: 16),
-        _buildGuidancePanel(l10n, provider.selectedJobId ?? ''),
+        _buildGuidancePanel(l10n, provider),
       ],
     );
   }
 
-  Widget _buildGuidancePanel(AppLocalizations l10n, String jobId) {
+  Widget _buildGuidancePanel(
+    AppLocalizations l10n,
+    OnboardingProvider provider,
+  ) {
+    if (provider.isFloorLaminateJob || provider.isInteriorDoorJob) {
+      return Container(
+        width: double.infinity,
+        padding: const EdgeInsets.all(14),
+        decoration: BoxDecoration(
+          color: const Color(0xFFFFF8E1),
+          border: Border.all(color: const Color(0xFFFFCC80)),
+          borderRadius: BorderRadius.circular(12),
+        ),
+        child: Text(
+          l10n.localeName.startsWith('en')
+              ? 'Note: These are guide prices. Actual prices may differ.'
+              : 'Let op: Dit zijn richtprijzen. Actuele prijzen kunnen afwijken.',
+          style: Utils.getTextStyle(
+            baseSize: 13,
+            isBold: false,
+            color: Utils.kDarkBlue,
+          ),
+        ),
+      );
+    }
+    final jobId = provider.selectedJobId ?? '';
     final testing = switch (jobId) {
       'painter' => l10n.onboardingTestingPainter,
       'plumber' => l10n.onboardingTestingPlumber,

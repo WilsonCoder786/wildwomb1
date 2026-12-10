@@ -3250,7 +3250,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqVloerleggenA4 =>
-      'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the starter kit.';
+      'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the laminate laying set.';
 
   @override
   String get faqVloerleggenQ5 => 'How do I prevent the floor from creaking?';
@@ -3343,7 +3343,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqDeurPlaatsenA6 =>
-      'Occasionally lubricate the hinges with a drop of oil and check the lock screws.';
+      'Oil the hinges occasionally with a drop of oil and check the screws of the lock and the lock plates.';
 
   @override
   String get faqDeurPlaatsenQ7 => 'What are the most common mistakes?';
@@ -3364,13 +3364,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get faqDeurPlaatsenA9 =>
-      'Use a door lifter when lifting (to prevent back strain) and wear safety glasses when drilling or sawing.';
+      'Use a door lifter when lifting (to avoid back strain), and wear safety goggles and hearing protection when drilling and sawing.';
 
   @override
   String get faqDeurPlaatsenQ10 => 'Best tip?';
 
   @override
-  String get faqDeurPlaatsenA10 => 'Use a door lifter and work safely.';
+  String get faqDeurPlaatsenA10 =>
+      'Always drill with the spade bit from both sides to prevent breakout. Shorten a door by no more than 1 cm and always prime the bottom edge afterwards.';
 
   @override
   String get faqPlintenMonerenQ1 => 'Do I need to clean the wall and floor?';

@@ -5723,7 +5723,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqVloerleggenA4.
   ///
   /// In en, this message translates to:
-  /// **'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the starter kit.'**
+  /// **'Allow 8 to 10 mm expansion gap at the walls. Use the spacers from the laminate laying set.'**
   String get faqVloerleggenA4;
 
   /// No description provided for @faqVloerleggenQ5.
@@ -5879,7 +5879,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqDeurPlaatsenA6.
   ///
   /// In en, this message translates to:
-  /// **'Occasionally lubricate the hinges with a drop of oil and check the lock screws.'**
+  /// **'Oil the hinges occasionally with a drop of oil and check the screws of the lock and the lock plates.'**
   String get faqDeurPlaatsenA6;
 
   /// No description provided for @faqDeurPlaatsenQ7.
@@ -5915,7 +5915,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqDeurPlaatsenA9.
   ///
   /// In en, this message translates to:
-  /// **'Use a door lifter when lifting (to prevent back strain) and wear safety glasses when drilling or sawing.'**
+  /// **'Use a door lifter when lifting (to avoid back strain), and wear safety goggles and hearing protection when drilling and sawing.'**
   String get faqDeurPlaatsenA9;
 
   /// No description provided for @faqDeurPlaatsenQ10.
@@ -5927,7 +5927,7 @@ abstract class AppLocalizations {
   /// No description provided for @faqDeurPlaatsenA10.
   ///
   /// In en, this message translates to:
-  /// **'Use a door lifter and work safely.'**
+  /// **'Always drill with the spade bit from both sides to prevent breakout. Shorten a door by no more than 1 cm and always prime the bottom edge afterwards.'**
   String get faqDeurPlaatsenA10;
 
   /// No description provided for @faqPlintenMonerenQ1.

@@ -26,6 +26,8 @@ class OnboardingProvider extends ChangeNotifier {
 
   String _deurType = 'Stomp';
   String get deurType => _deurType;
+  String _deurScharnier = 'Inboorpaumelle';
+  String get deurScharnier => _deurScharnier;
 
   String _deurBuitenType = 'Voordeur';
   String get deurBuitenType => _deurBuitenType;
@@ -95,7 +97,7 @@ class OnboardingProvider extends ChangeNotifier {
   String _deurBehandeling = 'Gegrond';
   String get deurBehandeling => _deurBehandeling;
 
-  String _deurUitvoering = 'Board';
+  String _deurUitvoering = 'Honingraat';
   String get deurUitvoering => _deurUitvoering;
   String get deurFinish => _deurUitvoering;
 
@@ -116,8 +118,6 @@ class OnboardingProvider extends ChangeNotifier {
   double get deurHoogte => _deurHoogte;
   String _laminateQuality = 'Standaard';
   String get laminateQuality => _laminateQuality;
-  String _floorUnderlay = 'Standaard';
-  String get floorUnderlay => _floorUnderlay;
   String _floorSubfloor = 'Beton';
   String get floorSubfloor => _floorSubfloor;
   bool _isApartment = false;
@@ -149,17 +149,12 @@ class OnboardingProvider extends ChangeNotifier {
 
   void setDeurHoogte(double v) {
     _deurHoogte = v;
+    _calculate();
     notifyListeners();
   }
 
   void setLaminateQuality(String value) {
     _laminateQuality = value;
-    _calculate();
-    notifyListeners();
-  }
-
-  void setFloorUnderlay(String value) {
-    _floorUnderlay = value;
     _calculate();
     notifyListeners();
   }
@@ -297,7 +292,8 @@ class OnboardingProvider extends ChangeNotifier {
     (j) =>
         j.contains('Deur plaatsen') ||
         j.contains('Door installation') ||
-        j.contains('Install Door'),
+        j.contains('Install Door') ||
+        j.contains('Installing a door'),
   );
 
   List<Map<String, dynamic>> get customInputConfig {
@@ -374,7 +370,8 @@ class OnboardingProvider extends ChangeNotifier {
       ];
     } else if (job.contains('Deur plaatsen') ||
         job.contains('Door installation') ||
-        job.contains('Install Door')) {
+        job.contains('Install Door') ||
+        job.contains('Installing a door')) {
       // For 'Deur plaatsen', the full conditional question tree is rendered
       // directly in the view (_buildStepDeurPlaatsen). This config only
       // provides basic dimension fields used when calculateFromCustomInputs is called.
@@ -923,17 +920,23 @@ class OnboardingProvider extends ChangeNotifier {
       klusserHours = aantalTreden * 2.0;
     } else if (job.contains('Deur plaatsen') ||
         job.contains('Door installation') ||
-        job.contains('Install Door')) {
+        job.contains('Install Door') ||
+        job.contains('Installing a door')) {
       packs = _customCount;
       final bool solidCore =
           deurUitvoering.toLowerCase().contains('volspaan') ||
           deurUitvoering.toLowerCase().contains('solid');
       final double doorC = solidCore ? 180.0 : 130.0;
       final double doorP = solidCore ? 130.0 : 90.0;
-      // Scharniersets contain 3 or 4 hinges; each set is priced once per door.
-      materialCost = _customCount * (doorC + 24.0 + 15.0 + 12.0 + 7.0 + 4.0);
+      final bool surfaceHinge =
+          _deurScharnier.toLowerCase().contains('opliggend') ||
+          _deurScharnier.toLowerCase().contains('surface');
+      final double hingeC = surfaceHinge ? 24.0 : 15.0;
+      final double hingeP = surfaceHinge ? 15.0 : 11.0;
+      materialCost =
+          _customCount * (doorC + hingeC + 15.0 + 30.0 + 8.0 + 12.0) + 4.0;
       customProMaterialCost =
-          _customCount * (doorP + 15.0 + 10.0 + 8.0 + 4.5 + 2.5);
+          _customCount * (doorP + hingeP + 10.0 + 20.0 + 5.0 + 8.0) + 2.5;
       laborHours = _customCount * 2;
       proHours = _customCount * 2.5;
       klusserHours = _customCount * 7.0;
@@ -1626,6 +1629,7 @@ class OnboardingProvider extends ChangeNotifier {
       if (v == 'Met glas' || v == 'Met bovenlicht') _deurGlas = true;
     }
     _updateChecklistForJob();
+    _calculate();
     notifyListeners();
   }
 
@@ -1674,7 +1678,8 @@ class OnboardingProvider extends ChangeNotifier {
     // Door-specific conditional fields
     _deurLocatie = 'Binnen';
     _deurType = 'Stomp';
-    _deurUitvoering = 'Board';
+    _deurScharnier = 'Inboorpaumelle';
+    _deurUitvoering = 'Honingraat';
     _deurGlas = false;
     _deurKozijn = 'Bestaand';
     // Staircase-specific conditional fields
@@ -1707,6 +1712,34 @@ class OnboardingProvider extends ChangeNotifier {
             j.contains('Paving') ||
             j.contains('Patio'),
       );
+
+  /// Deur plaatsen (binnendeur) only.
+  bool get isInteriorDoorJob {
+    if (_selectedJobId != 'carpenter') return false;
+    return _selectedSpecificJobs.any((job) {
+      final lower = job.toLowerCase();
+      return lower.contains('deur plaatsen') ||
+          lower.contains('door installation') ||
+          lower.contains('install door') ||
+          lower.contains('installing a door');
+    });
+  }
+
+  /// Vloer leggen (laminaat) only. Stair jobs that mention laminaat stay separate.
+  bool get isFloorLaminateJob {
+    if (_selectedJobId != 'carpenter') return false;
+    return _selectedSpecificJobs.any((job) {
+      final lower = job.toLowerCase();
+      if (lower.contains('trap') || lower.contains('stair')) return false;
+      return lower.contains('laminaat') ||
+          lower.contains('laminate') ||
+          lower.contains('vloer leggen') ||
+          lower.contains('floor installation') ||
+          lower.contains('floor laying') ||
+          lower.contains('laying flooring') ||
+          lower.contains('laying floor');
+    });
+  }
 
   bool get _isLaminaat =>
       _selectedJobId == 'carpenter' &&
@@ -1764,6 +1797,12 @@ class OnboardingProvider extends ChangeNotifier {
   }
 
   /// Step 2: Construction Type (Door System) - 'Stomp' (Flush), 'Opdek' (Surface-mounted), 'Inleg' (Recessed)
+
+  void setDeurScharnier(String value) {
+    _deurScharnier = value;
+    _calculate();
+    notifyListeners();
+  }
 
   void setDeurType(String v) {
     final lower = v.toLowerCase();
@@ -1884,6 +1923,7 @@ class OnboardingProvider extends ChangeNotifier {
       plinthHighTack: _plinthHighTack,
       doorHeight: _deurHoogte,
       doorType: _deurUitvoering,
+      hingeType: _deurScharnier,
       wallType: _wallType,
       isWetRoom: _wallIsWetRoom,
       includeWallInsulation: _wallIncludeInsulation,
@@ -2488,8 +2528,14 @@ class OnboardingProvider extends ChangeNotifier {
   }
 
   /// Pencil is a tool. Dustpan and brush is under Other for every job.
+  /// The floor PDF names these tools with no extra explanation.
   void _addSharedTools() {
     _checklist['checklistPotlood'] = false;
+    if (isFloorLaminateJob || isInteriorDoorJob) {
+      _checklist.remove(OnboardingDataService.instance.alwaysIndoorExtra);
+      _checklist['checklistStofferEnBlikVloer'] = false;
+      return;
+    }
     _checklist[OnboardingDataService.instance.alwaysIndoorExtra] = false;
   }
 
@@ -2534,7 +2580,7 @@ class OnboardingProvider extends ChangeNotifier {
           isPlakplinten,
       laminateQuality: _laminateQuality,
       isApartment: _isApartment,
-      underlayType: _floorUnderlay,
+      subfloor: _floorSubfloor,
       includeTransitionProfile: _includeTransitionProfile,
       plinthHighTack: _plinthHighTack,
       wallType: _wallType,
@@ -2590,6 +2636,7 @@ class OnboardingProvider extends ChangeNotifier {
       plinthHighTack: _plinthHighTack,
       doorHeight: _deurHoogte,
       doorType: _deurUitvoering,
+      hingeType: _deurScharnier,
       wallType: _wallType,
       isWetRoom: _wallIsWetRoom,
       includeWallInsulation: _wallIncludeInsulation,
@@ -3916,23 +3963,35 @@ class OnboardingProvider extends ChangeNotifier {
               final double area = totalArea;
               final int laminatePacks = ((area * 1.10) / 2).ceil();
               final int underlayRolls = ((area * 1.10) / 15).ceil();
-              final bool soundUnderlay =
-                  _isApartment || _floorUnderlay.contains('Geluid');
+              final bool soundUnderlay = _isApartment;
+              final bool concrete =
+                  _floorSubfloor.toLowerCase() == 'beton' ||
+                  _floorSubfloor.toLowerCase() == 'concrete';
+              final int foilRolls = concrete ? underlayRolls : 0;
               final double laminateC = switch (_laminateQuality) {
                 'Budget' => 20.0,
                 'Premium' => 36.0,
                 _ => 28.0,
               };
+              final double laminateP = switch (_laminateQuality) {
+                'Budget' => 16.0,
+                'Premium' => 28.0,
+                _ => 22.0,
+              };
               final double underlayC = soundUnderlay ? 90.0 : 45.0;
+              final double underlayP = soundUnderlay ? 70.0 : 35.0;
+
+              String euro(double value) => '€ ${value.toStringAsFixed(2)}';
 
               final List<Map<String, dynamic>> res = [
                 {
                   'name': 'Laminaat ($_laminateQuality)',
-                  'nameEn': 'Laminate ($_laminateQuality)',
+                  'nameEn':
+                      'Laminate (${_laminateQuality == 'Standaard' ? 'Standard' : _laminateQuality})',
                   'qty': '$laminatePacks pak (2 m²)',
                   'qtyEn': '$laminatePacks packs (2 m²)',
-                  'price':
-                      '€ ${(laminatePacks * laminateC).toStringAsFixed(2)}',
+                  'price': euro(laminatePacks * laminateC),
+                  'priceP': euro(laminatePacks * laminateP),
                   'icon': Icons.layers,
                 },
                 {
@@ -3940,58 +3999,62 @@ class OnboardingProvider extends ChangeNotifier {
                       ? 'Ondervloer (Geluiddempend)'
                       : 'Ondervloer (Standaard)',
                   'nameEn': soundUnderlay
-                      ? 'Underlay (Soundproof)'
+                      ? 'Underlay (Sound-reducing)'
                       : 'Underlay (Standard)',
                   'qty': '$underlayRolls rol (15 m²)',
                   'qtyEn': '$underlayRolls roll (15 m²)',
-                  'price':
-                      '€ ${(underlayRolls * underlayC).toStringAsFixed(2)}',
+                  'price': euro(underlayRolls * underlayC),
+                  'priceP': euro(underlayRolls * underlayP),
                   'icon': Icons.table_rows,
                 },
+                if (foilRolls > 0)
+                  {
+                    'name': 'Dampdichte folie (alleen bij beton)',
+                    'nameEn': 'Damp-proof membrane (concrete only)',
+                    'qty': '$foilRolls rol (15 m²)',
+                    'qtyEn': '$foilRolls roll (15 m²)',
+                    'price': euro(foilRolls * 25),
+                    'priceP': euro(foilRolls * 18),
+                    'icon': Icons.layers,
+                  },
                 {
-                  'name': 'Alu-tape',
-                  'nameEn': 'Aluminium tape',
+                  'name': 'Alu-tape (dampdicht aftapen)',
+                  'nameEn': 'Aluminium tape (vapour-tight sealing)',
                   'qty': '1 rol',
                   'qtyEn': '1 roll',
-                  'price': '€ 8.00',
+                  'price': euro(8),
+                  'priceP': euro(5),
                   'icon': Icons.straighten,
                 },
                 {
-                  'name': 'Starterspakket',
-                  'nameEn': 'Starter kit',
+                  'name': 'Laminaat legset (klopblok, wiggen)',
+                  'nameEn': 'Laminate laying set (tapping block, wedges)',
                   'qty': '1 set',
                   'qtyEn': '1 set',
-                  'price': '€ 10.00',
+                  'price': euro(10),
+                  'priceP': euro(6),
                   'icon': Icons.handyman,
                 },
                 if (_includeTransitionProfile)
                   {
-                    'name': 'Overgangsprofiel',
-                    'nameEn': 'Transition profile',
+                    'name': 'Aluminium Overgangsprofiel (optioneel)',
+                    'nameEn': 'Aluminium transition profile (optional)',
                     'qty': '1 stuk (2,7 m)',
                     'qtyEn': '1 piece (2.7 m)',
-                    'price': '€ 12.00',
+                    'price': euro(12),
+                    'priceP': euro(8),
                     'icon': Icons.architecture,
                   },
-              ];
-              res.addAll([
-                {
-                  'name': 'Potlood',
-                  'nameEn': 'Pencil',
-                  'qty': '1 stuk',
-                  'qtyEn': '1 piece',
-                  'price': '€ 1.00',
-                  'icon': Icons.edit,
-                },
                 {
                   'name': 'Puinzakken',
                   'nameEn': 'Rubble bags',
-                  'qty': '1 rol',
-                  'qtyEn': '1 roll',
-                  'price': '€ 4.00',
+                  'qty': '1 rol (10 stuks)',
+                  'qtyEn': '1 roll (10 pieces)',
+                  'price': euro(4),
+                  'priceP': euro(2.50),
                   'icon': Icons.delete_outline,
                 },
-              ]);
+              ];
 
               return res;
             }

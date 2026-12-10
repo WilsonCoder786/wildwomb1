@@ -30,6 +30,7 @@ class MaterialBillLine {
     'qty': qty,
     'qtyEn': qtyEn,
     'price': formatEuro(total),
+    'priceP': formatEuro(totalP),
     'icon': icon,
   };
 }
@@ -244,6 +245,7 @@ List<MaterialBillLine>? documentBill({
   bool plinthHighTack = false,
   double doorHeight = 2.015,
   String doorType = 'Honingraat',
+  String hingeType = 'Inboorpaumelle',
   String wallType = 'Voorzetwand',
   bool isWetRoom = false,
   bool includeWallInsulation = false,
@@ -304,10 +306,14 @@ List<MaterialBillLine>? documentBill({
       final soundUnderlay = isApartment;
       final underlayC = soundUnderlay ? 90.0 : 45.0;
       final underlayP = soundUnderlay ? 70.0 : 35.0;
+      final concrete =
+          subfloor.toLowerCase() == 'beton' ||
+          subfloor.toLowerCase() == 'concrete';
+      final foilRolls = concrete ? ((m2 * 1.10) / 15).ceil() : 0;
       return [
         _once(
           'Laminaat ($laminateQuality)',
-          'Laminate ($laminateQuality)',
+          'Laminate (${laminateQuality == 'Standaard' ? 'Standard' : laminateQuality})',
           '$packs pak (2 m²)',
           '$packs pack (2 m²)',
           packs * laminateC,
@@ -323,18 +329,48 @@ List<MaterialBillLine>? documentBill({
           underlayRolls * underlayC,
           underlayRolls * underlayP,
         ),
-        _once('Alu-tape', 'Aluminium tape', '1 rol', '1 roll', 8, 5),
-        _once('Starterspakket', 'Starter kit', '1 set', '1 set', 10, 6),
+        if (foilRolls > 0)
+          _once(
+            'Dampdichte folie (alleen bij beton)',
+            'Damp-proof membrane (concrete only)',
+            '$foilRolls rol (15 m²)',
+            '$foilRolls roll (15 m²)',
+            foilRolls * 25,
+            foilRolls * 18,
+          ),
+        _once(
+          'Alu-tape (dampdicht aftapen)',
+          'Aluminium tape (vapour-tight sealing)',
+          '1 rol',
+          '1 roll',
+          8,
+          5,
+        ),
+        _once(
+          'Laminaat legset (klopblok, wiggen)',
+          'Laminate laying set (tapping block, wedges)',
+          '1 set',
+          '1 set',
+          10,
+          6,
+        ),
         if (includeTransitionProfile)
           _once(
-            'Overgangsprofiel',
-            'Transition profile',
+            'Aluminium Overgangsprofiel (optioneel)',
+            'Aluminium transition profile (optional)',
             '1 stuk (2,7 m)',
             '1 piece (2.7 m)',
             12,
             8,
           ),
-        _rubble(),
+        _once(
+          'Puinzakken',
+          'Rubble bags',
+          '1 rol (10 stuks)',
+          '1 roll (10 pieces)',
+          4,
+          2.50,
+        ),
       ];
     }
     if (has(['plint', 'skirting'])) {
@@ -369,7 +405,18 @@ List<MaterialBillLine>? documentBill({
           doorType.toLowerCase().contains('solid');
       final doorC = solidCore ? 180.0 : 130.0;
       final doorP = solidCore ? 130.0 : 90.0;
-      final hingeCount = doorHeight > 2.20 ? 4 : 3;
+      final hingeCount = doorHeight > 2.20 || solidCore ? 4 : 3;
+      final surfaceHinge =
+          hingeType.toLowerCase().contains('opliggend') ||
+          hingeType.toLowerCase().contains('surface');
+      final hingeC = surfaceHinge ? 24.0 : 15.0;
+      final hingeP = surfaceHinge ? 15.0 : 11.0;
+      final hingeNl = surfaceHinge
+          ? 'Scharnierset Opliggend ($hingeCount)'
+          : 'Scharnierset Inboorpaumelle ($hingeCount)';
+      final hingeEn = surfaceHinge
+          ? 'Surface-mounted hinge set ($hingeCount)'
+          : 'Inbore hinge set ($hingeCount)';
       return [
         _once(
           'Binnendeur (${solidCore ? 'Volspaan' : 'Honingraat'})',
@@ -380,12 +427,12 @@ List<MaterialBillLine>? documentBill({
           doors * doorP,
         ),
         _once(
-          'Scharnierset ($hingeCount)',
-          'Hinge set ($hingeCount)',
+          hingeNl,
+          hingeEn,
           '$doors set',
           '$doors set',
-          doors * 24,
-          doors * 15,
+          doors * hingeC,
+          doors * hingeP,
         ),
         _once(
           'Slot (loopslot)',
@@ -396,22 +443,37 @@ List<MaterialBillLine>? documentBill({
           doors * 10,
         ),
         _once(
-          'Kruk',
-          'Handle set',
+          'Deurbeslag (kruk + rozetten)',
+          'Door furniture (handle + roses)',
+          '$doors set',
+          '$doors set',
+          doors * 30,
+          doors * 20,
+        ),
+        _once(
+          'Houtvuller',
+          'Wood filler',
+          '$doors tube',
+          '$doors tube',
+          doors * 8,
+          doors * 5,
+        ),
+        _once(
+          'Klein materiaal (schroeven, wiggen)',
+          'Small materials (screws, wedges)',
           '$doors set',
           '$doors set',
           doors * 12,
           doors * 8,
         ),
         _once(
-          'Kit',
-          'Sealant',
-          '$doors stuk (koker)',
-          '$doors piece (tube)',
-          doors * 7,
-          doors * 4.50,
+          'Puinzakken',
+          'Rubble bags',
+          '1 rol (10 stuks)',
+          '1 roll (10 pieces)',
+          4,
+          2.50,
         ),
-        _rubble(),
       ];
     }
     if (has(['gips', 'partition', 'wand plaatsen', 'stud', 'plasterboard'])) {

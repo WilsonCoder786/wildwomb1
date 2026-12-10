@@ -1086,7 +1086,8 @@ List<FaqItem> getOnboardingFaqs({
     ];
   }
 
-  if (matches('carpenter', ['laminaat', 'laminate'])) {
+  if (matches('carpenter', ['laminaat', 'laminate']) &&
+      !hasAny(['trap', 'stair'])) {
     return [
       // Doc 4 – Job 1 Vloer leggen: 10 dedicated FAQ entries
       FaqItem(question: l10n.faqVloerleggenQ1, answer: l10n.faqVloerleggenA1),
@@ -1102,7 +1103,12 @@ List<FaqItem> getOnboardingFaqs({
     ];
   }
 
-  if (matches('carpenter', ['deur plaatsen', 'deur', 'door installation'])) {
+  if (matches('carpenter', [
+    'deur plaatsen',
+    'deur',
+    'door installation',
+    'installing a door',
+  ])) {
     return [
       // Doc 4 – Job 2 Deur plaatsen: 10 dedicated FAQ entries
       FaqItem(question: l10n.faqDeurPlaatsenQ1, answer: l10n.faqDeurPlaatsenA1),

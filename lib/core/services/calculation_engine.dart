@@ -23,7 +23,7 @@ class CalculationEngine {
     String laminateQuality = 'Standaard',
     bool isApartment = false,
     bool includeTransitionProfile = false,
-    String underlayType = 'Standaard',
+    String subfloor = 'Beton',
     int doorCount = 1,
     double doorHeight = 2.015,
     String doorType = 'Honingraat',
@@ -263,14 +263,18 @@ class CalculationEngine {
           laminateP = 22.0;
       }
 
-      final bool soundUnderlay =
-          isApartment || underlayType.toLowerCase().contains('geluid');
+      final bool soundUnderlay = isApartment;
       final double underlayC = soundUnderlay ? 90.0 : 45.0;
       final double underlayP = soundUnderlay ? 70.0 : 35.0;
+      final bool concrete =
+          subfloor.toLowerCase() == 'beton' ||
+          subfloor.toLowerCase() == 'concrete';
+      final int foilRolls = concrete ? ((m2 * 1.10) / 15).ceil() : 0;
 
       materialCost =
           laminatePacks * laminateC +
           underlayRolls * underlayC +
+          foilRolls * 25.0 +
           8.0 +
           10.0 +
           (includeTransitionProfile ? 12.0 : 0.0) +
@@ -278,6 +282,7 @@ class CalculationEngine {
       proMaterialCost =
           laminatePacks * laminateP +
           underlayRolls * underlayP +
+          foilRolls * 18.0 +
           5.0 +
           6.0 +
           (includeTransitionProfile ? 8.0 : 0.0) +

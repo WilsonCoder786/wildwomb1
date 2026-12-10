@@ -686,6 +686,64 @@ class Utils {
         return l10n.localeName.startsWith('en')
             ? 'Hearing protection'
             : 'Gehoorbescherming';
+      case 'checklistRolmaatVloer':
+        return l10n.localeName.startsWith('en') ? 'Tape measure' : 'Rolmaat';
+      case 'checklistAfbreekmes':
+        return l10n.localeName.startsWith('en')
+            ? 'Snap-off knife'
+            : 'Afbreekmes';
+      case 'checklistAfdekdeken':
+        return l10n.localeName.startsWith('en') ? 'Drop cloth' : 'Afdekdeken';
+      case 'checklistSchragen':
+        return l10n.localeName.startsWith('en') ? 'Sawhorses' : 'Schragen';
+      case 'checklistInvalzaagGeleider':
+        return l10n.localeName.startsWith('en')
+            ? 'Plunge saw with guide rail'
+            : 'Invalzaag met geleider';
+      case 'checklistSchuurblokje':
+        return l10n.localeName.startsWith('en')
+            ? 'Sanding block'
+            : 'Schuurblokje';
+      case 'checklistAccuschroefboormachine':
+        return l10n.localeName.startsWith('en')
+            ? 'Cordless drill driver'
+            : 'Accu-schroefboormachine';
+      case 'checklistHoutboortjes':
+        return l10n.localeName.startsWith('en')
+            ? 'Wood drill bits'
+            : 'Houtboortjes';
+      case 'checklistSpeedboorOptioneel':
+        return l10n.localeName.startsWith('en')
+            ? 'Spade bit (optional)'
+            : 'Speedboor (optioneel)';
+      case 'checklistGatenzaagDeur':
+        return l10n.localeName.startsWith('en') ? 'Hole saw' : 'Gatenzaag';
+      case 'checklistPaumellefrees':
+        return l10n.localeName.startsWith('en')
+            ? 'Hinge mortiser'
+            : 'Paumellefrees';
+      case 'checklistHoutbeitel':
+        return l10n.localeName.startsWith('en') ? 'Wood chisel' : 'Houtbeitel';
+      case 'checklistOorbescherming':
+        return l10n.localeName.startsWith('en')
+            ? 'Hearing protection'
+            : 'Oorbescherming';
+      case 'checklistWinkelhaak':
+        return l10n.localeName.startsWith('en')
+            ? "Carpenter's square"
+            : 'Winkelhaak';
+      case 'checklistDecoupeerzaagAfkortzaag':
+        return l10n.localeName.startsWith('en')
+            ? 'Jigsaw / mitre saw'
+            : 'Decoupeerzaag / Afkortzaag';
+      case 'checklistGatenzaagSpeedboor':
+        return l10n.localeName.startsWith('en')
+            ? 'Optional: hole saw / spade bit'
+            : 'Optioneel: Gatenzaag / speedboor';
+      case 'checklistStofferEnBlikVloer':
+        return l10n.localeName.startsWith('en')
+            ? 'Dustpan and brush'
+            : 'Stoffer en blik';
       case 'checklistVeiligheidsschoenen':
         return l10n.localeName.startsWith('en')
             ? 'Safety shoes'

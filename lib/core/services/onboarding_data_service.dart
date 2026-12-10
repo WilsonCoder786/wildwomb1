@@ -94,13 +94,13 @@ class OnboardingDataService {
   /// EN display name → NL JSON key mapping for all 30 sub-jobs.
   static const Map<String, String> _enToNlJobName = {
     // Carpenter
-    'Floor laying': 'Vloer leggen',
-    'Laying flooring': 'Vloer leggen',
-    'Laying floor': 'Vloer leggen',
-    'Door installation': 'Deur plaatsen',
-    'Install Door': 'Deur plaatsen',
-    'Install door': 'Deur plaatsen',
-    'Installing a door': 'Deur plaatsen',
+    'Floor laying': 'Vloer leggen – laminaat',
+    'Laying flooring': 'Vloer leggen – laminaat',
+    'Laying floor': 'Vloer leggen – laminaat',
+    'Door installation': 'Deur plaatsen – binnendeur (stomp)',
+    'Install Door': 'Deur plaatsen – binnendeur (stomp)',
+    'Install door': 'Deur plaatsen – binnendeur (stomp)',
+    'Installing a door': 'Deur plaatsen – binnendeur (stomp)',
     'Skirting board installation': 'Plinten monteren',
     'Installing baseboards': 'Plinten monteren',
     'Baseboard installation': 'Plinten monteren',
@@ -146,8 +146,9 @@ class OnboardingDataService {
     'Pruning – hydrangea': 'Snoeien',
     'Building a wooden canopy': 'Overkapping bouwen',
     'Installing a lawn – artificial grass': 'Gazon leggen',
-    'Installing flooring – laminate': 'Vloer leggen',
-    'Installing a door – interior door (flush door)': 'Deur plaatsen',
+    'Installing flooring – laminate': 'Vloer leggen – laminaat',
+    'Installing a door – interior door (flush door)':
+        'Deur plaatsen – binnendeur (stomp)',
     'Installing skirting boards – stick-on skirting': 'Plinten monteren',
     'Renovating stairs – laminate': 'Trap renoveren',
     'Building a wall – plasterboard with metal studs': 'Wand plaatsen',

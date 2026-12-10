@@ -3256,11 +3256,11 @@ class AppLocalizationsNl extends AppLocalizations {
       'Ja, mits het laminaat hiervoor geschikt is (let op de gebruiksaanwijzing) en de ondervloer de warmte goed doorlaat.';
 
   @override
-  String get faqVloerleggenQ4 => 'Hoeveel ruimte bij de muren?';
+  String get faqVloerleggenQ4 => 'Hoeveel ruimte moet ik bij de muren houden?';
 
   @override
   String get faqVloerleggenA4 =>
-      'Houd een randspeling van 8 tot 10 mm aan. Gebruik hiervoor de afstandswiggen uit het starterspakket.';
+      'Houd een randspeling van 8 tot 10 mm aan. Gebruik hiervoor de afstandswiggen uit de laminaat legset.';
 
   @override
   String get faqVloerleggenQ5 => 'Hoe voorkom ik dat de vloer gaat kraken?';
@@ -3350,7 +3350,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get faqDeurPlaatsenA6 =>
-      'Smeer de scharnieren af en toe met een druppel olie en controleer de schroeven van het slot.';
+      'Smeer de scharnieren af en toe met een druppel olie en controleer de schroeven van het slot en de slotplaten.';
 
   @override
   String get faqDeurPlaatsenQ7 => 'Meest voorkomende fouten?';
@@ -3371,13 +3371,14 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get faqDeurPlaatsenA9 =>
-      'Gebruik een deurheffer voor het tillen (voorkom rugklachten) en draag een veiligheidsbril bij het boren/zagen.';
+      'Gebruik een deurheffer voor het tillen (voorkom rugklachten), draag een veiligheidsbril en oorbescherming bij het boren en zagen.';
 
   @override
   String get faqDeurPlaatsenQ10 => 'Beste tip?';
 
   @override
-  String get faqDeurPlaatsenA10 => 'Gebruik een deurheffer en werk veilig.';
+  String get faqDeurPlaatsenA10 =>
+      'Boor met de speedboor altijd van 2 kanten om uitbreken te voorkomen. Kort een deur maximaal 1 cm in en grond de onderkant daarna altijd.';
 
   @override
   String get faqPlintenMonerenQ1 => 'Moet ik de muur en vloer schoonmaken?';

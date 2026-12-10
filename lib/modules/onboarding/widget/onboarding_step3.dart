@@ -294,8 +294,7 @@ class OnboardingStep3 extends StatelessWidget {
         Builder(
           builder: (context) {
             final jobs = provider.selectedSpecificJobs.join(' ').toLowerCase();
-            final isLaminateJob =
-                jobs.contains('laminaat') || jobs.contains('laminate');
+            final isLaminateJob = provider.isFloorLaminateJob;
             final isWallJob =
                 jobs.contains('gips') ||
                 jobs.contains('plasterboard') ||
@@ -359,13 +358,9 @@ class OnboardingStep3 extends StatelessWidget {
                 children: [
                   if (isLaminateJob) ...[
                     choiceRow(
-                      label: isEn ? 'Laminate quality' : 'Kwaliteit laminaat',
-                      options: const ['Budget', 'Standaard', 'Premium'],
-                      selected: provider.laminateQuality,
-                      onSelected: provider.setLaminateQuality,
-                    ),
-                    choiceRow(
-                      label: isEn ? 'Subfloor' : 'Ondergrond',
+                      label: isEn
+                          ? 'What is the subfloor?'
+                          : 'Wat is de ondergrond?',
                       options: isEn
                           ? const ['Concrete', 'Wood', 'Underfloor heating']
                           : const ['Beton', 'Hout', 'Vloerverwarming'],
@@ -387,31 +382,29 @@ class OnboardingStep3 extends StatelessWidget {
                       ),
                     ),
                     choiceRow(
-                      label: isEn ? 'Living situation' : 'Woonsituatie',
-                      options: isEn
-                          ? const ['House', 'Apartment']
-                          : const ['Woning', 'Appartement'],
+                      label: isEn
+                          ? 'Do you live in an apartment? (Yes = sound-reducing underlay required)'
+                          : 'Woont u in een appartement? (Ja = Geluiddempende ondervloer verplicht)',
+                      options: isEn ? const ['Yes', 'No'] : const ['Ja', 'Nee'],
                       selected: provider.isApartment
-                          ? (isEn ? 'Apartment' : 'Appartement')
-                          : (isEn ? 'House' : 'Woning'),
+                          ? (isEn ? 'Yes' : 'Ja')
+                          : (isEn ? 'No' : 'Nee'),
                       onSelected: (value) => provider.setIsApartment(
-                        value == 'Appartement' || value == 'Apartment',
+                        value == 'Ja' || value == 'Yes',
                       ),
                     ),
                     choiceRow(
-                      label: isEn ? 'Underlay' : 'Ondervloer',
+                      label: isEn
+                          ? 'Which laminate quality?'
+                          : 'Welke kwaliteit laminaat?',
                       options: isEn
-                          ? const ['Standard', 'Soundproof']
-                          : const ['Standaard', 'Geluiddempend'],
-                      selected: provider.isApartment
-                          ? (isEn ? 'Soundproof' : 'Geluiddempend')
-                          : (isEn ? 'Standard' : 'Standaard'),
-                      onSelected: (value) => provider.setFloorUnderlay(
-                        value == 'Soundproof'
-                            ? 'Geluiddempend'
-                            : value == 'Standard'
-                            ? 'Standaard'
-                            : value,
+                          ? const ['Budget', 'Standard', 'Premium']
+                          : const ['Budget', 'Standaard', 'Premium'],
+                      selected: isEn && provider.laminateQuality == 'Standaard'
+                          ? 'Standard'
+                          : provider.laminateQuality,
+                      onSelected: (value) => provider.setLaminateQuality(
+                        value == 'Standard' ? 'Standaard' : value,
                       ),
                     ),
                     Row(
@@ -424,8 +417,8 @@ class OnboardingStep3 extends StatelessWidget {
                         Expanded(
                           child: Text(
                             isEn
-                                ? 'Add transition profile'
-                                : 'Overgangsprofiel toevoegen',
+                                ? 'Aluminium transition profile (optional)'
+                                : 'Aluminium Overgangsprofiel (optioneel)',
                           ),
                         ),
                       ],

@@ -10,40 +10,43 @@
   "_always_indoor_extra": "checklistStofferEnBlik",
   "Vloer leggen – laminaat": {
     "_default": [
-      "checklistRolmaat",
+      "checklistRolmaatVloer",
       "checklistPotlood",
-      "checklistBlokhaak",
-      "checklistDecoupeerzaag",
-      "checklistAfkortzaag",
+      "checklistWinkelhaak",
+      "checklistDecoupeerzaagAfkortzaag",
       "checklistStanleymes",
       "checklistHamer",
       "checklistKniebeschermers",
       "checklistVeiligheidsbril",
       "checklistGehoorbescherming",
-      "checklistStofferEnBlik"
-    ],
-    "_rental": [
-      "checklistAfkortzaag"
+      "checklistStofferEnBlikVloer",
+      "checklistGatenzaagSpeedboor"
     ]
   },
   "Deur plaatsen – binnendeur (stomp)": {
     "_default": [
-      "checklistRolmaat",
+      "checklistRolmaatVloer",
       "checklistWaterpas",
-      "checklistBlokhaak",
-      "checklistHamer",
-      "checklistBeitel",
+      "checklistWinkelhaak",
+      "checklistPotlood",
+      "checklistAfbreekmes",
+      "checklistAfdekdeken",
+      "checklistSchragen",
+      "checklistInvalzaagGeleider",
+      "checklistVerlengkabel",
+      "checklistSchuurblokje",
+      "checklistSchuurpapier",
       "checklistAccuschroefboormachine",
       "checklistHoutboortjes",
-      "checklistSpeedboor",
-      "checklistGatenzaag",
-      "checklistKitpistool",
-      "checklistDeken",
+      "checklistSpeedboorOptioneel",
+      "checklistGatenzaagDeur",
+      "checklistPaumellefrees",
+      "checklistHoutbeitel",
+      "checklistHamer",
       "checklistDeurheffer",
-      "checklistVerlengkabel",
-      "checklistPotlood",
-      "checklistStofferEnBlik",
-      "checklistVeiligheidsbril"
+      "checklistVeiligheidsbril",
+      "checklistOorbescherming",
+      "checklistStofferEnBlikVloer"
     ]
   },
   "Plinten monteren – plakplint": {

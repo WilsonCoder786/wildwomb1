@@ -29,9 +29,9 @@ void main() {
         includeExtra: false,
       );
 
-      expect(result.materialCost, closeTo(95.00, 0.001));
-      expect(result.outsourcingCost, closeTo(77.25, 0.001));
-      expect(result.savings, closeTo(-17.75, 0.001));
+      expect(result.materialCost, closeTo(120.00, 0.001));
+      expect(result.outsourcingCost, closeTo(95.25, 0.001));
+      expect(result.savings, closeTo(-24.75, 0.001));
     });
 
     test('painting uses PDF material prices and trade rate', () {

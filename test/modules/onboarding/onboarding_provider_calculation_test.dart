@@ -187,8 +187,8 @@ void main() {
         name: 'interior door',
         trade: 'carpenter',
         job: 'Door installation',
-        materialC: 192,
-        materialP: 130,
+        materialC: 214,
+        materialP: 146.50,
         proHours: 2.5,
         diyHours: 7,
         hourlyRate: 45,
@@ -424,8 +424,8 @@ void main() {
         name: 'laminate floor',
         trade: 'carpenter',
         job: 'Floor installation',
-        materialC: 95,
-        materialP: 70.50,
+        materialC: 120,
+        materialP: 88.50,
         proHours: 0.15,
         diyHours: 0.45,
         hourlyRate: 45,
@@ -573,7 +573,160 @@ void main() {
       expect(row('Laminaat (Budget)')['price'], '€ 120.00');
       expect(row('Ondervloer (Geluiddempend)')['qty'], '1 rol (15 m²)');
       expect(row('Ondervloer (Geluiddempend)')['price'], '€ 90.00');
+      expect(row('Alu-tape (dampdicht aftapen)')['qty'], '1 rol');
+      expect(row('Alu-tape (dampdicht aftapen)')['price'], '€ 8.00');
+      expect(row('Laminaat legset (klopblok, wiggen)')['price'], '€ 10.00');
+      expect(row('Puinzakken')['qty'], '1 rol (10 stuks)');
+      expect(
+        rows.any(
+          (item) => item['name'] == 'Dampdichte folie (alleen bij beton)',
+        ),
+        isFalse,
+      );
       expect(provider.calcResult!.materialCost, closeTo(232.0, 0.001));
+    });
+
+    test('interior door bill matches the PDF for one honeycomb door', () {
+      final provider = OnboardingProvider()
+        ..selectJob('Carpenter', 'carpenter')
+        ..selectSpecificJob('Door installation')
+        ..setCustomCount(1);
+      provider.calculateFromCustomInputs();
+
+      final rows = provider.materials;
+      Map<String, dynamic> row(String name) =>
+          rows.firstWhere((item) => item['name'] == name);
+
+      expect(rows.map((item) => item['name']).toList(), [
+        'Binnendeur (Honingraat)',
+        'Scharnierset Inboorpaumelle (3)',
+        'Slot (loopslot)',
+        'Deurbeslag (kruk + rozetten)',
+        'Houtvuller',
+        'Klein materiaal (schroeven, wiggen)',
+        'Puinzakken',
+      ]);
+      expect(row('Binnendeur (Honingraat)')['price'], '€ 130.00');
+      expect(row('Scharnierset Inboorpaumelle (3)')['price'], '€ 15.00');
+      expect(row('Scharnierset Inboorpaumelle (3)')['priceP'], '€ 11.00');
+      expect(row('Deurbeslag (kruk + rozetten)')['price'], '€ 30.00');
+      expect(row('Puinzakken')['qty'], '1 rol (10 stuks)');
+      expect(provider.calcResult!.materialCost, closeTo(214, 0.001));
+    });
+
+    test('solid-core door uses four hinges', () {
+      final provider = OnboardingProvider()
+        ..selectJob('Carpenter', 'carpenter')
+        ..selectSpecificJob('Installing a door – interior door (flush door)')
+        ..setDeurUitvoering('Volspaan')
+        ..setDeurScharnier('Opliggend')
+        ..setCustomCount(1);
+      provider.calculateFromCustomInputs();
+
+      final rows = provider.materials;
+      expect(
+        rows.any((item) => item['name'] == 'Binnendeur (Volspaan)'),
+        isTrue,
+      );
+      expect(
+        rows.any((item) => item['name'] == 'Scharnierset Opliggend (4)'),
+        isTrue,
+      );
+      expect(provider.calcResult!.materialCost, closeTo(273, 0.001));
+    });
+
+    test('Door checklist is the PDF tool list', () {
+      const expected = [
+        'checklistRolmaatVloer',
+        'checklistWaterpas',
+        'checklistWinkelhaak',
+        'checklistPotlood',
+        'checklistAfbreekmes',
+        'checklistAfdekdeken',
+        'checklistSchragen',
+        'checklistInvalzaagGeleider',
+        'checklistVerlengkabel',
+        'checklistSchuurblokje',
+        'checklistSchuurpapier',
+        'checklistAccuschroefboormachine',
+        'checklistHoutboortjes',
+        'checklistSpeedboorOptioneel',
+        'checklistGatenzaagDeur',
+        'checklistPaumellefrees',
+        'checklistHoutbeitel',
+        'checklistHamer',
+        'checklistDeurheffer',
+        'checklistVeiligheidsbril',
+        'checklistOorbescherming',
+        'checklistStofferEnBlikVloer',
+      ];
+      for (final job in [
+        'Deur plaatsen – binnendeur (stomp)',
+        'Installing a door – interior door (flush door)',
+      ]) {
+        final provider = OnboardingProvider()
+          ..selectJob('Carpenter', 'carpenter')
+          ..selectSpecificJob(job);
+        expect(provider.checklist.keys.toList(), expected, reason: job);
+      }
+    });
+
+    test('Floor checklist is the PDF tool list in Dutch and English', () {
+      const expected = [
+        'checklistRolmaatVloer',
+        'checklistPotlood',
+        'checklistWinkelhaak',
+        'checklistDecoupeerzaagAfkortzaag',
+        'checklistStanleymes',
+        'checklistHamer',
+        'checklistKniebeschermers',
+        'checklistVeiligheidsbril',
+        'checklistGehoorbescherming',
+        'checklistStofferEnBlikVloer',
+        'checklistGatenzaagSpeedboor',
+      ];
+      for (final job in [
+        'Vloer leggen – laminaat',
+        'Installing flooring – laminate',
+      ]) {
+        final provider = OnboardingProvider()
+          ..selectJob('Carpenter', 'carpenter')
+          ..selectSpecificJob(job);
+        expect(provider.checklist.keys.toList(), expected, reason: job);
+      }
+    });
+
+    test('Timmerman laminate on concrete adds damp-proof membrane', () {
+      final provider = OnboardingProvider()
+        ..selectJob('Carpenter', 'carpenter')
+        ..selectSpecificJob('Floor installation')
+        ..setLaminateQuality('Standaard')
+        ..setIsApartment(false)
+        ..setFloorSubfloor('Beton')
+        ..updateMeasurements(length: 1, width: 1, includeExtra: false);
+
+      final rows = provider.materials;
+      Map<String, dynamic> row(String name) =>
+          rows.firstWhere((item) => item['name'] == name);
+
+      expect(rows.map((item) => item['name']).toList(), [
+        'Laminaat (Standaard)',
+        'Ondervloer (Standaard)',
+        'Dampdichte folie (alleen bij beton)',
+        'Alu-tape (dampdicht aftapen)',
+        'Laminaat legset (klopblok, wiggen)',
+        'Puinzakken',
+      ]);
+      expect(
+        row('Dampdichte folie (alleen bij beton)')['qty'],
+        '1 rol (15 m²)',
+      );
+      expect(row('Dampdichte folie (alleen bij beton)')['price'], '€ 25.00');
+      expect(row('Dampdichte folie (alleen bij beton)')['priceP'], '€ 18.00');
+      expect(row('Puinzakken')['qty'], '1 rol (10 stuks)');
+      expect(row('Puinzakken')['price'], '€ 4.00');
+      expect(row('Puinzakken')['priceP'], '€ 2.50');
+      expect(provider.calcResult!.materialCost, closeTo(120, 0.001));
     });
 
     test('drywall 16 m² prices each material by quantity times C-price', () {

@@ -25,6 +25,7 @@ class BuildCarpenterInput extends StatefulWidget {
 
 class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
   final Map<String, TextEditingController> _controllers = {};
+  late final TextEditingController _doorHeightCm;
 
   OnboardingProvider get p => widget.provider;
   AppLocalizations get l10n => widget.l10n;
@@ -41,14 +42,16 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
 
   // ── header texts ────────────────────────────────────────────────────────────
 
-  bool get _isDoor =>
-      _job.contains('Deur') ||
-      _job.contains('Door installation') ||
-      _job.contains('Install Door');
+  bool get _isDoor {
+    final job = _job.toLowerCase();
+    return job.contains('deur') || job.contains('door');
+  }
 
   String get _headerTitle {
     if (_isDoor) {
-      return _isEn ? 'Door installation — Details' : 'Deur plaatsen — Details';
+      return _isEn
+          ? 'Installing an interior door'
+          : 'Deur plaatsen (binnendeur)';
     }
     if (_isPlint) {
       return _isEn
@@ -59,11 +62,7 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
   }
 
   String get _headerSubtitle {
-    if (_isDoor) {
-      return _isEn
-          ? 'Enter the number of interior doors.'
-          : 'Vul het aantal binnendeuren in.';
-    }
+    if (_isDoor) return '';
     if (_isPlint) {
       return _isEn
           ? 'Enter the total length in metres.'
@@ -98,6 +97,10 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
     // Ensure sensible defaults
     if (p.customLength <= 0) p.setCustomLength(12.0);
     if (p.customCount <= 0) p.setCustomCount(1);
+    final cm = p.deurHoogte * 100;
+    _doorHeightCm = TextEditingController(
+      text: cm.toStringAsFixed(cm.truncateToDouble() == cm ? 0 : 1),
+    );
   }
 
   @override
@@ -105,7 +108,49 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
     for (final c in _controllers.values) {
       c.dispose();
     }
+    _doorHeightCm.dispose();
     super.dispose();
+  }
+
+  Widget _doorChoice({
+    required String label,
+    required List<String> options,
+    required List<String> optionsEn,
+    required String selected,
+    required ValueChanged<String> onSelected,
+  }) {
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 16),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            label,
+            style: Utils.getTextStyle(
+              baseSize: 13,
+              isBold: true,
+              color: Utils.kDarkBlue,
+            ),
+          ),
+          const SizedBox(height: 8),
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: List.generate(options.length, (index) {
+              final value = options[index];
+              final display = _isEn ? optionsEn[index] : value;
+              final active = selected == value;
+              return ChoiceChip(
+                label: Text(display),
+                selected: active,
+                onSelected: (_) => onSelected(value),
+                selectedColor: Utils.kOrange.withValues(alpha: 0.18),
+              );
+            }),
+          ),
+        ],
+      ),
+    );
   }
 
   // ── build ────────────────────────────────────────────────────────────────────
@@ -130,15 +175,17 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                 color: Utils.kDarkBlue,
               ),
             ),
-            const SizedBox(height: 6),
-            Text(
-              _headerSubtitle,
-              style: Utils.getTextStyle(
-                baseSize: 13,
-                isBold: false,
-                color: Colors.black54,
+            if (_headerSubtitle.isNotEmpty) ...[
+              const SizedBox(height: 6),
+              Text(
+                _headerSubtitle,
+                style: Utils.getTextStyle(
+                  baseSize: 13,
+                  isBold: false,
+                  color: Colors.black54,
+                ),
               ),
-            ),
+            ],
             const SizedBox(height: 24),
 
             // ── Dynamic input card ────────────────────────────────────────────
@@ -207,6 +254,73 @@ class _BuildCarpenterInputState extends State<BuildCarpenterInput> {
                 }).toList(),
               ),
             ),
+
+            if (_isDoor) ...[
+              const SizedBox(height: 16),
+              _doorChoice(
+                label: _isEn ? 'Door type?' : 'Type deur?',
+                options: const ['Stomp', 'Opdek'],
+                optionsEn: const ['Flush', 'Rebated'],
+                selected: p.deurType == 'Opdek' ? 'Opdek' : 'Stomp',
+                onSelected: (value) => ss(() => p.setDeurType(value)),
+              ),
+              _doorChoice(
+                label: _isEn ? 'Hinge type?' : 'Type scharnier?',
+                options: const ['Inboorpaumelle', 'Opliggend'],
+                optionsEn: const ['Inbore', 'Surface-mounted'],
+                selected: p.deurScharnier.toLowerCase().contains('opliggend')
+                    ? 'Opliggend'
+                    : 'Inboorpaumelle',
+                onSelected: (value) => ss(() => p.setDeurScharnier(value)),
+              ),
+              _doorChoice(
+                label: _isEn ? 'Door leaf?' : 'Type deurblad?',
+                options: const ['Honingraat', 'Volspaan'],
+                optionsEn: const ['Honeycomb', 'Solid-core'],
+                selected: p.deurUitvoering.toLowerCase().contains('volspaan')
+                    ? 'Volspaan'
+                    : 'Honingraat',
+                onSelected: (value) => ss(() => p.setDeurUitvoering(value)),
+              ),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      _isEn
+                          ? 'How high is the door? (above 220 cm: 4 hinges instead of 3)'
+                          : 'Hoe hoog is de deur? (Indien > 220 cm: reken 4 scharnieren i.p.v. 3)',
+                      style: Utils.getTextStyle(
+                        baseSize: 13,
+                        isBold: true,
+                        color: Utils.kDarkBlue,
+                      ),
+                    ),
+                    const SizedBox(height: 8),
+                    TextField(
+                      controller: _doorHeightCm,
+                      keyboardType: const TextInputType.numberWithOptions(
+                        decimal: true,
+                      ),
+                      inputFormatters: [
+                        FilteringTextInputFormatter.allow(RegExp(r'[0-9.,]')),
+                      ],
+                      decoration: const InputDecoration(
+                        suffixText: 'cm',
+                        isDense: true,
+                      ),
+                      onChanged: (value) {
+                        final cm = double.tryParse(value.replaceAll(',', '.'));
+                        if (cm != null && cm > 0) {
+                          p.setDeurHoogte(cm / 100);
+                        }
+                      },
+                    ),
+                  ],
+                ),
+              ),
+            ],
 
             if (_isPlint) ...[
               const SizedBox(height: 16),
